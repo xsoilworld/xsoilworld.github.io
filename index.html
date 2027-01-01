@@ -384,18 +384,43 @@ $("outfit").onchange=e=>changeOutfit(e.target.value);
 
 // Dokunmatik hareket
 
-document.querySelectorAll("[data-key]").forEach(button=>{
-let key=button.dataset.key;
+// Parmakla 3D karakter kontrolü
+const touchSurface = document.getElementById("world");
+let touchStartX = 0;
+let touchStartY = 0;
 
-button.addEventListener("pointerdown",e=>{
-e.preventDefault();
-moving[key]=true;
+touchSurface.style.touchAction = "none";
+
+touchSurface.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  touchStartX = e.clientX;
+  touchStartY = e.clientY;
+  touchSurface.setPointerCapture(e.pointerId);
 });
 
-["pointerup","pointerleave","pointercancel"].forEach(type=>{
-button.addEventListener(type,()=>moving[key]=false);
+touchSurface.addEventListener("pointermove", e => {
+  if (!touchSurface.hasPointerCapture(e.pointerId)) return;
+
+  const dx = e.clientX - touchStartX;
+  const dy = e.clientY - touchStartY;
+
+  moving.w = dy < -12;
+  moving.s = dy > 12;
+  moving.a = dx < -12;
+  moving.d = dx > 12;
 });
-});
+
+function stopTouchMovement() {
+  moving.w = false;
+  moving.s = false;
+  moving.a = false;
+  moving.d = false;
+}
+
+touchSurface.addEventListener("pointerup", stopTouchMovement);
+touchSurface.addEventListener("pointercancel", stopTouchMovement);
+
+
 
 document.addEventListener("keydown",e=>{
 let key=e.key.toLowerCase();
