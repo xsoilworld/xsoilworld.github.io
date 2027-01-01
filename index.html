@@ -272,17 +272,51 @@ scene.add(t);
 }
 
 function building(x,z,color){
-let b=new THREE.Group();
-cube(b,4,3,4,color,0,1.5,0);
-let roof=new THREE.Mesh(
-new THREE.ConeGeometry(3.2,2,4),
-material(0x963f2e)
-);
-roof.position.y=4;
-roof.rotation.y=Math.PI/4;
-b.add(roof);
-b.position.set(x,0,z);
-scene.add(b);
+  let b=new THREE.Group();
+
+  let wall=new THREE.MeshStandardMaterial({color:color});
+  let roofMat=new THREE.MeshStandardMaterial({color:0x713b32});
+  let glass=new THREE.MeshStandardMaterial({
+    color:0x76c9e8,
+    metalness:0.25,
+    roughness:0.2
+  });
+
+  function part(w,h,d,mat,px,py,pz){
+    let mesh=new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,d),mat
+    );
+    mesh.position.set(px,py,pz);
+    b.add(mesh);
+  }
+
+  part(4,3,4,wall,0,1.5,0);
+  part(4.3,0.2,4.3,
+    new THREE.MeshStandardMaterial({color:0x777777}),
+    0,0.1,0);
+
+  let roof1=new THREE.Mesh(
+    new THREE.BoxGeometry(2.5,0.2,4.5),roofMat
+  );
+  roof1.position.set(-0.95,3.15,0);
+  roof1.rotation.z=-0.55;
+  b.add(roof1);
+
+  let roof2=roof1.clone();
+  roof2.position.x=0.95;
+  roof2.rotation.z=0.55;
+  b.add(roof2);
+
+  part(0.9,1.8,0.15,
+    new THREE.MeshStandardMaterial({color:0x633d25}),
+    0,0.9,2.08);
+
+  part(0.85,0.8,0.12,glass,-1.2,1.8,2.08);
+  part(0.85,0.8,0.12,glass,1.2,1.8,2.08);
+
+  b.position.set(x,0,z);
+  scene.add(b);
+
 }
 
 function init3D(){
