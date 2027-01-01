@@ -377,7 +377,67 @@ if(Math.abs(x)>8||Math.abs(z)>8)tree(x,z);
 
 building(8,-12,0xb8a078);
 building(-17,-8,0x9aab80);
+// XSOIL WORLD - YENI CIFTLİK ALANI
+let farm=new THREE.Group();
+farm.position.set(18,0,12);
+scene.add(farm);
 
+function farmBox(w,h,d,color,x,y,z){
+ let m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  new THREE.MeshStandardMaterial({color:color})
+ );
+ m.position.set(x,y,z);
+ farm.add(m);
+ return m;
+}
+
+// Ciftlik zemini
+farmBox(18,0.12,16,0x659447,0,0,0);
+
+// Ahir
+farmBox(5,3.2,5,0xb87542,-3,1.65,-2);
+farmBox(5.5,0.35,5.5,0x633b28,-3,3.35,-2);
+farmBox(1.2,2,0.15,0x5b3422,-3,1,-4.56);
+
+// Kumes
+farmBox(3.5,2.2,3.5,0xe2c58b,4,1.1,-2);
+farmBox(3.8,0.25,3.8,0x984b28,4,2.25,-2);
+
+// Citler
+for(let i=0;i<7;i++){
+ farmBox(0.18,1,0.18,0x754525,-8+i*2,0.5,6);
+ farmBox(0.18,1,0.18,0x754525,-8+i*2,0.5,-6);
+ farmBox(0.18,1,0.18,0x754525,-8,0.5,-6+i*2);
+ farmBox(0.18,1,0.18,0x754525,4,0.5,-6+i*2);
+}
+farmBox(12,0.12,0.15,0x9b673d,-2,0.8,6);
+farmBox(12,0.12,0.15,0x9b673d,-2,0.8,-6);
+
+// Hayvanlar
+function farmAnimal(x,z,color,big){
+ let a=new THREE.Group();
+ let body=new THREE.Mesh(
+  new THREE.BoxGeometry(big?1.5:0.8,big?0.9:0.55,big?0.65:0.45),
+  new THREE.MeshStandardMaterial({color:color})
+ );
+ body.position.y=0.65;
+ a.add(body);
+ let head=new THREE.Mesh(
+  new THREE.BoxGeometry(0.4,0.45,0.4),
+  new THREE.MeshStandardMaterial({color:color})
+ );
+ head.position.set(0.75,0.9,0);
+ a.add(head);
+ a.position.set(x,0,z);
+ farm.add(a);
+}
+
+farmAnimal(-4,3,0xffffff,true);
+farmAnimal(-1,3,0x222222,true);
+farmAnimal(3,3,0xffffff,false);
+farmAnimal(5,3,0xffffff,false);
+farmAnimal(0,-3,0x8b5a2b,false);
 createCharacter();
 clock=new THREE.Clock();
 animate();
