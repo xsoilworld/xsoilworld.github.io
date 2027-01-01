@@ -1,536 +1,225 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XSOIL WORLD</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
-:root{--bg:#090a0c;--panel:#151619;--gold:#d8b45e;--gold2:#a98537;--muted:#a9a39a;--line:#403521;--green:#6fa77c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c1912,#090a0c 48%);color:#f4f0e6;font:15px system-ui,Arial}
-header{padding:17px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0d0e10}
-.logo{font-size:25px;font-weight:950;letter-spacing:2px;color:var(--gold)}
-main{max-width:1200px;margin:auto;padding:18px 14px}
-.hero{background:linear-gradient(120deg,#2b2110,#141414);border:1px solid #67502a;border-radius:18px;padding:20px;margin-bottom:15px}
-h1{margin:0 0 6px;color:var(--gold);font-size:clamp(23px,4vw,36px)}h2{font-size:19px;margin:0 0 13px;color:#e8d29a}p{color:#bcb7ae;line-height:1.5;margin:8px 0}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.card{background:linear-gradient(145deg,#191a1d,#111214);border:1px solid #3b3326;border-radius:15px;padding:15px;margin-bottom:14px}
-#map{height:390px;border-radius:11px;z-index:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.stat{background:#211d16;padding:11px;border-radius:10px;border:1px solid #352b1c}.stat small{display:block;color:#b9a77e}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:3px}
-button,input,select{font:inherit;border-radius:9px;padding:10px 12px}button{background:var(--gold);color:#17130a;border:0;font-weight:800;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
-input,select{width:100%;background:#0d0e10;color:#fff;border:1px solid #5b492b;margin:5px 0 9px}
-.secondary{background:#29251d;color:#e4c778;border:1px solid #69552f}.small{font-size:12px;color:#918b80}.notice{color:var(--gold);min-height:21px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
-.tab{background:#24211a;color:#d7c18b;border:1px solid #564629;padding:9px 12px}.tab.active{background:var(--gold);color:#17130a}
-.panel{display:none}.panel.active{display:block}
-.item{border:1px solid #51432b;background:#171716;border-radius:11px;padding:12px;margin:9px 0}
-.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.price{color:var(--gold);font-weight:800}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.badge{font-size:11px;border:1px solid #6a552d;color:#d9bd78;border-radius:20px;padding:3px 8px}
-.progress{height:7px;background:#34302a;border-radius:9px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#96712e,#e6c66e)}
-footer{color:#817c73;font-size:11px;padding:5px 2px 20px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:320px}.stats{grid-template-columns:repeat(3,1fr)}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101820;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px;
+  border-bottom: 2px solid #d8b45e;
+}
+
+h1 {
+  color: #d8b45e;
+  font-size: 30px;
+}
+
+.panel {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #1b2b36;
+  border: 1px solid #d8b45e;
+  border-radius: 14px;
+}
+
+.info {
+  background: #263d49;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+}
+
+button {
+  background: #d8b45e;
+  color: #101820;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.progress {
+  background: #40515a;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar {
+  background: #d8b45e;
+  height: 100%;
+  width: 0%;
+}
+
 </style>
 </head>
+
 <body>
-<header><div class="logo">XSOIL WORLD</div><div class="badge">STRATEJİ · DÜNYA · EKONOMİ</div></header>
-<main>
-<section class="hero"><h1>Kendi dijital dünyanı kur.</h1><p>Şehir seç, arazini sahiplen, işletmeler kur, üretim yap, görevleri tamamla ve ekonomini büyüt.</p></section>
-<div class="grid">
-<section>
- <div class="card"><h2>🌍 Dünya haritası</h2><p>Başlangıç şehrini haritadan seç. Haritadaki bölgeler oyun içi temsili alanlardır.</p><div id="map"></div><p class="small">Harita © OpenStreetMap katkıcıları. Harita için internet gerekir.</p></div>
- <div class="card"><h2>📍 Seçili bölge</h2><div class="item"><div class="itemhead"><b id="cityName">Çanakkale</b><span class="badge">Başlangıç bölgesi</span></div><p id="cityDesc">Kendi ekonomik merkezini kurmaya başla.</p><button id="claimBtn">Ücretsiz başlangıç arazini al</button></div><p class="notice" id="notice">Haritadan şehir seçebilir veya Çanakkale ile başlayabilirsin.</p></div>
-</section>
-<aside>
- <div class="card"><h2>👤 Oyuncu merkezi</h2><label>Oyuncu adı</label><input id="player" maxlength="24" placeholder="Oyuncu adını yaz"><button class="secondary" id="savePlayer">Profili kaydet</button>
- <div class="stats" style="margin-top:13px">
-  <div class="stat"><small>Oyun puanı</small><strong id="points">250</strong></div>
-  <div class="stat"><small>Arazi</small><strong id="lands">0</strong></div>
-  <div class="stat"><small>Seviye</small><strong id="level">1</strong></div>
- </div>
- <p class="small">Oyuncu verileri bu tarayıcıda saklanır.</p></div>
- <div class="card"><h2>📊 İlerleme</h2><b id="xpText">0 / 100 XP</b><div class="progress"><span id="xpBar" style="width:0%"></span></div><p id="rankText">Acemi Kurucu</p></div>
-</aside>
-</div>
-<div class="card">
- <div class="tabs">
-  <button class="tab active" data-tab="business">🏗️ İşletmeler</button>
-  <button class="tab" data-tab="tasks">📋 Görevler</button>
-  <button class="tab" data-tab="market">🛒 Pazar</button>
-  <button class="tab" data-tab="inventory">📦 Depom</button>
- </div>
- <section class="panel active" id="business">
-  <h2>🏗️ İşletme kur ve üret</h2><p>Arazini aldıktan sonra işletme kurabilirsin. Her işletme tur başına oyun puanı üretir.</p>
-  <div id="businessList"></div>
-  <button id="collectBtn" class="secondary">Üretim gelirini topla</button>
-  <p class="notice" id="productionNotice"></p>
- </section>
- <section class="panel" id="tasks">
-  <h2>📋 Görev merkezi</h2><p>Görevleri tamamlayarak puan ve deneyim kazan.</p><div id="taskList"></div>
- </section>
- <section class="panel" id="market">
-  <h2>🛒 Oyun içi pazar</h2><p>Ürettiğin kaynakları sanal pazarda sat. Bu pazar yalnızca demo oyun ekonomisidir.</p><div id="marketList"></div>
- </section>
- <section class="panel" id="inventory">
-  <h2>📦 Depo ve varlıkların</h2><div id="inventoryList"></div>
-  <div class="item"><b>Arazi seviyesi</b><p id="landLevel">Henüz arazi alınmadı.</p><button id="upgradeBtn" class="secondary">Araziyi geliştir · 100 puan</button></div>
- </section>
-</div>
-<footer>Bu ücretsiz prototipte puanlar sanaldır. Gerçek XSOIL tokeni, gerçek arazi tapusu, gerçek para transferi, çevrimiçi hesap veya çok oyunculu sunucu bağlantısı bulunmaz. Oyun verileri yalnızca kullanılan tarayıcıda saklanır.</footer>
-</main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const cities=[
-{name:"Çanakkale",lat:40.1467,lng:26.4086,desc:"Tarım, turizm ve ticaret için başlangıç bölgesi."},
-{name:"İstanbul",lat:41.0082,lng:28.9784,desc:"Ticaret ve sanayi merkezi."},
-{name:"Ankara",lat:39.9334,lng:32.8597,desc:"Üretim ve hizmet ekonomisi."},
-{name:"İzmir",lat:38.4237,lng:27.1428,desc:"Liman, tarım ve turizm fırsatları."},
-{name:"Antalya",lat:36.8969,lng:30.7133,desc:"Turizm ve tarımsal üretim bölgesi."},
-{name:"Bursa",lat:40.1885,lng:29.0610,desc:"Sanayi ve tarım bölgesi."},
-{name:"Gaziantep",lat:37.0662,lng:37.3833,desc:"Üretim ve ticaret bölgesi."}
-];
-const types=[
-{id:"farm",name:"🌾 Tarım Çiftliği",cost:100,income:35,resource:"Ürün",desc:"Her üretim turunda tarımsal ürün üretir."},
-{id:"factory",name:"🏭 Üretim Atölyesi",cost:180,income:55,resource:"Mal",desc:"Sanayi ürünü üretir."},
-{id:"shop",name:"🏬 Ticaret Merkezi",cost:150,income:45,resource:"Ticaret",desc:"Ticaret geliri oluşturur."},
-{id:"hotel",name:"🏨 Turizm Tesisi",cost:220,income:70,resource:"Turizm",desc:"Turizm geliri oluşturur."}
-];
-const taskDefs=[
-{id:"claim",name:"İlk arazini sahiplen",desc:"Başlangıç arazini al.",reward:100,xp:30,check:s=>s.claimed},
-{id:"build",name:"İlk işletmeni kur",desc:"Herhangi bir işletme kur.",reward:80,xp:25,check:s=>s.buildings.length>0},
-{id:"produce",name:"Üretim yap",desc:"Üretim gelirini en az bir kez topla.",reward:60,xp:20,check:s=>s.collections>0},
-{id:"market",name:"İlk satışını yap",desc:"Pazarda kaynak sat.",reward:75,xp:25,check:s=>s.sales>0},
-{id:"expand",name:"Ekonomini büyüt",desc:"İki işletmeye sahip ol.",reward:120,xp:40,check:s=>s.buildings.length>=2}
-];
-const KEY="xsoil-world-v04";
-const fresh={player:"",city:"Çanakkale",claimed:false,points:250,level:1,xp:0,buildings:[],inventory:{Ürün:0,Mal:0,Ticaret:0,Turizm:0},collections:0,sales:0,done:[]};
-let state;try{state={...fresh,...JSON.parse(localStorage.getItem(KEY)||"{}")};state.inventory={...fresh.inventory,...(state.inventory||{})};state.buildings=state.buildings||[];state.done=state.done||[]}catch(e){state={...fresh}}
-let selected=state.city;
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function addXP(n){state.xp+=n;while(state.xp>=100){state.xp-=100;state.level++;state.points+=50}}
-function render(){
- $("player").value=state.player;$("points").textContent=state.points;$("lands").textContent=state.claimed?1:0;$("level").textContent=state.level;
- $("cityName").textContent=selected;$("cityDesc").textContent=(cities.find(c=>c.name===selected)||cities[0]).desc;
- $("claimBtn").disabled=state.claimed;$("claimBtn").textContent=state.claimed?"Başlangıç arazisi alındı":"Ücretsiz başlangıç arazini al";
- $("xpText").textContent=state.xp+" / 100 XP";$("xpBar").style.width=state.xp+"%";
- $("rankText").textContent=state.level<3?"Acemi Kurucu":state.level<6?"Gelişen Girişimci":"Dünya Kurucusu";
- $("landLevel").textContent=state.claimed?"Seviye "+state.level+" · "+state.city:"Henüz arazi alınmadı.";
- $("upgradeBtn").disabled=!state.claimed||state.points<100;
- $("businessList").innerHTML=types.map(t=>{let count=state.buildings.filter(x=>x===t.id).length;return `<div class="item"><div class="itemhead"><b>${t.name}</b><span class="price">${t.cost} puan</span></div><p>${t.desc} Üretim: ${t.income} puan / tur.</p><div class="row"><span class="small">Kurulu: ${count}</span><button data-build="${t.id}" ${!state.claimed||state.points<t.cost?"disabled":""}>İşletme kur</button></div></div>`}).join("");
- document.querySelectorAll("[data-build]").forEach(b=>b.onclick=()=>{let t=types.find(x=>x.id===b.dataset.build);if(!state.claimed||state.points<t.cost)return;state.points-=t.cost;state.buildings.push(t.id);addXP(15);$("notice").textContent=t.name+" kuruldu.";save()});
- $("taskList").innerHTML=taskDefs.map(t=>{let ok=t.check(state),done=state.done.includes(t.id);return `<div class="item"><div class="itemhead"><b>${t.name}</b><span class="badge">${done?"Tamamlandı":ok?"Hazır":"Devam ediyor"}</span></div><p>${t.desc}</p><span class="price">Ödül: ${t.reward} puan · ${t.xp} XP</span><p><button data-task="${t.id}" ${!ok||done?"disabled":""}>${done?"Alındı":"Ödülü al"}</button></p></div>`}).join("");
- document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{let t=taskDefs.find(x=>x.id===b.dataset.task);if(!t.check(state)||state.done.includes(t.id))return;state.done.push(t.id);state.points+=t.reward;addXP(t.xp);save()});
- $("marketList").innerHTML=types.map(t=>`<div class="item"><div class="itemhead"><b>${t.resource}</b><span class="price">Satış: 25 puan / adet</span></div><p>Depodaki miktar: ${state.inventory[t.resource]||0}</p><button data-sell="${t.resource}" ${(state.inventory[t.resource]||0)<1?"disabled":""}>1 adet sat</button></div>`).join("");
- document.querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{let r=b.dataset.sell;if(state.inventory[r]<1)return;state.inventory[r]--;state.points+=25;state.sales++;addXP(5);save();$("notice").textContent=r+" satıldı."});
- $("inventoryList").innerHTML=Object.entries(state.inventory).map(([k,v])=>`<div class="item itemhead"><b>${k}</b><span class="price">${v} adet</span></div>`).join("")+`<div class="item"><b>İşletmeler</b><p>${state.buildings.length} kurulu işletme</p></div>`;
-}
-const map=L.map("map").setView([39.1,32.8],5);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
-cities.forEach(c=>{let m=L.marker([c.lat,c.lng]).addTo(map).bindPopup("<b>"+c.name+"</b><br>Şehir seçmek için dokun");m.on("click",()=>{selected=c.name;render();$("notice").textContent=c.name+" seçildi."})});
-$("savePlayer").onclick=()=>{state.player=$("player").value.trim()||"Yeni Oyuncu";save();$("notice").textContent="Oyuncu profili kaydedildi."};
-$("claimBtn").onclick=()=>{if(state.claimed)return;state.claimed=true;state.city=selected;state.points+=50;addXP(20);save();$("notice").textContent=selected+" başlangıç arazisi alındı. +50 puan!"};
-$("upgradeBtn").onclick=()=>{if(!state.claimed||state.points<100)return;state.points-=100;state.level++;addXP(10);save();$("notice").textContent="Arazi seviyesi yükseltildi."};
-$("collectBtn").onclick=()=>{if(!state.buildings.length){$("productionNotice").textContent="Önce bir işletme kurmalısın.";return}let total=0;state.buildings.forEach(id=>{let t=types.find(x=>x.id===id);total+=t.income;state.inventory[t.resource]=(state.inventory[t.resource]||0)+1});state.points+=total;state.collections++;addXP(10);save();$("productionNotice").textContent="Üretim tamamlandı: +"+total+" puan ve kaynaklar depoya eklendi."};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
-render();
-</script>
- 
-<section id="xsoil3d" style="margin:20px 0;padding:16px;background:#151515;border:1px solid #c5a34e;border-radius:16px;color:#e5c66d">
-<h2>🌍 XSOIL WORLD - Yaşayan Çanakkale</h2>
-<p>🚜 Çiftçiler | ⛏️ Madenciler | 🏭 Fabrika çalışanları</p>
-<div id="xsoil3dview" style="height:360px;border-radius:12px;overflow:hidden;background:#9ac5d6"></div>
-<p style="color:#ddd">İşçiler çalışıyor, üretim devam ediyor!</p>
-</section>
-<script>
-(function(){
-const host=document.getElementById("xsoil3dview");
-if(!host || host.dataset.ready)return;
-host.dataset.ready="1";
-function start(){
-const T=window.THREE;
-if(!T){host.textContent="3D motoru yüklenemedi.";return;}
-const scene=new T.Scene();
-scene.background=new T.Color(0x9ac5d6);
-const camera=new T.PerspectiveCamera(45,host.clientWidth/360,.1,100);
-camera.position.set(13,13,17);
-camera.lookAt(0,0,0);
-const renderer=new T.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.setSize(host.clientWidth,360);
-host.appendChild(renderer.domElement);
-scene.add(new T.HemisphereLight(0xffffff,0x52634a,2));
-const sun=new T.DirectionalLight(0xffffff,2);
-sun.position.set(8,15,8);
-scene.add(sun);
-function material(color){
-return new T.MeshStandardMaterial({color});
-}
-function block(x,y,z,w,h,d,color){
-const obj=new T.Mesh(new T.BoxGeometry(w,h,d),material(color));
-obj.position.set(x,y,z);
-scene.add(obj);
-return obj;
-}
-// Yeşil arazi
-block(0,-.3,0,20,.5,16,0x527b43);
-// Tarla
-block(-5,.02,-4,7,.12,5,0x80552d);
-for(let i=0;i<7;i++){
-block(-8+i*.9,.12,-4,.07,.08,4,0xe2bb53);
-}
-// Fabrika
-block(4,1,-4,4,2,3,0x777d83);
-block(5,2.5,-4,.8,1,.8,0x555b60);
-// Maden
-block(-5,.8,4,4,1.6,2,0x635044);
-block(-5,1,2.9,1.8,1.5,.15,0x252525);
-// Ağaçlar
-for(let i=0;i<8;i++){
-const x=-8+(i%4)*5;
-const z=5+Math.floor(i/4)*2;
-const trunk=new T.Mesh(new T.CylinderGeometry(.12,.16,.8,7),material(0x79502c));
-trunk.position.set(x,.3,z);
-scene.add(trunk);
-const leaves=new T.Mesh(new T.SphereGeometry(.65,8,6),material(0x276b3c));
-leaves.position.set(x,1,z);
-scene.add(leaves);
-}
-// İşçiler
-const workers=[];
-function worker(color,x,z,area){
-const g=new T.Group();
-const body=new T.Mesh(new T.CylinderGeometry(.22,.3,.75,8),material(color));
-body.position.y=.65;
-g.add(body);
-const head=new T.Mesh(new T.SphereGeometry(.23,10,8),material(0xf0bd8b));
-head.position.y=1.2;
-g.add(head);
-const legs=[];
-for(let i=0;i<2;i++){
-const leg=new T.Mesh(new T.BoxGeometry(.13,.5,.15),material(0x333333));
-leg.position.set(i===0?-.12:.12,.2,0);
-g.add(leg);
-legs.push(leg);
-}
-scene.add(g);
-workers.push({g,x,z,area,legs,phase:Math.random()*6});
-}
-worker(0xe4bd48,-5,-4,0);
-worker(0xe4bd48,-4,-3,0);
-worker(0x777777,-5,4,1);
-worker(0x777777,-6,4,1);
-worker(0x347fc4,4,-2,2);
-worker(0x347fc4,5,-3,2);
-// Traktör
-const tractor=new T.Group();
-const base=new T.Mesh(new T.BoxGeometry(1.4,.5,.8),material(0xd9a52d));
-base.position.y=.65;
-tractor.add(base);
-const cabin=new T.Mesh(new T.BoxGeometry(.6,.7,.7),material(0x477a9c));
-cabin.position.set(-.15,1.15,0);
-tractor.add(cabin);
-for(const x of [-.45,.5]){
-for(const z of [-.48,.48]){
-const wheel=new T.Mesh(new T.CylinderGeometry(.3,.3,.16,12),material(0x222222));
-wheel.rotation.x=Math.PI/2;
-wheel.position.set(x,.35,z);
-tractor.add(wheel);
-}}
-tractor.position.set(-7,0,-4);
-scene.add(tractor);
-// Hareket
-let t=0;
-function animate(){
-requestAnimationFrame(animate);
-t+=.018;
-workers.forEach((w,i)=>{
-const a=t*(w.area===1?.7:1)+w.phase;
-const radius=w.area===0?2:w.area===1?1.2:1.5;
-w.g.position.set(w.x+Math.cos(a)*radius,0,w.z+Math.sin(a)*radius);
-w.g.rotation.y=-a;
-w.legs.forEach((l,j)=>l.rotation.x=Math.sin(t*7+i+j)*.5);
-});
-tractor.position.x=-7+Math.sin(t*.5)*1.5;
-renderer.render(scene,camera);
-}
-animate();
-window.addEventListener("resize",()=>{
-const width=host.clientWidth;
-camera.aspect=width/360;
-camera.updateProjectionMatrix();
-renderer.setSize(width,360);
-});
-}
-const script=document.createElement("script");
-script.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js";
-script.onload=start;
-script.onerror=()=>host.textContent="3D kütüphanesi yüklenemedi.";
-document.head.appendChild(script);
-})();
-</script>
- <section id="worker-center" style="margin:25px 0;padding:20px;background:#171717;border:1px solid #d9b75d;border-radius:18px;color:#eee">
-<h2 style="color:#e4c36c">👷 XSOIL İşçi Merkezi</h2>
-<p>İşçilerini işe al, maaşlarını yönet ve üretimini büyüt.</p>
-<div id="worker-list"></div>
-<h3 style="color:#e4c36c">İşletme çalışanları</h3>
-<div id="worker-total">Henüz çalışan yok.</div>
-</section>
-<script>
-(function(){
-const jobs=[
-{name:"Çiftçi",emoji:"👨‍🌾",uniform:"Hasır şapka, yeşil gömlek ve kahverengi tulum",salary:500,production:35,color:"#368b45"},
-{name:"Maden işçisi",emoji:"⛑️",uniform:"Sarı baret, fosforlu yelek ve iş botu",salary:700,production:50,color:"#e5b52d"},
-{name:"Emlakçı",emoji:"🤵",uniform:"Lacivert takım elbise, beyaz gömlek ve kravat",salary:900,production:65,color:"#243b70"},
-{name:"Fabrika işçisi",emoji:"👷",uniform:"Mavi iş tulumu, turuncu baret ve eldiven",salary:650,production:55,color:"#2879bd"}
-];
-let workers=[];
-const list=document.getElementById("worker-list");
-function render(){
-list.innerHTML=jobs.map((j,i)=>`
-<div style="padding:14px;margin:12px 0;background:#24211b;border:1px solid #62512c;border-radius:12px">
-<div style="font-size:22px">${j.emoji} <b>${j.name}</b></div>
-<p>${j.uniform}</p>
-<p>Maaş: ${j.salary} TL / gün</p>
-<p>Üretim: ${j.production} puan / gün</p>
-<button onclick="hireXsoil(${i})" style="background:#e2bd65;padding:12px 20px;border:0;border-radius:9px;font-weight:bold">İşçi işe al</button>
-</div>`).join("");
-document.getElementById("worker-total").innerHTML=
-workers.length+" çalışan<br>"+jobs.map(j=>
-j.name+": "+workers.filter(w=>w.name===j.name).length
-).join("<br>");
-}
-window.hireXsoil=function(i){
-workers.push(jobs[i]);
- window.dispatchEvent(new CustomEvent("xsoil-hire",{detail:{job:jobs[i].name}}));
-render();
-};
-render();
-})();
-</script>
- 
-<section style="margin:25px 0;padding:20px;background:#171717;border:1px solid #d8b45e;border-radius:16px">
-<h2 style="color:#e8c76c">🌍 XSOIL WORLD 3D KARAKTERLER</h2>
-<div id="xsoilCharacters" style="width:100%;height:330px;border-radius:12px;overflow:hidden;background:#a4cddd"></div>
-<p style="color:#ddd">Çiftçi | Madenci | Emlakçı | Fabrika işçisi</p>
-</section>
-<script>
-(function(){
-function load(){
-const host=document.getElementById("xsoilCharacters");
-if(!host || !window.THREE)return;
-const T=window.THREE;
-const scene=new T.Scene();
-scene.background=new T.Color(0xa4cddd);
-const camera=new T.PerspectiveCamera(45,host.clientWidth/330,.1,100);
-camera.position.set(0,5,11);
-camera.lookAt(0,1,0);
-const renderer=new T.WebGLRenderer({antialias:true});
-renderer.setSize(host.clientWidth,330);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-host.appendChild(renderer.domElement);
-scene.add(new T.HemisphereLight(0xffffff,0x777777,2));
-const light=new T.DirectionalLight(0xffffff,2);
-light.position.set(4,8,5);
-scene.add(light);
-const mat=c=>new T.MeshStandardMaterial({color:c});
-const ground=new T.Mesh(new T.BoxGeometry(10,.2,3),mat(0x477b43));
-ground.position.y=-.1;
-scene.add(ground);
-const people=[];
-function box(parent,w,h,d,color,x,y,z){
-const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(color));
-m.position.set(x,y,z);parent.add(m);return m;
-}
-function sphere(parent,r,color,x,y,z){
-const m=new T.Mesh(new T.SphereGeometry(r,16,12),mat(color));
-m.position.set(x,y,z);parent.add(m);return m;
-}
-function person(x,shirt,trouser,hat,kind){
-const g=new T.Group();
-g.position.x=x;
-scene.add(g);
-box(g,.48,.75,.3,shirt,0,1.25,0);
-sphere(g,.23,0xe4b58b,0,1.82,0);
-box(g,.15,.55,.16,trouser,-.14,.53,0);
-box(g,.15,.55,.16,trouser,.14,.53,0);
-box(g,.13,.65,.15,shirt,-.34,1.25,0);
-box(g,.13,.65,.15,shirt,.34,1.25,0);
-box(g,.22,.12,.23,0x292929,-.14,.18,0);
-box(g,.22,.12,.23,0x292929,.14,.18,0);
-if(kind==="farmer"){
-box(g,.58,.10,.58,0x8b632d,0,2.08,0);
-box(g,.34,.12,.34,0xd2a44c,0,2.16,0);
-}else if(kind==="miner"){
-box(g,.55,.12,.4,0xf5ca19,0,2.08,0);
-box(g,.12,.1,.12,0xffffff,0,2.17,.19);
-box(g,.5,.25,.34,0xffd62c,0,1.3,.18);
-}else if(kind==="estate"){
-box(g,.56,.12,.34,0x101b39,0,2.08,0);
-box(g,.08,.42,.05,0xffffff,0,1.4,.18);
-box(g,.07,.16,.07,0xd8b45e,0,1.18,.22);
-}else{
-box(g,.55,.12,.4,0xf28a21,0,2.08,0);
-box(g,.5,.25,.34,0xeeeeee,0,1.3,.18);
-}
-people.push(g);
-}
-person(-3,0x288b45,0x70502e,0xd4a94c,"farmer");
-person(-1,0xf3c52b,0x333333,0xf5ca19,"miner");
-person(1,0x142b55,0x17213c,0x142b55,"estate");
-person(3,0x2466c2,0x183f86,0xf28a21,"factory");
-let t=0;
-function animate(){
-requestAnimationFrame(animate);
-t+=.025;
-people.forEach((p,i)=>p.rotation.y=Math.sin(t+i)*.12);
-renderer.render(scene,camera);
-}
-animate();
-window.addEventListener("resize",()=>{
-renderer.setSize(host.clientWidth,330);
-camera.aspect=host.clientWidth/330;
-camera.updateProjectionMatrix();
-});
-}
-const s=document.createElement("script");
-s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-s.onload=load;
-document.head.appendChild(s);
-})();
-</script>
 
-<section style="margin:25px 0;padding:20px;background:#171717;border:1px solid #d8b45e;border-radius:16px">
-<h2 style="color:#e8c76c">🌍 XSOIL WORLD 3D KARAKTERLER</h2>
-<div id="xsoilCharacters" style="width:100%;height:330px;border-radius:12px;overflow:hidden;background:#a4cddd"></div>
-<p style="color:#ddd">Çiftçi | Madenci | Emlakçı | Fabrika işçisi</p>
-</section>
-<script>
-(function(){
-function load(){
-const host=document.getElementById("xsoilCharacters");
-if(!host || !window.THREE)return;
-const T=window.THREE;
-const scene=new T.Scene();
-scene.background=new T.Color(0xa4cddd);
-const camera=new T.PerspectiveCamera(45,host.clientWidth/330,.1,100);
-camera.position.set(0,5,11);
-camera.lookAt(0,1,0);
-const renderer=new T.WebGLRenderer({antialias:true});
-renderer.setSize(host.clientWidth,330);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-host.appendChild(renderer.domElement);
-scene.add(new T.HemisphereLight(0xffffff,0x777777,2));
-const light=new T.DirectionalLight(0xffffff,2);
-light.position.set(4,8,5);
-scene.add(light);
-const mat=c=>new T.MeshStandardMaterial({color:c});
-const ground=new T.Mesh(new T.BoxGeometry(10,.2,3),mat(0x477b43));
-ground.position.y=-.1;
-scene.add(ground);
-const people=[];
-function box(parent,w,h,d,color,x,y,z){
-const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(color));
-m.position.set(x,y,z);parent.add(m);return m;
-}
-function sphere(parent,r,color,x,y,z){
-const m=new T.Mesh(new T.SphereGeometry(r,16,12),mat(color));
-m.position.set(x,y,z);parent.add(m);return m;
-}
-function person(x,shirt,trouser,hat,kind){
-const g=new T.Group();
-g.position.x=x;
-scene.add(g);
-box(g,.48,.75,.3,shirt,0,1.25,0);
-sphere(g,.23,0xe4b58b,0,1.82,0);
-box(g,.15,.55,.16,trouser,-.14,.53,0);
-box(g,.15,.55,.16,trouser,.14,.53,0);
-box(g,.13,.65,.15,shirt,-.34,1.25,0);
-box(g,.13,.65,.15,shirt,.34,1.25,0);
-box(g,.22,.12,.23,0x292929,-.14,.18,0);
-box(g,.22,.12,.23,0x292929,.14,.18,0);
-if(kind==="farmer"){
-box(g,.58,.10,.58,0x8b632d,0,2.08,0);
-box(g,.34,.12,.34,0xd2a44c,0,2.16,0);
-}else if(kind==="miner"){
-box(g,.55,.12,.4,0xf5ca19,0,2.08,0);
-box(g,.12,.1,.12,0xffffff,0,2.17,.19);
-box(g,.5,.25,.34,0xffd62c,0,1.3,.18);
-}else if(kind==="estate"){
-box(g,.56,.12,.34,0x101b39,0,2.08,0);
-box(g,.08,.42,.05,0xffffff,0,1.4,.18);
-box(g,.07,.16,.07,0xd8b45e,0,1.18,.22);
-}else{
-box(g,.55,.12,.4,0xf28a21,0,2.08,0);
-box(g,.5,.25,.34,0xeeeeee,0,1.3,.18);
-}
-people.push(g);
-}
-person(-3,0x288b45,0x70502e,0xd4a94c,"farmer");
-person(-1,0xf3c52b,0x333333,0xf5ca19,"miner");
-person(1,0x142b55,0x17213c,0x142b55,"estate");
-person(3,0x2466c2,0x183f86,0xf28a21,"factory");
-let t=0;
-function animate(){
-requestAnimationFrame(animate);
-t+=.025;
-people.forEach((p,i)=>p.rotation.y=Math.sin(t+i)*.12);
-renderer.render(scene,camera);
-}
-animate();
-window.addEventListener("resize",()=>{
-renderer.setSize(host.clientWidth,330);
-camera.aspect=host.clientWidth/330;
-camera.updateProjectionMatrix();
-});
-}
-const s=document.createElement("script");
-s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-s.onload=load;
-(document.head || document.documentElement).appendChild(s);
-})();
-</script>
+<header>
+<h1>🌍 XSOIL WORLD</h1>
+<p>Gerçek dünya, gerçek üretim, dijital ekonomi.</p>
+</header>
+
+<div class="panel">
+
+<h2>Oyuna Hoş Geldin</h2>
+
+<p>Dünyanı kur, üret, geliştir ve ticaret yap!</p>
+
+<div class="info">
+<h3 id="level">Seviye 1 / 12</h3>
+<h2 id="title">Çırak Çiftçi</h2>
+<p id="description">XSOIL WORLD maceran başlıyor.</p>
+</div>
+
+<div class="info">
+<p>⭐ Deneyim: <span id="xp">0</span></p>
+<p>💰 Başlangıç sermayesi: <span id="money">1000</span> XSOIL</p>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="status">İlk seviyedesin. Başarılar!</p>
+
+<button id="next">Sonraki seviye</button>
+
+<button id="reset">Oyunu yeniden başlat</button>
+
+</div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function(){
+
+document.addEventListener("DOMContentLoaded", function() {
 
 const levels = [
 "Çırak Çiftçi",
-"Usta Çiftçi",
-"Tarım Girişimcisi",
-"Madenci",
-"Maden İşletmecisi",
-"Sanayici",
-"Fabrika Sahibi",
-"Emlak Yatırımcısı",
-"Şehir Geliştiricisi",
-"Ticaret Uzmanı",
-"Ekonomi Lideri",
+"Üretici",
+"Hayvan Yetiştiricisi",
+"Tüccar",
+"Usta Zanaatkâr",
+"İşletmeci",
+"Girişimci",
+"Şehir Yöneticisi",
+"Bölge Lideri",
+"Ülke Yöneticisi",
+"Dünya Girişimcisi",
 "XSOIL Dünya Lideri"
 ];
 
+const descriptions = [
+"İlk arazini keşfet ve üretime başla.",
+"Tarım ürünleri üretimini geliştir.",
+"Hayvan yetiştir, süt ve yumurta üret.",
+"Ürünlerini pazarda sat.",
+"Yeni üretim alanları oluştur.",
+"Kendi işletmeni büyüt.",
+"Yeni yatırımlar yap.",
+"Şehir ekonomisini geliştir.",
+"Bölgesel ticareti yönet.",
+"Ülke ekonomisine yön ver.",
+"Uluslararası ticarete katıl.",
+"XSOIL WORLD dünyasında lider ol."
+];
+
 let level = 0;
+let xp = 0;
+let money = 1000;
 
-const panel = document.createElement("div");
-panel.style.cssText =
-"background:#151619;color:#e2bd65;padding:20px;margin:20px;border:1px solid #d8b45e;border-radius:12px";
+const next = document.getElementById("next");
 
-document.body.appendChild(panel);
+function update() {
 
-function update(){
-panel.innerHTML =
-"<h2>🌍 XSOIL WORLD</h2>"+
-"<h3>Seviye "+(level+1)+" / 12</h3>"+
-"<h3>"+levels[level]+"</h3>"+
-"<button id='nextLevel'>Sonraki seviye</button>";
+document.getElementById("level").textContent =
+"Seviye " + (level + 1) + " / 12";
 
-document.getElementById("nextLevel").onclick=function(){
-if(level<11){
+document.getElementById("title").textContent =
+levels[level];
+
+document.getElementById("description").textContent =
+descriptions[level];
+
+document.getElementById("xp").textContent = xp;
+
+document.getElementById("money").textContent = money;
+
+document.getElementById("bar").style.width =
+((level + 1) / 12 * 100) + "%";
+
+if (level === 11) {
+
+document.getElementById("status").textContent =
+"Tebrikler! XSOIL Dünya Lideri oldun!";
+
+next.disabled = true;
+
+} else {
+
+document.getElementById("status").textContent =
+"Yeni seviyeye geçmek için düğmeye bas.";
+
+next.disabled = false;
+
+}
+
+}
+
+next.onclick = function() {
+
+if (level < 11) {
+
 level++;
+
+xp += 100;
+
+money += 500;
+
 update();
+
 }
+
 };
-}
+
+document.getElementById("reset").onclick = function() {
+
+level = 0;
+xp = 0;
+money = 1000;
+
+update();
+
+};
+
 update();
 
 });
+
 </script>
 
-</body></html>
+</body>
+</html>
