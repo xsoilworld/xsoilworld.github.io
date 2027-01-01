@@ -3,31 +3,37 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XSOIL WORLD</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090f14;color:white;font-family:Arial}
-header{text-align:center;padding:20px;border-bottom:2px solid #d8b45e}
-h1,h2{color:#d8b45e}
-main{max-width:1000px;margin:auto;padding:15px}
-.panel{background:#172630;border:1px solid #d8b45e;border-radius:12px;padding:17px;margin:15px 0}
-input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:7px;font-size:16px}
+header{text-align:center;padding:15px;border-bottom:2px solid #d8b45e}
+h1{color:#d8b45e}
+main{max-width:1000px;margin:auto;padding:12px}
+.panel{background:#172630;padding:16px;border:1px solid #d8b45e;border-radius:12px;margin:12px 0}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:7px;font-size:15px}
 input,select{background:#263c49;color:white;border:1px solid #60717a}
 button{background:#d8b45e;color:#101820;border:0;font-weight:bold}
-button:disabled{opacity:.4}
-#map{height:330px;border-radius:10px;margin-top:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#263c49;padding:14px;border-radius:8px;text-align:center}
-.item{background:#263c49;padding:12px;margin:9px 0;border-radius:8px}
+#map{height:300px;border-radius:10px}
+#world{height:440px;width:100%;background:#8eb8d0;border-radius:10px;overflow:hidden}
+#world canvas{display:block}
 .hidden{display:none}
-small{color:#c7d0d5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#263c49;padding:10px;border-radius:8px;text-align:center}
+.controls{display:grid;grid-template-columns:repeat(3,65px);justify-content:center;gap:7px;margin:15px}
+.controls button{height:58px;font-size:22px;touch-action:none}
+.empty{visibility:hidden}
+.note{font-size:13px;color:#b9c8cf}
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>🌍 XSOIL WORLD</h1>
 <p>Gerçek dünya • Gerçek üretim • Dijital ekonomi</p>
@@ -35,9 +41,8 @@ small{color:#c7d0d5}
 
 <main>
 
-<section class="panel">
-<h2>🌎 Dünyanı seç</h2>
-<p>Başlangıç ülkeni ve şehrini belirle.</p>
+<section class="panel" id="selection">
+<h2>🌎 Başlangıç şehrini seç</h2>
 
 <label>Ülke</label>
 <select id="country">
@@ -45,9 +50,9 @@ small{color:#c7d0d5}
 </select>
 
 <label>Şehir</label>
-<input id="city" placeholder="Örnek: İstanbul, Berlin, Londra">
+<input id="city" placeholder="İstanbul, Çanakkale, Berlin...">
 
-<button id="search">🔍 Şehri haritada bul</button>
+<button id="search">Şehri haritada bul</button>
 <div id="map"></div>
 <p id="location">Henüz konum seçilmedi.</p>
 <button id="start">🚀 Bu şehirde oyuna başla</button>
@@ -60,68 +65,81 @@ small{color:#c7d0d5}
 <p id="playerLocation"></p>
 
 <div class="stats">
-<div class="stat">💰 Sermaye<h2 id="money">1000</h2><small>XSOIL</small></div>
+<div class="stat">💰 XSOIL<h2 id="money">1000</h2></div>
 <div class="stat">⭐ Seviye<h2 id="level">1</h2></div>
 <div class="stat">🌾 Arazi<h2 id="land">Yok</h2></div>
 <div class="stat">🐔 Tavuk<h2 id="chickens">0</h2></div>
-<div class="stat">🥚 Yumurta<h2 id="eggs">0</h2></div>
-<div class="stat">✨ Deneyim<h2 id="xp">0</h2></div>
 </div>
+</div>
+
+<div class="panel">
+<h2>🎮 3D Karakter dünyası</h2>
+<p>Karakterini hareket ettir ve çiftliğini keşfet.</p>
+<div id="world"></div>
+
+<div class="controls">
+<button class="empty"> </button>
+<button data-key="w">▲</button>
+<button class="empty"> </button>
+<button data-key="a">◀</button>
+<button data-key="s">▼</button>
+<button data-key="d">▶</button>
+</div>
+
+<p class="note">Telefonda yön düğmelerine basılı tut. Bilgisayarda W, A, S, D tuşlarını kullan.</p>
+</div>
+
+<div class="panel">
+<h2>👕 Karakter gardırobu</h2>
+<label>Kıyafetini seç</label>
+<select id="outfit">
+<option value="farmer">🌾 Çiftçi kıyafeti</option>
+<option value="casual">👕 Günlük kıyafet</option>
+<option value="worker">🏗️ İnşaatçı kıyafeti</option>
+<option value="miner">⛏️ Madenci kıyafeti</option>
+<option value="business">💼 Takım elbise</option>
+</select>
+<p id="outfitMessage">Çiftçi kıyafeti seçili.</p>
 </div>
 
 <div class="panel">
 <h2>🌱 Arazi ve çiftlik</h2>
-<div class="item">
-**Arazi satın al**
-<p>Başlangıç arazisi: 500 XSOIL</p>
+<p>Arazi fiyatı: 500 XSOIL</p>
 <button id="buyLand">Arazi satın al</button>
-</div>
-<div class="item">
-**Çiftlik kur**
-<p>Çiftlik kuruluş maliyeti: 300 XSOIL</p>
+<p>Çiftlik kuruluşu: 300 XSOIL</p>
 <button id="buildFarm">Çiftlik kur</button>
-</div>
 </div>
 
 <div class="panel">
 <h2>🐄 Hayvancılık</h2>
-<div class="item">
-**Tavuk satın al**
-<p>Her tavuk: 50 XSOIL</p>
-<button id="buyChicken">1 tavuk satın al</button>
-</div>
-<div class="item">
-**Yumurta üret**
-<p>Her üretimde tavuk başına 2 yumurta.</p>
+<p>Bir tavuk: 50 XSOIL</p>
+<button id="buyChicken">Tavuk satın al</button>
 <button id="produce">Yumurta üret</button>
-</div>
-</div>
-
-<div class="panel">
-<h2>🏪 Ticaret pazarı</h2>
-<div class="item">
-**Yumurtalarını sat**
-<p>Her yumurta: 5 XSOIL</p>
-<button id="sell">Bütün yumurtaları sat</button>
-</div>
+<p id="eggInfo">Yumurta: 0</p>
+<button id="sell">Yumurtaları sat</button>
 </div>
 
 <div class="panel">
 <h2>🏆 Gelişim</h2>
-<p id="progress">Birinci seviyedesin.</p>
-<button id="reset">Yeni oyun başlat</button>
+<p id="progress">Seviye 1</p>
 </div>
 
 </section>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 
 <script>
-const $=id=>document.getElementById(id);
 
+const $=id=>document.getElementById(id);
 let selected=null;
 let marker=null;
+let gameData={
+money:1000,level:1,xp:0,
+land:false,farm:false,
+chickens:0,eggs:0
+};
 
 const map=L.map("map").setView([25,10],2);
 
@@ -137,7 +155,7 @@ const data=await r.json();
 data.sort((a,b)=>a.name.common.localeCompare(b.name.common));
 $("country").innerHTML="";
 data.forEach(c=>{
-const o=document.createElement("option");
+let o=document.createElement("option");
 o.value=c.name.common;
 o.textContent=c.name.common;
 if(c.name.common==="Türkiye")o.selected=true;
@@ -147,165 +165,328 @@ $("country").appendChild(o);
 }
 loadCountries();
 
-async function searchCity(){
-const city=$("city").value.trim();
-const country=$("country").value;
-if(!city){alert("Şehir adını yaz.");return;}
+$("search").onclick=async()=>{
+let city=$("city").value.trim();
+let country=$("country").value;
+if(!city)return alert("Şehir yazmalısın.");
 
 try{
-const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+
-encodeURIComponent(city+", "+country);
-const r=await fetch(url);
-const data=await r.json();
+let url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(city+", "+country);
+let r=await fetch(url);
+let d=await r.json();
+if(!d.length)return alert("Şehir bulunamadı.");
 
-if(!data.length){alert("Şehir bulunamadı.");return;}
-
-const p=data[0];
-selected={
-city:city,
-country:country,
-lat:Number(p.lat),
-lon:Number(p.lon)
-};
-
+selected={city,country,lat:+d[0].lat,lon:+d[0].lon};
 map.setView([selected.lat,selected.lon],11);
 if(marker)map.removeLayer(marker);
 marker=L.marker([selected.lat,selected.lon]).addTo(map);
-marker.bindPopup(city+" / "+country).openPopup();
 $("location").textContent="📍 "+city+" / "+country;
-}catch(e){alert("Konum bulunamadı. İnternet bağlantısını kontrol et.");}
+}catch(e){alert("Konum araması başarısız.");}
+};
+
+// 3D dünya
+
+let scene,camera,renderer,player;
+let moving={};
+let clock;
+let walking=false;
+let outfitColors={
+farmer:0x367c45,
+casual:0x2765b8,
+worker:0xe4a52b,
+miner:0x555b63,
+business:0x202c42
+};
+
+function material(color){
+return new THREE.MeshStandardMaterial({color});
 }
 
-$("search").onclick=searchCity;
+function cube(parent,w,h,d,color,x,y,z){
+let mesh=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),material(color)
+);
+mesh.position.set(x,y,z);
+parent.add(mesh);
+return mesh;
+}
 
-map.on("click",e=>{
-selected={
-city:"Haritadan seçilen konum",
-country:$("country").value,
-lat:e.latlng.lat,
-lon:e.latlng.lng
+function cylinder(parent,r1,r2,h,color,x,y,z){
+let mesh=new THREE.Mesh(
+new THREE.CylinderGeometry(r1,r2,h,12),material(color)
+);
+mesh.position.set(x,y,z);
+parent.add(mesh);
+return mesh;
+}
+
+function createCharacter(){
+player=new THREE.Group();
+
+const skin=material(0xe7b68e);
+const shirt=material(outfitColors.farmer);
+const pants=material(0x26364a);
+const shoes=material(0x292929);
+
+cube(player,0.75,0.9,0.4,shirt.color,0,1.65,0);
+
+let torso=player.children[player.children.length-1];
+torso.material=shirt;
+
+let head=new THREE.Mesh(
+new THREE.SphereGeometry(0.28,20,16),skin
+);
+head.position.set(0,2.35,0);
+player.add(head);
+
+cube(player,0.48,0.12,0.48,0x39291e,0,2.62,0);
+
+let leftArm=cube(player,0.2,0.85,0.22,shirt.color,-0.5,1.65,0);
+let rightArm=cube(player,0.2,0.85,0.22,shirt.color,0.5,1.65,0);
+
+let leftLeg=cube(player,0.25,0.75,0.3,pants.color,-0.2,0.8,0);
+let rightLeg=cube(player,0.25,0.75,0.3,pants.color,0.2,0.8,0);
+
+cube(player,0.3,0.18,0.5,shoes.color,-0.2,0.4,0.08);
+cube(player,0.3,0.18,0.5,shoes.color,0.2,0.4,0.08);
+
+player.userData={
+leftArm,rightArm,leftLeg,rightLeg,
+shirt:torso
 };
-if(marker)map.removeLayer(marker);
-marker=L.marker(e.latlng).addTo(map);
-$("location").textContent="📍 "+selected.country+" / Haritadan seçilen konum";
+
+scene.add(player);
+}
+
+function tree(x,z){
+let t=new THREE.Group();
+cylinder(t,0.15,0.2,1.2,0x70452a,0,0.6,0);
+let crown=new THREE.Mesh(
+new THREE.SphereGeometry(0.8,12,10),
+material(0x26743d)
+);
+crown.position.y=1.6;
+t.add(crown);
+t.position.set(x,0,z);
+scene.add(t);
+}
+
+function building(x,z,color){
+let b=new THREE.Group();
+cube(b,4,3,4,color,0,1.5,0);
+let roof=new THREE.Mesh(
+new THREE.ConeGeometry(3.2,2,4),
+material(0x963f2e)
+);
+roof.position.y=4;
+roof.rotation.y=Math.PI/4;
+b.add(roof);
+b.position.set(x,0,z);
+scene.add(b);
+}
+
+function init3D(){
+if(renderer){
+renderer.setSize($("world").clientWidth,440);
+return;
+}
+
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bc5dc);
+scene.fog=new THREE.Fog(0x9bc5dc,30,90);
+
+camera=new THREE.PerspectiveCamera(
+65,$("world").clientWidth/440,0.1,150
+);
+
+renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize($("world").clientWidth,440);
+$("world").appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x64734c,2));
+
+let sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(10,20,10);
+scene.add(sun);
+
+let ground=new THREE.Mesh(
+new THREE.PlaneGeometry(100,100),
+material(0x6c9c54)
+);
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+let grid=new THREE.GridHelper(100,50,0x4d7947,0x7fa66d);
+grid.position.y=0.02;
+scene.add(grid);
+
+for(let i=0;i<24;i++){
+let x=(Math.random()-0.5)*65;
+let z=(Math.random()-0.5)*65;
+if(Math.abs(x)>8||Math.abs(z)>8)tree(x,z);
+}
+
+building(8,-12,0xb8a078);
+building(-17,-8,0x9aab80);
+
+createCharacter();
+clock=new THREE.Clock();
+animate();
+}
+
+function animate(){
+requestAnimationFrame(animate);
+if(!renderer)return;
+
+let dt=Math.min(clock.getDelta(),0.05);
+let speed=5*dt;
+walking=false;
+
+if(moving.w){
+player.translateZ(-speed);
+walking=true;
+}
+if(moving.s){
+player.translateZ(speed);
+walking=true;
+}
+if(moving.a)player.rotation.y+=2*dt;
+if(moving.d)player.rotation.y-=2*dt;
+
+if(player){
+let u=player.userData;
+let swing=walking?Math.sin(performance.now()*0.012)*0.65:0;
+u.leftArm.rotation.x=swing;
+u.rightArm.rotation.x=-swing;
+u.leftLeg.rotation.x=-swing;
+u.rightLeg.rotation.x=swing;
+
+let behind=new THREE.Vector3(0,5,8);
+behind.applyQuaternion(player.quaternion);
+camera.position.lerp(
+player.position.clone().add(behind),0.12
+);
+camera.lookAt(player.position.clone().add(new THREE.Vector3(0,1.4,0)));
+}
+
+renderer.render(scene,camera);
+}
+
+function changeOutfit(name){
+if(!player)return;
+player.userData.shirt.material.color.setHex(outfitColors[name]);
+$("outfitMessage").textContent=
+"Yeni kıyafet seçildi: "+name;
+}
+
+$("outfit").onchange=e=>changeOutfit(e.target.value);
+
+// Dokunmatik hareket
+
+document.querySelectorAll("[data-key]").forEach(button=>{
+let key=button.dataset.key;
+
+button.addEventListener("pointerdown",e=>{
+e.preventDefault();
+moving[key]=true;
 });
 
-let game={
-money:1000,
-level:1,
-xp:0,
-land:false,
-farm:false,
-chickens:0,
-eggs:0,
-location:null
-};
+["pointerup","pointerleave","pointercancel"].forEach(type=>{
+button.addEventListener(type,()=>moving[key]=false);
+});
+});
 
-function save(){
-localStorage.setItem("xsoil_world_game",JSON.stringify(game));
-}
+document.addEventListener("keydown",e=>{
+let key=e.key.toLowerCase();
+if(["w","a","s","d"].includes(key))moving[key]=true;
+});
 
-function update(){
-$("money").textContent=game.money;
-$("level").textContent=game.level;
-$("xp").textContent=game.xp;
-$("land").textContent=game.land?"Satın alındı":"Yok";
-$("chickens").textContent=game.chickens;
-$("eggs").textContent=game.eggs;
-$("playerLocation").textContent="📍 "+game.location.city+" / "+game.location.country;
+document.addEventListener("keyup",e=>{
+moving[e.key.toLowerCase()]=false;
+});
 
-$("buyLand").disabled=game.land||game.money<500;
-$("buildFarm").disabled=!game.land||game.farm||game.money<300;
-$("buyChicken").disabled=!game.farm||game.money<50;
-$("produce").disabled=!game.farm||game.chickens<1;
-$("sell").disabled=game.eggs<1;
-
-$("progress").textContent=
-"Seviye "+game.level+" | Deneyim: "+game.xp+
-" | Sonraki seviyeye: "+(100-game.xp%100)+" deneyim";
-
-save();
-}
-
-function gainXP(amount){
-game.xp+=amount;
-while(game.xp>=100){
-game.xp-=100;
-game.level++;
-game.money+=200;
-alert("Tebrikler! Yeni seviye: "+game.level+" | 200 XSOIL ödül kazandın!");
-}
-}
+// Oyuna başla
 
 $("start").onclick=()=>{
-if(!selected){alert("Önce şehir seçmelisin.");return;}
-game={
-money:1000,level:1,xp:0,
-land:false,farm:false,
-chickens:0,eggs:0,
-location:selected
-};
+if(!selected)return alert("Önce şehir seçmelisin.");
+
+$("selection").classList.add("hidden");
 $("game").classList.remove("hidden");
+
+$("playerLocation").textContent=
+"📍 "+selected.city+" / "+selected.country;
+
+init3D();
 update();
-$("game").scrollIntoView({behavior:"smooth"});
 };
 
+function update(){
+$("money").textContent=gameData.money;
+$("level").textContent=gameData.level;
+$("land").textContent=gameData.land?"Satın alındı":"Yok";
+$("chickens").textContent=gameData.chickens;
+$("eggInfo").textContent="Yumurta: "+gameData.eggs;
+$("progress").textContent=
+"Seviye "+gameData.level+" | Deneyim "+gameData.xp;
+
+localStorage.setItem("xsoil_world_game",JSON.stringify({
+...gameData,location:selected
+}));
+}
+
+function xp(amount){
+gameData.xp+=amount;
+while(gameData.xp>=100){
+gameData.xp-=100;
+gameData.level++;
+gameData.money+=200;
+alert("Yeni seviye! 200 XSOIL kazandın.");
+}
+}
+
 $("buyLand").onclick=()=>{
-if(game.land||game.money<500)return;
-game.money-=500;
-game.land=true;
-gainXP(20);
-update();
+if(gameData.land||gameData.money<500)return;
+gameData.money-=500;
+gameData.land=true;
+xp(20);update();
 };
 
 $("buildFarm").onclick=()=>{
-if(!game.land||game.farm||game.money<300)return;
-game.money-=300;
-game.farm=true;
-gainXP(20);
-update();
+if(!gameData.land||gameData.farm||gameData.money<300)return;
+gameData.money-=300;
+gameData.farm=true;
+xp(20);update();
 };
 
 $("buyChicken").onclick=()=>{
-if(!game.farm||game.money<50)return;
-game.money-=50;
-game.chickens++;
-gainXP(5);
-update();
+if(!gameData.farm||gameData.money<50)return;
+gameData.money-=50;
+gameData.chickens++;
+xp(5);update();
 };
 
 $("produce").onclick=()=>{
-if(!game.farm||game.chickens<1)return;
-game.eggs+=game.chickens*2;
-gainXP(10);
-update();
+if(!gameData.farm||gameData.chickens<1)return;
+gameData.eggs+=gameData.chickens*2;
+xp(10);update();
 };
 
 $("sell").onclick=()=>{
-if(game.eggs<1)return;
-game.money+=game.eggs*5;
-game.eggs=0;
-gainXP(15);
-update();
+if(!gameData.eggs)return;
+gameData.money+=gameData.eggs*5;
+gameData.eggs=0;
+xp(15);update();
 };
 
-$("reset").onclick=()=>{
-if(!confirm("Oyunun tüm ilerlemesi silinsin mi?"))return;
-localStorage.removeItem("xsoil_world_game");
-location.reload();
-};
+window.addEventListener("resize",()=>{
+if(renderer&&$("game").classList.contains("hidden")===false){
+camera.aspect=$("world").clientWidth/440;
+camera.updateProjectionMatrix();
+renderer.setSize($("world").clientWidth,440);
+}
+});
 
-const saved=localStorage.getItem("xsoil_world_game");
-if(saved){
-try{
-const old=JSON.parse(saved);
-if(old.location&&typeof old.money==="number"){
-game=old;
-$("game").classList.remove("hidden");
-update();
-}
-}catch(e){}
-}
 </script>
 </body>
 </html>
