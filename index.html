@@ -271,16 +271,19 @@ t.position.set(x,0,z);
 scene.add(t);
 }
 
+
 function building(x,z,color){
   let b=new THREE.Group();
 
   let wall=new THREE.MeshStandardMaterial({color:color});
-  let roofMat=new THREE.MeshStandardMaterial({color:0x713b32});
+  let roof=new THREE.MeshStandardMaterial({color:0x713b32});
   let glass=new THREE.MeshStandardMaterial({
     color:0x76c9e8,
     metalness:0.25,
     roughness:0.2
   });
+  let wood=new THREE.MeshStandardMaterial({color:0x633d25});
+  let trim=new THREE.MeshStandardMaterial({color:0xf0dfbd});
 
   function part(w,h,d,mat,px,py,pz){
     let mesh=new THREE.Mesh(
@@ -290,34 +293,45 @@ function building(x,z,color){
     b.add(mesh);
   }
 
-  part(4,3,4,wall,0,1.5,0);
-  part(4.3,0.2,4.3,
-    new THREE.MeshStandardMaterial({color:0x777777}),
-    0,0.1,0);
+  // Temel ve duvarlar
+  part(4.2,0.2,4.2,trim,0,0.1,0);
+  part(4,3,4,wall,0,1.6,0);
 
-  let roof1=new THREE.Mesh(
-    new THREE.BoxGeometry(2.5,0.2,4.5),roofMat
-  );
-  roof1.position.set(-0.95,3.15,0);
+  // Çatı
+  part(2.5,0.2,4.5,roof,-0.95,3.15,0);
+  part(2.5,0.2,4.5,roof,0.95,3.15,0);
+
+  let roof1=b.children[2];
+  let roof2=b.children[3];
   roof1.rotation.z=-0.55;
-  b.add(roof1);
-
-  let roof2=roof1.clone();
-  roof2.position.x=0.95;
   roof2.rotation.z=0.55;
-  b.add(roof2);
 
-  part(0.9,1.8,0.15,
-    new THREE.MeshStandardMaterial({color:0x633d25}),
-    0,0.9,2.08);
+  // Ön kapı
+  part(0.9,1.8,0.15,wood,0,0.9,2.08);
+  part(0.12,0.12,0.04,trim,0.3,0.9,2.18);
 
-  part(0.85,0.8,0.12,glass,-1.2,1.8,2.08);
-  part(0.85,0.8,0.12,glass,1.2,1.8,2.08);
+  // Pencereler
+  part(0.95,0.85,0.12,trim,-1.25,1.8,2.08);
+  part(0.82,0.72,0.08,glass,-1.25,1.8,2.16);
+
+  part(0.95,0.85,0.12,trim,1.25,1.8,2.08);
+  part(0.82,0.72,0.08,glass,1.25,1.8,2.16);
+
+  // Pencere bölmeleri
+  part(0.06,0.75,0.04,wood,-1.25,1.8,2.22);
+  part(0.06,0.75,0.04,wood,1.25,1.8,2.22);
+
+  // Giriş merdiveni
+  part(1.5,0.2,0.55,trim,0,0.2,2.35);
+  part(1.2,0.15,0.35,trim,0,0.35,2.65);
+
+  // Baca
+  part(0.45,1,0.45,trim,1.25,3.7,-0.8);
 
   b.position.set(x,0,z);
   scene.add(b);
-
 }
+
 
 function init3D(){
 if(renderer){
