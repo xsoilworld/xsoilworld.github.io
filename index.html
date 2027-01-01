@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XSOIL WORLD</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#090a0c;--panel:#151619;--gold:#d8b45e;--gold2:#a98537;--muted:#a9a39a;--line:#403521;--green:#6fa77c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c1912,#090a0c 48%);color:#f4f0e6;font:15px system-ui,Arial}
+header{padding:17px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0d0e10}
+.logo{font-size:25px;font-weight:950;letter-spacing:2px;color:var(--gold)}
+main{max-width:1200px;margin:auto;padding:18px 14px}
+.hero{background:linear-gradient(120deg,#2b2110,#141414);border:1px solid #67502a;border-radius:18px;padding:20px;margin-bottom:15px}
+h1{margin:0 0 6px;color:var(--gold);font-size:clamp(23px,4vw,36px)}h2{font-size:19px;margin:0 0 13px;color:#e8d29a}p{color:#bcb7ae;line-height:1.5;margin:8px 0}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.card{background:linear-gradient(145deg,#191a1d,#111214);border:1px solid #3b3326;border-radius:15px;padding:15px;margin-bottom:14px}
+#map{height:390px;border-radius:11px;z-index:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stat{background:#211d16;padding:11px;border-radius:10px;border:1px solid #352b1c}.stat small{display:block;color:#b9a77e}.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:3px}
+button,input,select{font:inherit;border-radius:9px;padding:10px 12px}button{background:var(--gold);color:#17130a;border:0;font-weight:800;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{width:100%;background:#0d0e10;color:#fff;border:1px solid #5b492b;margin:5px 0 9px}
+.secondary{background:#29251d;color:#e4c778;border:1px solid #69552f}.small{font-size:12px;color:#918b80}.notice{color:var(--gold);min-height:21px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.tab{background:#24211a;color:#d7c18b;border:1px solid #564629;padding:9px 12px}.tab.active{background:var(--gold);color:#17130a}
+.panel{display:none}.panel.active{display:block}
+.item{border:1px solid #51432b;background:#171716;border-radius:11px;padding:12px;margin:9px 0}
+.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.price{color:var(--gold);font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.badge{font-size:11px;border:1px solid #6a552d;color:#d9bd78;border-radius:20px;padding:3px 8px}
+.progress{height:7px;background:#34302a;border-radius:9px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#96712e,#e6c66e)}
+footer{color:#817c73;font-size:11px;padding:5px 2px 20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:320px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">XSOIL WORLD</div><div class="badge">STRATEJİ · DÜNYA · EKONOMİ</div></header>
+<main>
+<section class="hero"><h1>Kendi dijital dünyanı kur.</h1><p>Şehir seç, arazini sahiplen, işletmeler kur, üretim yap, görevleri tamamla ve ekonomini büyüt.</p></section>
+<div class="grid">
+<section>
+ <div class="card"><h2>🌍 Dünya haritası</h2><p>Başlangıç şehrini haritadan seç. Haritadaki bölgeler oyun içi temsili alanlardır.</p><div id="map"></div><p class="small">Harita © OpenStreetMap katkıcıları. Harita için internet gerekir.</p></div>
+ <div class="card"><h2>📍 Seçili bölge</h2><div class="item"><div class="itemhead"><b id="cityName">Çanakkale</b><span class="badge">Başlangıç bölgesi</span></div><p id="cityDesc">Kendi ekonomik merkezini kurmaya başla.</p><button id="claimBtn">Ücretsiz başlangıç arazini al</button></div><p class="notice" id="notice">Haritadan şehir seçebilir veya Çanakkale ile başlayabilirsin.</p></div>
+</section>
+<aside>
+ <div class="card"><h2>👤 Oyuncu merkezi</h2><label>Oyuncu adı</label><input id="player" maxlength="24" placeholder="Oyuncu adını yaz"><button class="secondary" id="savePlayer">Profili kaydet</button>
+ <div class="stats" style="margin-top:13px">
+  <div class="stat"><small>Oyun puanı</small><strong id="points">250</strong></div>
+  <div class="stat"><small>Arazi</small><strong id="lands">0</strong></div>
+  <div class="stat"><small>Seviye</small><strong id="level">1</strong></div>
+ </div>
+ <p class="small">Oyuncu verileri bu tarayıcıda saklanır.</p></div>
+ <div class="card"><h2>📊 İlerleme</h2><b id="xpText">0 / 100 XP</b><div class="progress"><span id="xpBar" style="width:0%"></span></div><p id="rankText">Acemi Kurucu</p></div>
+</aside>
+</div>
+<div class="card">
+ <div class="tabs">
+  <button class="tab active" data-tab="business">🏗️ İşletmeler</button>
+  <button class="tab" data-tab="tasks">📋 Görevler</button>
+  <button class="tab" data-tab="market">🛒 Pazar</button>
+  <button class="tab" data-tab="inventory">📦 Depom</button>
+ </div>
+ <section class="panel active" id="business">
+  <h2>🏗️ İşletme kur ve üret</h2><p>Arazini aldıktan sonra işletme kurabilirsin. Her işletme tur başına oyun puanı üretir.</p>
+  <div id="businessList"></div>
+  <button id="collectBtn" class="secondary">Üretim gelirini topla</button>
+  <p class="notice" id="productionNotice"></p>
+ </section>
+ <section class="panel" id="tasks">
+  <h2>📋 Görev merkezi</h2><p>Görevleri tamamlayarak puan ve deneyim kazan.</p><div id="taskList"></div>
+ </section>
+ <section class="panel" id="market">
+  <h2>🛒 Oyun içi pazar</h2><p>Ürettiğin kaynakları sanal pazarda sat. Bu pazar yalnızca demo oyun ekonomisidir.</p><div id="marketList"></div>
+ </section>
+ <section class="panel" id="inventory">
+  <h2>📦 Depo ve varlıkların</h2><div id="inventoryList"></div>
+  <div class="item"><b>Arazi seviyesi</b><p id="landLevel">Henüz arazi alınmadı.</p><button id="upgradeBtn" class="secondary">Araziyi geliştir · 100 puan</button></div>
+ </section>
+</div>
+<footer>Bu ücretsiz prototipte puanlar sanaldır. Gerçek XSOIL tokeni, gerçek arazi tapusu, gerçek para transferi, çevrimiçi hesap veya çok oyunculu sunucu bağlantısı bulunmaz. Oyun verileri yalnızca kullanılan tarayıcıda saklanır.</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const cities=[
+{name:"Çanakkale",lat:40.1467,lng:26.4086,desc:"Tarım, turizm ve ticaret için başlangıç bölgesi."},
+{name:"İstanbul",lat:41.0082,lng:28.9784,desc:"Ticaret ve sanayi merkezi."},
+{name:"Ankara",lat:39.9334,lng:32.8597,desc:"Üretim ve hizmet ekonomisi."},
+{name:"İzmir",lat:38.4237,lng:27.1428,desc:"Liman, tarım ve turizm fırsatları."},
+{name:"Antalya",lat:36.8969,lng:30.7133,desc:"Turizm ve tarımsal üretim bölgesi."},
+{name:"Bursa",lat:40.1885,lng:29.0610,desc:"Sanayi ve tarım bölgesi."},
+{name:"Gaziantep",lat:37.0662,lng:37.3833,desc:"Üretim ve ticaret bölgesi."}
+];
+const types=[
+{id:"farm",name:"🌾 Tarım Çiftliği",cost:100,income:35,resource:"Ürün",desc:"Her üretim turunda tarımsal ürün üretir."},
+{id:"factory",name:"🏭 Üretim Atölyesi",cost:180,income:55,resource:"Mal",desc:"Sanayi ürünü üretir."},
+{id:"shop",name:"🏬 Ticaret Merkezi",cost:150,income:45,resource:"Ticaret",desc:"Ticaret geliri oluşturur."},
+{id:"hotel",name:"🏨 Turizm Tesisi",cost:220,income:70,resource:"Turizm",desc:"Turizm geliri oluşturur."}
+];
+const taskDefs=[
+{id:"claim",name:"İlk arazini sahiplen",desc:"Başlangıç arazini al.",reward:100,xp:30,check:s=>s.claimed},
+{id:"build",name:"İlk işletmeni kur",desc:"Herhangi bir işletme kur.",reward:80,xp:25,check:s=>s.buildings.length>0},
+{id:"produce",name:"Üretim yap",desc:"Üretim gelirini en az bir kez topla.",reward:60,xp:20,check:s=>s.collections>0},
+{id:"market",name:"İlk satışını yap",desc:"Pazarda kaynak sat.",reward:75,xp:25,check:s=>s.sales>0},
+{id:"expand",name:"Ekonomini büyüt",desc:"İki işletmeye sahip ol.",reward:120,xp:40,check:s=>s.buildings.length>=2}
+];
+const KEY="xsoil-world-v04";
+const fresh={player:"",city:"Çanakkale",claimed:false,points:250,level:1,xp:0,buildings:[],inventory:{Ürün:0,Mal:0,Ticaret:0,Turizm:0},collections:0,sales:0,done:[]};
+let state;try{state={...fresh,...JSON.parse(localStorage.getItem(KEY)||"{}")};state.inventory={...fresh.inventory,...(state.inventory||{})};state.buildings=state.buildings||[];state.done=state.done||[]}catch(e){state={...fresh}}
+let selected=state.city;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function addXP(n){state.xp+=n;while(state.xp>=100){state.xp-=100;state.level++;state.points+=50}}
+function render(){
+ $("player").value=state.player;$("points").textContent=state.points;$("lands").textContent=state.claimed?1:0;$("level").textContent=state.level;
+ $("cityName").textContent=selected;$("cityDesc").textContent=(cities.find(c=>c.name===selected)||cities[0]).desc;
+ $("claimBtn").disabled=state.claimed;$("claimBtn").textContent=state.claimed?"Başlangıç arazisi alındı":"Ücretsiz başlangıç arazini al";
+ $("xpText").textContent=state.xp+" / 100 XP";$("xpBar").style.width=state.xp+"%";
+ $("rankText").textContent=state.level<3?"Acemi Kurucu":state.level<6?"Gelişen Girişimci":"Dünya Kurucusu";
+ $("landLevel").textContent=state.claimed?"Seviye "+state.level+" · "+state.city:"Henüz arazi alınmadı.";
+ $("upgradeBtn").disabled=!state.claimed||state.points<100;
+ $("businessList").innerHTML=types.map(t=>{let count=state.buildings.filter(x=>x===t.id).length;return `<div class="item"><div class="itemhead"><b>${t.name}</b><span class="price">${t.cost} puan</span></div><p>${t.desc} Üretim: ${t.income} puan / tur.</p><div class="row"><span class="small">Kurulu: ${count}</span><button data-build="${t.id}" ${!state.claimed||state.points<t.cost?"disabled":""}>İşletme kur</button></div></div>`}).join("");
+ document.querySelectorAll("[data-build]").forEach(b=>b.onclick=()=>{let t=types.find(x=>x.id===b.dataset.build);if(!state.claimed||state.points<t.cost)return;state.points-=t.cost;state.buildings.push(t.id);addXP(15);$("notice").textContent=t.name+" kuruldu.";save()});
+ $("taskList").innerHTML=taskDefs.map(t=>{let ok=t.check(state),done=state.done.includes(t.id);return `<div class="item"><div class="itemhead"><b>${t.name}</b><span class="badge">${done?"Tamamlandı":ok?"Hazır":"Devam ediyor"}</span></div><p>${t.desc}</p><span class="price">Ödül: ${t.reward} puan · ${t.xp} XP</span><p><button data-task="${t.id}" ${!ok||done?"disabled":""}>${done?"Alındı":"Ödülü al"}</button></p></div>`}).join("");
+ document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{let t=taskDefs.find(x=>x.id===b.dataset.task);if(!t.check(state)||state.done.includes(t.id))return;state.done.push(t.id);state.points+=t.reward;addXP(t.xp);save()});
+ $("marketList").innerHTML=types.map(t=>`<div class="item"><div class="itemhead"><b>${t.resource}</b><span class="price">Satış: 25 puan / adet</span></div><p>Depodaki miktar: ${state.inventory[t.resource]||0}</p><button data-sell="${t.resource}" ${(state.inventory[t.resource]||0)<1?"disabled":""}>1 adet sat</button></div>`).join("");
+ document.querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{let r=b.dataset.sell;if(state.inventory[r]<1)return;state.inventory[r]--;state.points+=25;state.sales++;addXP(5);save();$("notice").textContent=r+" satıldı."});
+ $("inventoryList").innerHTML=Object.entries(state.inventory).map(([k,v])=>`<div class="item itemhead"><b>${k}</b><span class="price">${v} adet</span></div>`).join("")+`<div class="item"><b>İşletmeler</b><p>${state.buildings.length} kurulu işletme</p></div>`;
+}
+const map=L.map("map").setView([39.1,32.8],5);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+cities.forEach(c=>{let m=L.marker([c.lat,c.lng]).addTo(map).bindPopup("<b>"+c.name+"</b><br>Şehir seçmek için dokun");m.on("click",()=>{selected=c.name;render();$("notice").textContent=c.name+" seçildi."})});
+$("savePlayer").onclick=()=>{state.player=$("player").value.trim()||"Yeni Oyuncu";save();$("notice").textContent="Oyuncu profili kaydedildi."};
+$("claimBtn").onclick=()=>{if(state.claimed)return;state.claimed=true;state.city=selected;state.points+=50;addXP(20);save();$("notice").textContent=selected+" başlangıç arazisi alındı. +50 puan!"};
+$("upgradeBtn").onclick=()=>{if(!state.claimed||state.points<100)return;state.points-=100;state.level++;addXP(10);save();$("notice").textContent="Arazi seviyesi yükseltildi."};
+$("collectBtn").onclick=()=>{if(!state.buildings.length){$("productionNotice").textContent="Önce bir işletme kurmalısın.";return}let total=0;state.buildings.forEach(id=>{let t=types.find(x=>x.id===id);total+=t.income;state.inventory[t.resource]=(state.inventory[t.resource]||0)+1});state.points+=total;state.collections++;addXP(10);save();$("productionNotice").textContent="Üretim tamamlandı: +"+total+" puan ve kaynaklar depoya eklendi."};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
+render();
+</script>
+</body></html>
