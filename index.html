@@ -299,6 +299,7 @@ j.name+": "+workers.filter(w=>w.name===j.name).length
 }
 window.hireXsoil=function(i){
 workers.push(jobs[i]);
+ window.dispatchEvent(new CustomEvent("xsoil-hire",{detail:{job:jobs[i].name}}));
 render();
 };
 render();
