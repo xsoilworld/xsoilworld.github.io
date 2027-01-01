@@ -488,4 +488,49 @@ document.head.appendChild(s);
 })();
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const levels = [
+"Çırak Çiftçi",
+"Usta Çiftçi",
+"Tarım Girişimcisi",
+"Madenci",
+"Maden İşletmecisi",
+"Sanayici",
+"Fabrika Sahibi",
+"Emlak Yatırımcısı",
+"Şehir Geliştiricisi",
+"Ticaret Uzmanı",
+"Ekonomi Lideri",
+"XSOIL Dünya Lideri"
+];
+
+let level = 0;
+
+const panel = document.createElement("div");
+panel.style.cssText =
+"background:#151619;color:#e2bd65;padding:20px;margin:20px;border:1px solid #d8b45e;border-radius:12px";
+
+document.body.appendChild(panel);
+
+function update(){
+panel.innerHTML =
+"<h2>🌍 XSOIL WORLD</h2>"+
+"<h3>Seviye "+(level+1)+" / 12</h3>"+
+"<h3>"+levels[level]+"</h3>"+
+"<button id='nextLevel'>Sonraki seviye</button>";
+
+document.getElementById("nextLevel").onclick=function(){
+if(level<11){
+level++;
+update();
+}
+};
+}
+update();
+
+});
+</script>
+
 </body></html>
