@@ -132,4 +132,138 @@ $("collectBtn").onclick=()=>{if(!state.buildings.length){$("productionNotice").t
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active")});
 render();
 </script>
-</body></html>
+ 
+<section id="xsoil3d" style="margin:20px 0;padding:16px;background:#151515;border:1px solid #c5a34e;border-radius:16px;color:#e5c66d">
+<h2>🌍 XSOIL WORLD - Yaşayan Çanakkale</h2>
+<p>🚜 Çiftçiler | ⛏️ Madenciler | 🏭 Fabrika çalışanları</p>
+<div id="xsoil3dview" style="height:360px;border-radius:12px;overflow:hidden;background:#9ac5d6"></div>
+<p style="color:#ddd">İşçiler çalışıyor, üretim devam ediyor!</p>
+</section>
+<script>
+(function(){
+const host=document.getElementById("xsoil3dview");
+if(!host || host.dataset.ready)return;
+host.dataset.ready="1";
+function start(){
+const T=window.THREE;
+if(!T){host.textContent="3D motoru yüklenemedi.";return;}
+const scene=new T.Scene();
+scene.background=new T.Color(0x9ac5d6);
+const camera=new T.PerspectiveCamera(45,host.clientWidth/360,.1,100);
+camera.position.set(13,13,17);
+camera.lookAt(0,0,0);
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(host.clientWidth,360);
+host.appendChild(renderer.domElement);
+scene.add(new T.HemisphereLight(0xffffff,0x52634a,2));
+const sun=new T.DirectionalLight(0xffffff,2);
+sun.position.set(8,15,8);
+scene.add(sun);
+function material(color){
+return new T.MeshStandardMaterial({color});
+}
+function block(x,y,z,w,h,d,color){
+const obj=new T.Mesh(new T.BoxGeometry(w,h,d),material(color));
+obj.position.set(x,y,z);
+scene.add(obj);
+return obj;
+}
+// Yeşil arazi
+block(0,-.3,0,20,.5,16,0x527b43);
+// Tarla
+block(-5,.02,-4,7,.12,5,0x80552d);
+for(let i=0;i<7;i++){
+block(-8+i*.9,.12,-4,.07,.08,4,0xe2bb53);
+}
+// Fabrika
+block(4,1,-4,4,2,3,0x777d83);
+block(5,2.5,-4,.8,1,.8,0x555b60);
+// Maden
+block(-5,.8,4,4,1.6,2,0x635044);
+block(-5,1,2.9,1.8,1.5,.15,0x252525);
+// Ağaçlar
+for(let i=0;i<8;i++){
+const x=-8+(i%4)*5;
+const z=5+Math.floor(i/4)*2;
+const trunk=new T.Mesh(new T.CylinderGeometry(.12,.16,.8,7),material(0x79502c));
+trunk.position.set(x,.3,z);
+scene.add(trunk);
+const leaves=new T.Mesh(new T.SphereGeometry(.65,8,6),material(0x276b3c));
+leaves.position.set(x,1,z);
+scene.add(leaves);
+}
+// İşçiler
+const workers=[];
+function worker(color,x,z,area){
+const g=new T.Group();
+const body=new T.Mesh(new T.CylinderGeometry(.22,.3,.75,8),material(color));
+body.position.y=.65;
+g.add(body);
+const head=new T.Mesh(new T.SphereGeometry(.23,10,8),material(0xf0bd8b));
+head.position.y=1.2;
+g.add(head);
+const legs=[];
+for(let i=0;i<2;i++){
+const leg=new T.Mesh(new T.BoxGeometry(.13,.5,.15),material(0x333333));
+leg.position.set(i===0?-.12:.12,.2,0);
+g.add(leg);
+legs.push(leg);
+}
+scene.add(g);
+workers.push({g,x,z,area,legs,phase:Math.random()*6});
+}
+worker(0xe4bd48,-5,-4,0);
+worker(0xe4bd48,-4,-3,0);
+worker(0x777777,-5,4,1);
+worker(0x777777,-6,4,1);
+worker(0x347fc4,4,-2,2);
+worker(0x347fc4,5,-3,2);
+// Traktör
+const tractor=new T.Group();
+const base=new T.Mesh(new T.BoxGeometry(1.4,.5,.8),material(0xd9a52d));
+base.position.y=.65;
+tractor.add(base);
+const cabin=new T.Mesh(new T.BoxGeometry(.6,.7,.7),material(0x477a9c));
+cabin.position.set(-.15,1.15,0);
+tractor.add(cabin);
+for(const x of [-.45,.5]){
+for(const z of [-.48,.48]){
+const wheel=new T.Mesh(new T.CylinderGeometry(.3,.3,.16,12),material(0x222222));
+wheel.rotation.x=Math.PI/2;
+wheel.position.set(x,.35,z);
+tractor.add(wheel);
+}}
+tractor.position.set(-7,0,-4);
+scene.add(tractor);
+// Hareket
+let t=0;
+function animate(){
+requestAnimationFrame(animate);
+t+=.018;
+workers.forEach((w,i)=>{
+const a=t*(w.area===1?.7:1)+w.phase;
+const radius=w.area===0?2:w.area===1?1.2:1.5;
+w.g.position.set(w.x+Math.cos(a)*radius,0,w.z+Math.sin(a)*radius);
+w.g.rotation.y=-a;
+w.legs.forEach((l,j)=>l.rotation.x=Math.sin(t*7+i+j)*.5);
+});
+tractor.position.x=-7+Math.sin(t*.5)*1.5;
+renderer.render(scene,camera);
+}
+animate();
+window.addEventListener("resize",()=>{
+const width=host.clientWidth;
+camera.aspect=width/360;
+camera.updateProjectionMatrix();
+renderer.setSize(width,360);
+});
+}
+const script=document.createElement("script");
+script.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js";
+script.onload=start;
+script.onerror=()=>host.textContent="3D kütüphanesi yüklenemedi.";
+document.head.appendChild(script);
+})();
+</script>
+/body></html>
