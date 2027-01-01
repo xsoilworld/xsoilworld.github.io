@@ -266,4 +266,42 @@ script.onerror=()=>host.textContent="3D kütüphanesi yüklenemedi.";
 document.head.appendChild(script);
 })();
 </script>
+ <section id="worker-center" style="margin:25px 0;padding:20px;background:#171717;border:1px solid #d9b75d;border-radius:18px;color:#eee">
+<h2 style="color:#e4c36c">👷 XSOIL İşçi Merkezi</h2>
+<p>İşçilerini işe al, maaşlarını yönet ve üretimini büyüt.</p>
+<div id="worker-list"></div>
+<h3 style="color:#e4c36c">İşletme çalışanları</h3>
+<div id="worker-total">Henüz çalışan yok.</div>
+</section>
+<script>
+(function(){
+const jobs=[
+{name:"Çiftçi",emoji:"👨‍🌾",uniform:"Hasır şapka, yeşil gömlek ve kahverengi tulum",salary:500,production:35,color:"#368b45"},
+{name:"Maden işçisi",emoji:"⛑️",uniform:"Sarı baret, fosforlu yelek ve iş botu",salary:700,production:50,color:"#e5b52d"},
+{name:"Emlakçı",emoji:"🤵",uniform:"Lacivert takım elbise, beyaz gömlek ve kravat",salary:900,production:65,color:"#243b70"},
+{name:"Fabrika işçisi",emoji:"👷",uniform:"Mavi iş tulumu, turuncu baret ve eldiven",salary:650,production:55,color:"#2879bd"}
+];
+let workers=[];
+const list=document.getElementById("worker-list");
+function render(){
+list.innerHTML=jobs.map((j,i)=>`
+<div style="padding:14px;margin:12px 0;background:#24211b;border:1px solid #62512c;border-radius:12px">
+<div style="font-size:22px">${j.emoji} <b>${j.name}</b></div>
+<p>${j.uniform}</p>
+<p>Maaş: ${j.salary} TL / gün</p>
+<p>Üretim: ${j.production} puan / gün</p>
+<button onclick="hireXsoil(${i})" style="background:#e2bd65;padding:12px 20px;border:0;border-radius:9px;font-weight:bold">İşçi işe al</button>
+</div>`).join("");
+document.getElementById("worker-total").innerHTML=
+workers.length+" çalışan<br>"+jobs.map(j=>
+j.name+": "+workers.filter(w=>w.name===j.name).length
+).join("<br>");
+}
+window.hireXsoil=function(i){
+workers.push(jobs[i]);
+render();
+};
+render();
+})();
+</script>
 </body></html>
