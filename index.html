@@ -3,75 +3,77 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XSOIL WORLD</title>
 
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  padding: 20px;
-  background: #101820;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  margin:0;
+  background:#090f14;
+  color:white;
+  font-family:Arial,sans-serif;
 }
 
 header {
-  padding: 25px 10px;
-  border-bottom: 2px solid #d8b45e;
+  text-align:center;
+  padding:22px 10px;
+  border-bottom:2px solid #d8b45e;
 }
 
-h1 {
-  color: #d8b45e;
-  font-size: 30px;
+h1 { color:#d8b45e; }
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:16px;
 }
 
 .panel {
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 22px;
-  background: #1b2b36;
-  border: 1px solid #d8b45e;
-  border-radius: 14px;
+  background:#172630;
+  padding:18px;
+  border:1px solid #d8b45e;
+  border-radius:12px;
+  margin-bottom:16px;
 }
 
-.info {
-  background: #263d49;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 9px;
+input, select, button {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border-radius:7px;
+  font-size:16px;
+}
+
+input, select {
+  background:#263c49;
+  color:white;
+  border:1px solid #60717a;
 }
 
 button {
-  background: #d8b45e;
-  color: #101820;
-  border: none;
-  border-radius: 8px;
-  padding: 14px 24px;
-  font-size: 17px;
-  font-weight: bold;
-  margin: 10px;
+  background:#d8b45e;
+  color:#101820;
+  border:0;
+  font-weight:bold;
 }
 
-button:disabled {
-  opacity: 0.4;
+#map {
+  height:420px;
+  width:100%;
+  border-radius:10px;
+  border:2px solid #d8b45e;
 }
 
-.progress {
-  background: #40515a;
-  height: 12px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.bar {
-  background: #d8b45e;
-  height: 100%;
-  width: 0%;
+.result {
+  padding:14px;
+  background:#263c49;
+  border-radius:8px;
+  margin-top:12px;
 }
 
 </style>
@@ -84,138 +86,224 @@ button:disabled {
 <p>Gerçek dünya, gerçek üretim, dijital ekonomi.</p>
 </header>
 
+<main>
+
 <div class="panel">
+<h2>🌎 Dünyanı Seç</h2>
+<p>Önce ülkeni, sonra şehrini belirle.</p>
 
-<h2>Oyuna Hoş Geldin</h2>
+<label>Ülke seç</label>
+<select id="country">
+<option value="Türkiye">Türkiye</option>
+</select>
 
-<p>Dünyanı kur, üret, geliştir ve ticaret yap!</p>
+<label>Şehir seç veya şehir adını yaz</label>
+<input id="city" placeholder="Örnek: İstanbul, Ankara, Girne">
 
-<div class="info">
-<h3 id="level">Seviye 1 / 12</h3>
-<h2 id="title">Çırak Çiftçi</h2>
-<p id="description">XSOIL WORLD maceran başlıyor.</p>
+<button id="search">🔍 Şehri haritada bul</button>
+
+<div id="map"></div>
+
+<div class="result">
+<h3>📍 Başlangıç konumun</h3>
+<p id="location">Henüz konum seçilmedi.</p>
+<p id="coordinates"></p>
 </div>
 
-<div class="info">
-<p>⭐ Deneyim: <span id="xp">0</span></p>
-<p>💰 Başlangıç sermayesi: <span id="money">1000</span> XSOIL</p>
+<button id="start">🚀 Bu şehirde oyuna başla</button>
+
+<p id="message"></p>
 </div>
 
-<div class="progress">
-<div class="bar" id="bar"></div>
+<div class="panel">
+<h2>🏗️ XSOIL WORLD</h2>
+<p>Ülkeni seç, arazini kur, üretime başla ve dünyayla ticaret yap.</p>
+<p>🌾 Tarım | 🐄 Hayvancılık | 🏭 Üretim | 💰 Ticaret</p>
 </div>
 
-<p id="status">İlk seviyedesin. Başarılar!</p>
+</main>
 
-<button id="next">Sonraki seviye</button>
-
-<button id="reset">Oyunu yeniden başlat</button>
-
-</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-document.addEventListener("DOMContentLoaded", function() {
+const country = document.getElementById("country");
+const city = document.getElementById("city");
+const locationText = document.getElementById("location");
+const coordinates = document.getElementById("coordinates");
 
-const levels = [
-"Çırak Çiftçi",
-"Üretici",
-"Hayvan Yetiştiricisi",
-"Tüccar",
-"Usta Zanaatkâr",
-"İşletmeci",
-"Girişimci",
-"Şehir Yöneticisi",
-"Bölge Lideri",
-"Ülke Yöneticisi",
-"Dünya Girişimcisi",
-"XSOIL Dünya Lideri"
-];
+let selected = null;
+let marker = null;
 
-const descriptions = [
-"İlk arazini keşfet ve üretime başla.",
-"Tarım ürünleri üretimini geliştir.",
-"Hayvan yetiştir, süt ve yumurta üret.",
-"Ürünlerini pazarda sat.",
-"Yeni üretim alanları oluştur.",
-"Kendi işletmeni büyüt.",
-"Yeni yatırımlar yap.",
-"Şehir ekonomisini geliştir.",
-"Bölgesel ticareti yönet.",
-"Ülke ekonomisine yön ver.",
-"Uluslararası ticarete katıl.",
-"XSOIL WORLD dünyasında lider ol."
-];
+// Dünya haritası
 
-let level = 0;
-let xp = 0;
-let money = 1000;
+const map = L.map("map").setView([25,10],2);
 
-const next = document.getElementById("next");
+L.tileLayer(
+"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+{
+  maxZoom:18,
+  attribution:"© OpenStreetMap"
+}
+).addTo(map);
 
-function update() {
+// Ülkeleri yükle
 
-document.getElementById("level").textContent =
-"Seviye " + (level + 1) + " / 12";
+async function loadCountries() {
 
-document.getElementById("title").textContent =
-levels[level];
+try {
 
-document.getElementById("description").textContent =
-descriptions[level];
+const response = await fetch(
+"https://restcountries.com/v3.1/all?fields=name"
+);
 
-document.getElementById("xp").textContent = xp;
+const data = await response.json();
 
-document.getElementById("money").textContent = money;
+const names = data
+.map(item => item.name.common)
+.sort((a,b)=>a.localeCompare(b,"tr"));
 
-document.getElementById("bar").style.width =
-((level + 1) / 12 * 100) + "%";
+country.innerHTML = "";
 
-if (level === 11) {
+names.forEach(name => {
 
-document.getElementById("status").textContent =
-"Tebrikler! XSOIL Dünya Lideri oldun!";
+const option = document.createElement("option");
+option.value = name;
+option.textContent = name;
 
-next.disabled = true;
+if(name === "Türkiye") option.selected = true;
 
-} else {
+country.appendChild(option);
 
-document.getElementById("status").textContent =
-"Yeni seviyeye geçmek için düğmeye bas.";
+});
 
-next.disabled = false;
+} catch(error) {
+
+country.innerHTML =
+'<option value="Türkiye">Türkiye</option>' +
+'<option value="Germany">Almanya</option>' +
+'<option value="United States">ABD</option>' +
+'<option value="Turkmenistan">Türkmenistan</option>';
 
 }
 
 }
 
-next.onclick = function() {
+loadCountries();
 
-if (level < 11) {
+// Şehir arama
 
-level++;
+async function searchCity() {
 
-xp += 100;
+const cityName = city.value.trim();
+const countryName = country.value;
 
-money += 500;
-
-update();
-
+if(!cityName) {
+alert("Lütfen şehir adını yaz.");
+return;
 }
 
+locationText.textContent = "Konum aranıyor...";
+
+try {
+
+const query = cityName + ", " + countryName;
+
+const url =
+"https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" +
+encodeURIComponent(query);
+
+const response = await fetch(url);
+const data = await response.json();
+
+if(!data.length) {
+locationText.textContent = "Şehir bulunamadı. Başka bir ad deneyin.";
+return;
+}
+
+const place = data[0];
+
+const lat = Number(place.lat);
+const lon = Number(place.lon);
+
+selected = {
+country:countryName,
+city:cityName,
+lat:lat,
+lon:lon
 };
 
-document.getElementById("reset").onclick = function() {
+map.setView([lat,lon],11);
 
-level = 0;
-xp = 0;
-money = 1000;
+if(marker) map.removeLayer(marker);
 
-update();
+marker = L.marker([lat,lon])
+.addTo(map)
+.bindPopup(cityName + " / " + countryName)
+.openPopup();
 
+locationText.textContent =
+cityName + " / " + countryName;
+
+coordinates.textContent =
+"Koordinatlar: " + lat.toFixed(5) +
+", " + lon.toFixed(5);
+
+} catch(error) {
+
+locationText.textContent =
+"Bağlantı hatası. İnternetini kontrol et.";
+
+}
+
+}
+
+document.getElementById("search")
+.addEventListener("click",searchCity);
+
+// Haritaya dokunarak konum belirleme
+
+map.on("click",function(e) {
+
+const lat = e.latlng.lat;
+const lon = e.latlng.lng;
+
+selected = {
+country:country.value,
+city:"Haritadan seçilen konum",
+lat:lat,
+lon:lon
 };
 
-update();
+if(marker) map.removeLayer(marker);
+
+marker = L.marker([lat,lon])
+.addTo(map)
+.bindPopup("Seçtiğin konum")
+.openPopup();
+
+locationText.textContent =
+country.value + " / Haritadan seçilen konum";
+
+coordinates.textContent =
+"Koordinatlar: " + lat.toFixed(5) +
+", " + lon.toFixed(5);
+
+});
+
+// Oyuna başla
+
+document.getElementById("start")
+.addEventListener("click",function() {
+
+if(!selected) {
+alert("Önce bir şehir arayıp seçmelisin.");
+return;
+}
+
+document.getElementById("message").textContent =
+"🎉 XSOIL WORLD başlangıç bölgen: " +
+selected.country + " / " + selected.city;
 
 });
 
