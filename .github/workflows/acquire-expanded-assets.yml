@@ -1,0 +1,88 @@
+name: Acquire expanded XSOIL world assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-expanded-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download expanded CC0 world models
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd public/assets/new-world
+          base="https://mint.gg/free-3d-models/download"
+          curl -fL --retry 3 -o excavator.glb "$base/yellow-excavator.glb"
+          curl -fL --retry 3 -o bulldozer.glb "$base/bulldozer.glb"
+          curl -fL --retry 3 -o forklift.glb "$base/forklift.glb"
+          curl -fL --retry 3 -o port-crane.glb "$base/port-container-crane.glb"
+          curl -fL --retry 3 -o conveyor.glb "$base/conveyor-belt.glb"
+          curl -fL --retry 3 -o delivery-van.glb "$base/delivery-van.glb"
+          curl -fL --retry 3 -o semi-truck.glb "$base/semi-truck.glb"
+          curl -fL --retry 3 -o bullet-train.glb "$base/high-speed-bullet-train.glb"
+          curl -fL --retry 3 -o cargo-ship.glb "$base/cargo-ship.glb"
+          curl -fL --retry 3 -o airplane.glb "$base/airliner.glb"
+          curl -fL --retry 3 -o pine-tree.glb "$base/pine-tree.glb"
+          curl -fL --retry 3 -o palm-tree.glb "$base/palm-tree.glb"
+          curl -fL --retry 3 -o green-apple.glb "$base/green-apple.glb"
+          curl -fL --retry 3 -o milk-carton.glb "$base/milk-carton.glb"
+          curl -fL --retry 3 -o honey-jar.glb "$base/jar-of-honey.glb"
+          curl -fL --retry 3 -o strawberry-jam.glb "$base/jar-of-strawberry-jam.glb"
+          curl -fL --retry 3 -o mechanic.glb "$base/realistic-mechanic.glb"
+          curl -fL --retry 3 -o doctor.glb "$base/male-doctor-character.glb"
+          curl -fL --retry 3 -o construction-worker.glb "$base/construction-worker-character.glb"
+          curl -fL --retry 3 -o farmer.glb "$base/medieval-peasant-farmer.glb"
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          sources={
+            "excavator.glb":("mining and construction","https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction","CC0 1.0"),
+            "bulldozer.glb":("mining and construction","https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction","CC0 1.0"),
+            "forklift.glb":("warehouse","https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction","CC0 1.0"),
+            "port-crane.glb":("port and logistics","https://mint.gg/free-3d-models/style/realistic/construction","CC0 1.0"),
+            "conveyor.glb":("factory production","https://mint.gg/free-3d-models/style/realistic/construction","CC0 1.0"),
+            "delivery-van.glb":("city logistics","https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic","CC0 1.0"),
+            "semi-truck.glb":("freight transport","https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic","CC0 1.0"),
+            "bullet-train.glb":("rail transport","https://mint.gg/free-3d-models/collection/trains-locomotives-and-transit/realistic","CC0 1.0"),
+            "cargo-ship.glb":("sea transport","https://mint.gg/free-3d-models/collection/boats-ships-and-watercraft/realistic","CC0 1.0"),
+            "airplane.glb":("air transport","https://3dassets.dev/packs/transport-collection-hd","CC0 1.0"),
+            "pine-tree.glb":("nature","https://mint.gg/free-3d-tree-models","CC0 1.0"),
+            "palm-tree.glb":("nature","https://mint.gg/free-3d-tree-models","CC0 1.0"),
+            "green-apple.glb":("market goods","https://mint.gg/free-3d-models/style/realistic/food","CC0 1.0"),
+            "milk-carton.glb":("market goods","https://mint.gg/free-3d-models/collection/grocery-and-supermarket-items/realistic","CC0 1.0"),
+            "honey-jar.glb":("market goods","https://mint.gg/free-3d-models/style/realistic/food","CC0 1.0"),
+            "strawberry-jam.glb":("market goods","https://mint.gg/free-3d-models/style/realistic/food","CC0 1.0"),
+            "mechanic.glb":("profession character","https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic","CC0 1.0"),
+            "doctor.glb":("profession character","https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic","CC0 1.0"),
+            "construction-worker.glb":("profession character","https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic","CC0 1.0"),
+            "farmer.glb":("profession character","https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic","CC0 1.0")
+          }
+          records=[]
+          for name,(category,source,license_name) in sources.items():
+            p=root/name; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+            records.append({"file":name,"category":category,"source":source,"license":license_name,"bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending structural and browser rendering"})
+          (root/"expanded-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Commit expanded world models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add expanded city industry transport and market GLB assets"
+          git fetch origin main
+          git rebase origin/main
+          git push
