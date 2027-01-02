@@ -5,6 +5,7 @@ on:
     paths:
       - "world-v2.js"
       - "index.html"
+      - "public/assets/models/*.glb"
       - ".github/workflows/validate-world.yml"
   workflow_dispatch:
 
@@ -21,15 +22,14 @@ jobs:
           node-version: 22
       - name: Check JavaScript module syntax
         run: node --check world-v2.js
-      - name: Verify local GLB integration references
+      - name: Verify every local GLB referenced by the world exists
         shell: bash
         run: |
           set -euo pipefail
-          grep -q 'dairy-cow-lod0.glb' world-v2.js
-          grep -q 'pig-lod0.glb' world-v2.js
-          grep -q 'casual-walker-lod0.glb' world-v2.js
-          grep -q 'world-v2.js?v=2bf0975' index.html
-          test -s public/assets/models/dairy-cow-lod0.glb
-          test -s public/assets/models/pig-lod0.glb
-          test -s public/assets/models/casual-walker-lod0.glb
-          echo "World integration references and all three local GLBs are present."
+          for file in old-farmhouse.glb grain-silo.glb chicken-coop.glb medieval-windmill.glb indian-farm-tractor.glb farm-plow.glb dairy-cow-lod0.glb pig-lod0.glb casual-walker-lod0.glb pine-tree.glb oak-tree.glb olive-tree.glb wheat-patch-lod0.glb; do
+            grep -q "$file" world-v2.js
+            test -s "public/assets/models/$file"
+            echo "OK: $file"
+          done
+          grep -q 'world-v2.js?v=da69689' index.html
+          echo "All 13 real GLB assets are present and referenced."
