@@ -178,6 +178,11 @@ const playerRig=person(0,0,0x287a60,0xe0b85e);const player=playerRig.group;
 let move={};let playerMotion=null;let drivingTractor=false;let tractorSteer=0;
 // Telefonda ekrana dokunup sürükleyerek karakteri doğrudan hareket ettir.
 let dragPointer=null,dragX=0,dragY=0;
+let cameraDistance=5.1,pinchStart=0,pinchZoomStart=5.1;
+renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();cameraDistance=Math.max(3.2,Math.min(22,cameraDistance+e.deltaY*.012));},{passive:false});
+renderer.domElement.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZoomStart=cameraDistance;}},{passive:false});
+renderer.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchStart>0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(3.2,Math.min(22,pinchZoomStart*pinchStart/Math.max(1,d)));}},{passive:false});
+renderer.domElement.addEventListener("touchend",e=>{if(e.touches.length<2)pinchStart=0;},{passive:true});
 renderer.domElement.style.touchAction="none";
 renderer.domElement.addEventListener("pointerdown",e=>{e.preventDefault();dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
 renderer.domElement.addEventListener("pointermove",e=>{if(dragPointer!==e.pointerId)return;e.preventDefault();const dx=e.clientX-dragX,dy=e.clientY-dragY;move.w=dy<-7;move.s=dy>7;move.a=dx<-7;move.d=dx>7;});
@@ -321,7 +326,7 @@ const importedMixers=[];
 // CC0 photoreal PBR asset pack: reusable detailed pine trees, road car and city block.
 // Fallback geometry stays visible if an external asset cannot be reached.
 
-const modelLoadState={ok:0,failed:[],total:20};
+const modelLoadState={ok:0,failed:[],total:15};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -359,11 +364,11 @@ updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),2.1,tractor.group,"Traktör",2.55);
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
 // Tüm insan karakterlerinde aynı temel model ve aynı boy standardı kullanılır.
-loadFarmModel("https://vinish-models.pages.dev/workers-and-jobs/farmer.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",1.81);
-loadFarmModel("https://models.vinish.dev/people/construction-worker.glb",new THREE.Vector3(-17,0,1),1,worker.group,"İnşaat işçisi",1.78);
-loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(0,0,0),1,player,"Kontrol edilen oyuncu",1.8);
-loadFarmModel("https://models.vinish.dev/people/business-man.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Emlak danışmanı",1.81);
-loadFarmModel("https://models.vinish.dev/people/casual-man.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar",1.79);
+// NPC'ler tek bir ortak iki kollu, eklemli karakter iskeleti kullanır.
+// NPC'ler tek bir ortak iki kollu, eklemli karakter iskeleti kullanır.
+// NPC'ler tek bir ortak iki kollu, eklemli karakter iskeleti kullanır.
+// NPC'ler tek bir ortak iki kollu, eklemli karakter iskeleti kullanır.
+// NPC'ler tek bir ortak iki kollu, eklemli karakter iskeleti kullanır.
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
  // Additional detailed livestock, using lighter LOD1 meshes for mobile performance.
@@ -451,7 +456,7 @@ const craneMast=new THREE.Mesh(new THREE.BoxGeometry(.35,11,.35),safety);craneMa
 const craneArm=new THREE.Mesh(new THREE.BoxGeometry(10,.24,.28),safety);craneArm.position.set(0,10.9,-3.7);site.add(craneArm);
 for(let x=-4;x<=4;x+=1) {const brace=new THREE.Mesh(new THREE.BoxGeometry(1,.07,.07),steelFrame);brace.position.set(x,10.55,-3.7);brace.rotation.z=.35;site.add(brace);}
 const streetCars=[vehicle(-13,17,"car"),vehicle(4,17,"car")];
-streetCars[0].group.rotation.y=Math.PI/2;streetCars[1].group.rotation.y=-Math.PI/2;
+streetCars[0].group.rotation.y=0;streetCars[1].group.rotation.y=Math.PI;
 streetCars[0].group.scale.setScalar(.82);streetCars[1].group.scale.setScalar(.9);
 
 const pedestrians=[person(-8,12.9,0x385d86,0x49392b),person(1,12.9,0x8b4d37,0x302c29),person(10,20.9,0x6b8050,0x55432f),person(16,20.9,0x6c557f,0x33313a)];
@@ -473,9 +478,9 @@ herds.forEach(({a,speed,phase},i)=>{const u=a.userData;if(!u.roam){u.roam={tx:a.
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.42);worker.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.12);
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
 // Cadde trafiği ve kaldırımlarda yürüyen yayalar.
-streetCars.forEach((car,i)=>{const direction=i===0?1:-1;car.group.position.x+=direction*dt*2.5;if(car.group.position.x>17)car.group.position.x=-17;if(car.group.position.x< -17)car.group.position.x=17;car.wheelPivots.forEach(w=>w.rotation.z+=dt*5);});
+streetCars.forEach((car,i)=>{const direction=i===0?1:-1;const nextX=car.group.position.x+direction*dt*2.5;const blockedByPedestrian=pedestrians.some(p=>Math.abs(p.group.position.x-nextX)<1.8&&Math.abs(p.group.position.z-17)<1.7);const blockedByPlayer=!drivingTractor&&Math.abs(player.position.x-nextX)<1.8&&Math.abs(player.position.z-17)<1.7;if(!blockedByPedestrian&&!blockedByPlayer)car.group.position.x=nextX;if(car.group.position.x>19)car.group.position.x=-19;if(car.group.position.x< -19)car.group.position.x=19;car.wheelPivots.forEach(w=>w.rotation.z+=dt*5);});
 pedestrians.forEach((p,i)=>{const st=p.group.userData.streetWalk;const dir=i%2===0?1:-1;p.group.position.x=st.originX+Math.sin(t*.32+st.phase)*3.1;p.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2;const gait=t*3.8+st.phase;p.legPivots.forEach((leg,j)=>leg.rotation.x=Math.sin(gait+j*Math.PI)*.28);p.armPivots.forEach((arm,j)=>arm.rotation.x=Math.sin(gait+j*Math.PI+Math.PI)*.2);});
-if(!drivingTractor){player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);camera.position.lerp(target,.16);camera.lookAt(playerWorld.x+.25,1.15,playerWorld.z+.5);renderer.render(scene,camera)}animate();
+if(!drivingTractor){player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);const camOffset=new THREE.Vector3(2.25,2.85,3.75).normalize().multiplyScalar(cameraDistance);target=playerWorld.clone().add(camOffset);camera.position.lerp(target,.16);camera.lookAt(playerWorld.x+.25,1.15,playerWorld.z+.5);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
 </script>
