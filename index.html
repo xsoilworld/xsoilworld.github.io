@@ -267,7 +267,7 @@ const field= new THREE.Group();field.position.set(17,.03,10);scene.add(field);
 const soil= new THREE.Mesh(new THREE.BoxGeometry(15,.12,11),mat(0x765035));soil.position.y=0;field.add(soil);
 const cropPlants=[];let cropRegrowAt=0;for(let row=0;row<7;row++){const furrow=new THREE.Mesh(new THREE.BoxGeometry(14,.04,.08),mat(0x4c3428));furrow.position.set(0,.1,-4.5+row*1.5);field.add(furrow);for(let col=0;col<12;col++){let crop=new THREE.Group();let stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.55,6),mat(0x3c8a3e));stem.position.y=.38;crop.add(stem);for(let s of [-1,1]){let leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.48,6),mat(0x70b94b));leaf.position.set(s*.12,.48,0);leaf.rotation.z=s*.55;crop.add(leaf)}crop.position.set(-6+col*1.08,.12,-4.5+row*1.5);field.add(crop);cropPlants.push(crop)}}
 const farmer=person(13,5,0x397b42,0xd4b35f);
-const tractor=vehicle(10,7,"tractor");tractor.group.rotation.y=.1;
+const tractor=vehicle(10,7,"tractor");tractor.group.rotation.y=.1;tractor.group.userData.playerControlledOnly=true;
 const plough=new THREE.Group();plough.position.set(-1.75,-.02,0);tractor.group.add(plough);
 const iron=mat(0x424b4c),steel=mat(0x788486),soilDark=mat(0x4d3424);
 const hitch=new THREE.Mesh(new THREE.BoxGeometry(.85,.12,.16),iron);hitch.position.set(.42,.58,0);plough.add(hitch);
