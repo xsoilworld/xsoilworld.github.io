@@ -29,6 +29,7 @@ jobs:
           curl --fail --location --retry 3 --output public/assets/models/pine-tree.glb "$base/pine-tree.glb"
           curl --fail --location --retry 3 --output public/assets/models/oak-tree.glb "$base/oak-tree.glb"
           curl --fail --location --retry 3 --output public/assets/models/olive-tree.glb "$base/olive-tree.glb"
+          curl --fail --location --retry 3 --output public/assets/models/wheat-patch-lod0.glb "https://tevy.dev/models/wheat-patch/v1/lod0.glb"
           python - <<'PY'
           import pathlib, struct, json
           root=pathlib.Path("public/assets/models")
@@ -41,7 +42,8 @@ jobs:
             "farm-plow.glb":("farm equipment","https://mint.gg/free-3d-models/farm-plow","CC0 1.0"),
             "pine-tree.glb":("nature","https://mint.gg/free-3d-models/pine-tree","CC0 1.0"),
             "oak-tree.glb":("nature","https://mint.gg/free-3d-models/oak-tree","CC0 1.0"),
-            "olive-tree.glb":("nature","https://mint.gg/free-3d-models/olive-tree","CC0 1.0")
+            "olive-tree.glb":("nature","https://mint.gg/free-3d-models/olive-tree","CC0 1.0"),
+            "wheat-patch-lod0.glb":("crop field","https://tevy.dev/models/wheat-patch/v1/lod0.glb","CC0 1.0")
           }
           records=[]
           for filename,(category,source,license_name) in sources.items():
