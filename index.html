@@ -98,10 +98,10 @@ $("find").onclick=async()=>{let q=$("city").value.trim();if(!q)return;try{let r=
 $("setPlace").onclick=()=>{if(selected){data.place=selected;render();log("Dünya konumu "+selected+" olarak kaydedildi.")}else $("locationText").textContent="Önce haritada bir şehir bul."};
 render();
 // Real GLB world is rendered by world-v2.js. Keep crop inventory state here for the game logic.
-const cropPlants = Array.from({length:70}, () => ({visible:true}));
+const cropPlants = Array.from({length:15}, () => ({visible:true}));
 let cropRegrowAt = 0;
 window.XSOILCropPlants = cropPlants;
 </script>
-<script type="module" src="./world-v2.js?v=2bf0975"></script>
+<script type="module" src="./world-v2.js?v=da69689"></script>
 
 </body></html>
