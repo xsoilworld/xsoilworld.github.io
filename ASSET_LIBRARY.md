@@ -309,3 +309,64 @@ Vuena's free Mega Starter has 68 core assets plus 8 market props (76 total), GLB
 The research now identifies exact individual source pages and some pinned GLB URLs, but binary assets are still not mirrored in the project repository. A URL is not a stored asset. Next acquisition step must fetch each selected file, verify HTTP response and GLB header, inspect file size and embedded PBR maps, parse with GLTFLoader, enumerate clips/skeletons, then upload the original binary plus licence/source manifest to project storage. If external download is unavailable from the execution environment, do not claim storage or ask the user to trust an untested external URL.
 
 No live game code was changed by this research update.
+
+
+## L. Additional independent research — realism-first sources (2027-01-02)
+
+This pass adds independent libraries beyond the previously researched Mint/Grab3D/Tevy sources. The selection rule remains strict: a 3D model must look convincing in a close-up game camera. Low-poly packs are documented only as rejected options or technical test resources.
+
+### L.1 Photoreal scanned environment and props
+
+| Source | What the source actually offers | Quality assessment / use |
+|---|---|---|
+| SceneCrate | Nine self-made buildings/terrain/props plus nine photorealistic 3D-scanned CC0 plants, animals and hero props, with 1K PBR textures. Each item has standard and lightweight GLB tiers and measured triangle/file sizes. | Strong candidate for close-up natural props, vegetation and selected scanned objects. Their Mossgate Passage is 105,945 triangles and 44.17 MiB standard, so use lightweight LOD for mobile. Buildings include Cedarwatch Cabin and Mossgate Passage; current library does not yet provide a full modern skyscraper city. https://scenecrate.com/ |
+| InstrictLogic Asset Library | 113 GLB models with a viewer, PBR material preview, animation listing, licence and source metadata. Includes CC0 assets and examples with animations. | Useful as a transparent inspection/testing source; not every item is realistic and some are CC BY 4.0. Review item-level licence. https://www.instrictlogic.com/AssetLibrary/models/ |
+| Poly Haven | CC0 environment HDRIs, textures and models. | Excellent lighting, asphalt, concrete, glass, vegetation and surface material source. Not a complete animated people/vehicle library. https://polyhaven.com/ |
+| ambientCG | CC0 PBR materials and HDRIs. | Use for realistic facade, road, pavement, roof, soil, grass and water-edge materials; it is a material source, not a replacement for 3D meshes. https://ambientcg.com/ |
+
+### L.2 Realistic rigged people — stronger options
+
+| Source/model | Published details | Licence | Decision |
+|---|---|---|---|
+| Morpheo Realistic Humans | Man and woman; both rigged; 42 shared clips including walk, jog, sit, swim, dance and actions; GLB with embedded textures; interactive 3D viewer | CC0 1.0; free account needed for download | **Top coherent human style candidate** for player and NPCs. Test actual downloaded GLBs and outfit/hair variation. https://www.morpheoai.com/library/characters/realistic-humans |
+| Grab3D Man in T-Shirt and Jeans | Rigged version with walk/run; 371,758 triangles and 4K textures in high-detail variant; 185,879 triangles in light variant; 1.78 m; page viewer exposes skeleton, walk/run and PBR channels | CC0 1.0 | **Top close-up player candidate**, but use light version and measure Android performance. https://grab3d.com/models/characters/man-in-t-shirt/?anim=walk |
+| Grab3D Man Base Mesh | Rigged walk/run option; 262,348 triangles / 4K or 131,173 triangles / 1K light version; 1.80 m | CC0 1.0 | Strong alternate player; neutral base clothing may need outfit variants. https://grab3d.com/models/characters/man-base-character/ |
+| Grab3D Woman Base Mesh | Rigged version with walk/run; high-detail 305,702 triangles / 4K; light 152,851 triangles; base colour, roughness, metallic, normal, AO maps | CC0 1.0 | Strong female NPC; test rig and retargeting. https://grab3d.com/models/characters/woman-base-character/?anim=walk |
+| Innerscene Sam relaxed walk | 20 MB skinned GLB; 2 s looping in-place walk, 30 fps; 1.3 m/s equivalent | CC0 1.0 | Animation reference and realistic walk candidate; too large for first mobile build without texture/mesh optimization. https://www.innerscene.com/tools/library/3d-parts/relaxed-walk-sam-3d-person-animated-732f1206 |
+| Vinish 36 animation mannequins | Man/woman, 65-bone Mixamo-named skeleton, 36 clips, GLB | CC BY 4.0 | Useful retargeting test; mannequins do not meet final human appearance requirement. https://vinish.dev/free-3d-models/character-animations |
+
+### L.3 Sources explicitly rejected for final visual quality
+
+| Source | Why rejected | Limited possible use |
+|---|---|---|
+| Quaternius Downtown City MegaKit | Stylized modular/low-poly visual style; not photorealistic. | Blockout only, not final visible city. https://quaternius.com/ |
+| kkyqr Low Poly City Kit | 207 CC0 GLBs, but original models are explicitly low-poly and flat-colour. | Reject for XSOIL's main city. https://kkyqr.itch.io/low-poly-city-kit |
+| Vuena low-poly character packs | Rigged and animated but blocky/stylized. | Rig import/animation tests only. https://github.com/Vuena/free-low-poly-characters-cc0 |
+| Sketchfab CC0 low-poly character sample | 1.2k triangles, solid colours, no textures. | Reject as final character. https://sketchfab.com/3d-models/cc0-low-poly-characters-rigged-animated-b020b3f36ca640f788abc539cfef831f |
+| Gobkit Vol.1 / Vol.3 | Useful CC0 GLB humanoid packs with 7 clips, but low-poly fantasy characters. | Reject for realistic citizens/professions. https://gobkit.itch.io/gobkit-free-character-pack-vol-1 and https://gobkit.itch.io/gobkit-free-character-pack-vol-3 |
+| 55 Low Poly Characters | 55 rigged GLBs with 10 animations, but retro 32-bit look and 256×512 pixel textures. | Reject for hero/player and close-up NPCs. https://kkyqr.itch.io/low-poly-characters-rigged-animated |
+
+### L.4 More useful asset sources by production need
+
+- Realistic architecture: Mint realistic architecture/urban/commercial/civic collections; inspect every individual page and preview. https://mint.gg/free-3d-models/collection/architecture-and-buildings/realistic
+- High-detail people: Morpheo, Grab3D, Innerscene; require rigged GLB and walk/run clips. https://www.morpheoai.com/library/characters/realistic-humans
+- High-detail vehicles: Mint realistic trucks, delivery vans, cars and motorcycles; prioritize drivable variants with wheel pivots. https://mint.gg/free-3d-models/collection/vehicles-and-transport/realistic
+- Photoreal natural objects: SceneCrate scanned assets. https://scenecrate.com/
+- Realistic PBR surface materials: Poly Haven and ambientCG. https://polyhaven.com/ and https://ambientcg.com/
+- Transparent metadata/preview and animation inspection: InstrictLogic. https://www.instrictlogic.com/AssetLibrary/models/
+
+### L.5 Quality policy reaffirmed
+
+- The main playable human must be a detailed skinned 3D character, not a procedural capsule, mannequin or sprite.
+- NPCs must use distinct detailed models, not recoloured duplicates of one primitive body.
+- The main city must use real building meshes with PBR facade materials, windows, balconies, roofs, entrances and varied silhouettes. A repeated box with painted windows does not qualify.
+- Vehicles must be real detailed 3D meshes. Moving vehicles need validated wheel nodes and steering/rotation.
+- Animals must have real detailed anatomy and textures; for active animals, use a rigged model with actual idle/walk/eat/graze clips.
+- Water must be an actual animated 3D water surface with shoreline, banks, bridges and real 3D vessels; a flat blue rectangle is not an acceptable final river.
+- Use CC0 whenever possible. CC BY 4.0 requires a permanent creator attribution record in game credits.
+- Never use a model just because a search result labels it "realistic"; inspect the interactive viewer and all sides.
+- Store source, licence, binary, model dimensions, triangle count, textures, skeleton/clip inventory and mobile validation results as one asset record.
+
+### L.6 Current storage and work boundary
+
+This update is a research catalogue update only. It does not modify index.html or world-v2.js. The external binary files have not yet been mirrored into the GitHub repository. The next actual storage milestone is a batch of selected GLBs downloaded from their real download controls, validated by GLB header and GLTFLoader parse, then committed to a dedicated asset store. Do not represent source URLs as stored files.
