@@ -7,7 +7,8 @@
     "bytes": 3024892,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "grain-silo.glb",
@@ -17,7 +18,8 @@
     "bytes": 2711616,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "chicken-coop.glb",
@@ -27,7 +29,8 @@
     "bytes": 2434944,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "medieval-windmill.glb",
@@ -37,7 +40,8 @@
     "bytes": 3293592,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "indian-farm-tractor.glb",
@@ -47,7 +51,8 @@
     "bytes": 1821284,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "farm-plow.glb",
@@ -57,7 +62,8 @@
     "bytes": 1994264,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "pine-tree.glb",
@@ -67,7 +73,8 @@
     "bytes": 2772072,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "oak-tree.glb",
@@ -77,7 +84,8 @@
     "bytes": 3518144,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "olive-tree.glb",
@@ -87,7 +95,8 @@
     "bytes": 3592188,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   },
   {
     "file": "wheat-patch-lod0.glb",
@@ -97,6 +106,7 @@
     "bytes": 905536,
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
-    "runtime_validation": "pending structural parser and browser/Android review"
+    "runtime_validation": "pending browser and Android visual/performance check",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitive and textures"
   }
 ]
