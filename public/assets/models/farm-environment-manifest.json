@@ -1,0 +1,62 @@
+[
+  {
+    "file": "old-farmhouse.glb",
+    "category": "farm building",
+    "source": "https://mint.gg/free-3d-models/old-farmhouse",
+    "license": "CC0 1.0",
+    "bytes": 3024892,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "grain-silo.glb",
+    "category": "farm building",
+    "source": "https://mint.gg/free-3d-models/grain-silo",
+    "license": "CC0 1.0",
+    "bytes": 2711616,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "chicken-coop.glb",
+    "category": "farm building",
+    "source": "https://mint.gg/free-3d-models/chicken-coop",
+    "license": "CC0 1.0",
+    "bytes": 2434944,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "medieval-windmill.glb",
+    "category": "farm building",
+    "source": "https://mint.gg/free-3d-models/medieval-windmill",
+    "license": "CC0 1.0",
+    "bytes": 3293592,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "indian-farm-tractor.glb",
+    "category": "farm vehicle",
+    "source": "https://mint.gg/free-3d-models/indian-farm-tractor",
+    "license": "CC0 1.0",
+    "bytes": 1821284,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "farm-plow.glb",
+    "category": "farm equipment",
+    "source": "https://mint.gg/free-3d-models/farm-plow",
+    "license": "CC0 1.0",
+    "bytes": 1994264,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
+  }
+]
