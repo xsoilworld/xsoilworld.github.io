@@ -46,7 +46,7 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 </div>
 <div class="layout">
 <div>
-<section class="panel"><h2>🗺️ Dünya haritası ve 3D yaşam alanın</h2><div id="world"><div class="worldtag">3D ADA • Karakterini yönlendir</div><div class="camtools"><button type="button" data-zoom="in" aria-label="Yakınlaştır">＋</button><button type="button" data-zoom="out" aria-label="Uzaklaştır">−</button><button type="button" data-zoom="reset" aria-label="Kamerayı sıfırla">◎</button></div></div><div class="controls"><span></span><button data-move="w">▲</button><span></span><button data-move="a">◀</button><button data-move="s">▼</button><button data-move="d">▶</button></div><div style="margin-top:8px"><button id="tractorUse" class="secondary" type="button">🚜 Traktöre bin</button><span id="tractorHint" class="muted" style="margin-left:8px">Traktörün yanına yaklaş.</span></div><p class="muted">Telefonda yön tuşlarını basılı tut. Bilgisayarda W A S D kullan. Gerçek 3D GLB varlıklarıyla oluşturulmuş çiftlik dünyası.</p></section>
+<section class="panel"><h2>🗺️ Gerçek 3D çiftlik ve yaşam alanın</h2><div id="world"><div class="worldtag">GERÇEK GLB ÇİFTLİĞİ • Karakterini yönlendir</div><div class="camtools"><button type="button" data-zoom="in" aria-label="Yakınlaştır">＋</button><button type="button" data-zoom="out" aria-label="Uzaklaştır">−</button><button type="button" data-zoom="reset" aria-label="Kamerayı sıfırla">◎</button></div></div><div class="controls"><span></span><button data-move="w">▲</button><span></span><button data-move="a">◀</button><button data-move="s">▼</button><button data-move="d">▶</button></div><div style="margin-top:8px"><button id="tractorUse" class="secondary" type="button">🚜 Traktöre bin</button><span id="tractorHint" class="muted" style="margin-left:8px">Traktörün yanına yaklaş.</span></div><p class="muted">Telefonda yön tuşlarını basılı tut. Bilgisayarda W A S D kullan. Gerçek 3D GLB varlıklarıyla oluşturulmuş çiftlik dünyası.</p></section>
 <section class="panel"><h2>🧭 Başlangıç konumunu belirle</h2><div class="row"><input id="city" value="Çanakkale" placeholder="Şehir adı"><button id="find">Haritada bul</button></div><div id="map"></div><p class="muted" id="locationText">Başlangıç şehri: Çanakkale / Türkiye</p><button id="setPlace" class="secondary">Bu konumu dünyama kaydet</button></section>
 </div>
 <div>
@@ -71,10 +71,6 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}</script>
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js";
-import { KTX2Loader } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/KTX2Loader.js";
-import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js";
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",estate:"Emlakçı",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"İneklerden süt, tavuklardan yumurta topla.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Şantiye kur, ev ve tesis inşa et.",trader:"Ürünleri pazara taşı, al-sat yap.",estate:"Arazi ve evleri değerlendir, satış komisyonu kazan.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
