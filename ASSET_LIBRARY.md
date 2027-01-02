@@ -920,3 +920,14 @@ This validates GLB structure, scenes and mesh data only. It does not prove that 
 - Fresh produce: 65 models, 61 realistic, CC0 GLB. https://mint.gg/free-3d-models/collection/vegetables-herbs-produce/realistic
 
 A further acquisition workflow adds selected public buildings, street props, crop plants and market produce. Catalogue counts are publisher-reported and do not imply all items have been acquired.
+
+
+### Final expanded batch and all-library structural test — 2027-01-02
+
+Two more acquisition batches completed successfully:
+- 14 city/crop assets: apartment, bank, factory and airport buildings; bus shelter, traffic light, street light and bench; tomato and rice plants, grape vine, carrot bunch, tomato and cabbage. Workflow: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277835862
+- 5 livestock/orchard assets: chicken, goat, horse, alpaca and oak tree. Workflow: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277879024
+
+The new-world collection now contains 54 distinct GLB files. The repository-wide structural validator parsed 67 GLBs in total (54 new-world plus 13 legacy pilot files) with glTF-Transform, Khronos extensions and meshopt decoder: 67 parsed, 0 failed. Validation run: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53278008296
+
+The 54 new-world files are stored in public/assets/new-world/ with category-specific JSON manifests. The live game scene still uses its initial 15-model subset; the additional assets are collected and structurally parsed, but have not yet been integrated into the playable world. The next single integration pass should build district-based loading (city, farm, industry/port, logistics/rail/airport, market and professions) so Android does not need to load every high-detail GLB into memory at once. Browser visual inspection, animation verification and real-device FPS/memory checks remain required before calling the game complete.
