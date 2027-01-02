@@ -771,3 +771,32 @@ Marrow says its auto-rigging and animation preview run locally in the browser. T
 ### T.5 Acquisition boundary
 
 Research only. No external GLB files have been downloaded or mirrored by this update. No game source files are changed. Every selected asset must be downloaded from its actual source, checked for licence, parsed by GLTFLoader, visually inspected and tested on Android before it can be marked accepted.
+
+
+## U. Health, public services and first binary-acquisition pipeline (2027-01-02)
+
+### U.1 Additional realistic public-service assets
+
+| Category | Published facts | Licence / source | Notes |
+|---|---|---|---|
+| Doctors, nurses and medical staff | 14 realistic of 21; 18,802–19,952 triangles; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/doctors-medical-staff/realistic | Includes doctors, nurses, paramedics, surgeon and dentist. Individual pages must be checked for rig/animation; do not assume animated. |
+| Doctors and nurses | 12 realistic GLBs, CC0; 18,802–19,828 triangles | https://mint.gg/free-3d-models/collection/doctors-and-nurses/realistic | Alternative curated category; compare exact model overlap before acquiring duplicates. |
+| Public and civic buildings | 126 realistic of 145; 18,270–19,984 triangles; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/public-and-civic-buildings/realistic | Police station, airport terminal, schools, hospital, university and public facilities. |
+| Police station interior | 18,786 triangles; 2 MB GLB; cutaway room with reception, desks and holding cell | CC0 1.0; https://mint.gg/free-3d-models/police-station-interior | Detailed interior candidate; inspect scale, back faces and material quality. |
+
+### U.2 Explicit character style decision
+
+Carve Everyday Cast contains 12 CC0 animated GLBs including doctor, construction worker, teacher, police officer, firefighter and nurse (approximately 3,762–5,394 triangles each). These are low-detail/stylised characters, so they are not accepted for the realism-first hero NPC set. Keep as a possible distant/background-only option if the user later accepts a style mix. https://www.getcarve.app/assets/collections/everyday-cast
+
+### U.3 First real binary acquisition pipeline
+
+A GitHub Actions workflow was added at `.github/workflows/acquire-first-assets.yml`. It is triggered by the workflow-file push and is intended to fetch a first small CC0 pilot batch from Tevy:
+- Dairy Cow LOD0 — CC0 1.0, idle/graze/trot/walk.
+- Casual Walker LOD0 — CC0 1.0, rigged; idle/walk/wave/look-around.
+- Pig LOD0 — CC0 1.0; animation inventory must be checked after parsing.
+
+The workflow downloads original GLBs, validates the GLB magic bytes, version 2 and declared file length, writes a source/licence manifest, and commits successful files to `public/assets/models/`. This is a pilot acquisition, not the complete asset library. The workflow run must complete successfully and the resulting files must still pass GLTFLoader parsing, texture/animation inspection and Android browser rendering before being marked accepted.
+
+### U.4 Execution-environment limitation
+
+The assistant's direct container attempted the same source downloads but DNS/network access was unavailable. The repository's GitHub Actions runner is therefore being used as the external download environment. Until the Actions run finishes and the binary files are visible in the repository, no asset is claimed as downloaded or stored. Game source files remain unchanged.
