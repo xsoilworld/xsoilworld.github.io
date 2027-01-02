@@ -1,0 +1,66 @@
+name: Acquire first XSOIL 3D assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-first-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and validate first CC0 GLB batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets/models
+          curl --fail --location --retry 3 --output public/assets/models/dairy-cow-lod0.glb "https://tevy.dev/models/dairy-cow/v2/lod0.glb"
+          curl --fail --location --retry 3 --output public/assets/models/casual-walker-lod0.glb "https://tevy.dev/models/casual-walker/v1/lod0.glb"
+          curl --fail --location --retry 3 --output public/assets/models/pig-lod0.glb "https://tevy.dev/models/pig/v1/lod0.glb"
+          python - <<'PY'
+          import json, pathlib, struct
+          root = pathlib.Path("public/assets/models")
+          records = [
+              ("dairy-cow-lod0.glb", "animal", "https://tevy.dev/models/dairy-cow", "CC0 1.0", "Animated dairy cow; idle, graze, trot, walk; LOD0."),
+              ("casual-walker-lod0.glb", "character", "https://tevy.dev/models/casual-walker", "CC0 1.0", "Rigged human; idle, walk, wave, look-around; LOD0."),
+              ("pig-lod0.glb", "animal", "https://tevy.dev/models/pig", "CC0 1.0", "Pig model; verify available clips in GLTFLoader before gameplay use.")
+          ]
+          manifest = []
+          for filename, category, source, license_name, note in records:
+              path = root / filename
+              data = path.read_bytes()
+              if len(data) < 20 or data[:4] != b"glTF":
+                  raise SystemExit(f"Invalid GLB header: {filename}")
+              version, declared_length = struct.unpack_from("<II", data, 4)
+              if version != 2 or declared_length != len(data):
+                  raise SystemExit(f"Invalid GLB v2 length/version: {filename}")
+              manifest.append({
+                  "file": filename, "category": category, "source": source,
+                  "license": license_name, "bytes": len(data),
+                  "glb_version": version, "validation": "GLB header and declared length passed",
+                  "note": note, "runtime_validation": "pending"
+              })
+          (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - name: Commit acquired assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/models
+          if git diff --cached --quiet; then
+            echo "No new asset changes."
+            exit 0
+          fi
+          git commit -m "Add first validated CC0 3D asset batch"
+          git push
