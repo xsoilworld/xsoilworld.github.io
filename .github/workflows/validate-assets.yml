@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/validate-assets.yml"
       - "public/assets/models/*.glb"
+      - "public/assets/new-world/*.glb"
+      - "public/assets/new-world/*.json"
   workflow_dispatch:
 
 permissions:
@@ -38,17 +40,18 @@ jobs:
           import path from 'node:path';
 
           await MeshoptDecoder.ready;
-          const dir = 'public/assets/models';
-          const files = fs.readdirSync(dir).filter(x => x.endsWith('.glb'));
+          const dirs = ['public/assets/models', 'public/assets/new-world'];
+          const files = dirs.flatMap(dir => fs.readdirSync(dir).filter(x => x.endsWith('.glb')).map(file => path.join(dir, file)));
           if (!files.length) throw new Error('No GLB files found');
           const io = new NodeIO()
             .registerExtensions(ALL_EXTENSIONS)
             .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
           let failed = false;
 
-          for (const file of files) {
+          for (const filePath of files) {
+            const file = path.basename(filePath);
             try {
-              const doc = await io.read(path.join(dir, file));
+              const doc = await io.read(filePath);
               const root = doc.getRoot();
               const scenes = root.listScenes();
               const nodes = root.listNodes();
