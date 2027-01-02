@@ -68,8 +68,12 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 </div>
 </main><footer>XSOIL WORLD • Ücretsiz prototip • Oyun içi XSOIL puanları gerçek kripto varlık değildir.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+import { KTX2Loader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/KTX2Loader.js";
+import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js";
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"Hayvan yetiştir, süt ve yumurta üret.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Tesisler kur, yapı geliştir ve ödül kazan.",trader:"Ürünleri pazara taşı, ticaret yap.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
@@ -190,7 +194,33 @@ const worker=person(-17,1,0xe2a83d,0xf1d5a0);
 const agent=person(19,-10,0x243b65,0x242b35);
 const client=person(21,-10,0x8b4c91,0x40352b);
 
-// External model loader temporarily disabled to keep the base 3D scene running.
+// CC0 photorealistic farm assets. KTX2 and meshopt decoders are required by these GLB files.
+const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/").detectSupport(renderer);
+const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
+const importedMixers=[];
+const modelLoadState={ok:0,failed:0,total:5};
+function updateModelNotice(){
+ const tag=host.querySelector(".worldtag");
+ if(tag)tag.textContent=modelLoadState.ok===modelLoadState.total?"GERÇEK 3D MODELLER YÜKLENDİ":`GERÇEK 3D MODELLER: ${modelLoadState.ok}/${modelLoadState.total}`;
+}
+function loadFarmModel(url,pos,scale,fallback,clipName){
+ gltfLoader.load(url,gltf=>{
+  const root=gltf.scene;root.position.copy(pos);root.scale.setScalar(scale);
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  scene.add(root);fallback.visible=false;modelLoadState.ok++;updateModelNotice();
+  if(gltf.animations&&gltf.animations.length){
+   const mixer=new THREE.AnimationMixer(root);
+   const clip=gltf.animations.find(c=>c.name.toLowerCase()===clipName)||gltf.animations.find(c=>/idle|graze/i.test(c.name))||gltf.animations[0];
+   if(clip)mixer.clipAction(clip).play();importedMixers.push(mixer);
+  }
+ },undefined,error=>{modelLoadState.failed++;updateModelNotice();console.error("GLB yüklenemedi",url,error);});
+}
+loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),.95,tractor.group,"idle");
+loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"idle");
+loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(9,0,-3),.95,cow2,"idle");
+loadFarmModel("https://tevy.dev/models/sheep/v1/lod0.glb",new THREE.Vector3(5,0,-5),1,sheep1,"idle");
+loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"idle");
+
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
 function cbox(w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);construction.add(m);return m}
@@ -202,7 +232,7 @@ const car=vehicle(24,-12,"car");
 
 
 
-let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
 
