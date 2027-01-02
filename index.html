@@ -32,7 +32,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .progress{height:7px;background:#263d45;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#74cfa7,#e4c16b);width:0}
 #map{height:190px;border-radius:10px;margin-top:8px}
 .feed{font-size:12px;line-height:1.5;color:#b7cbc5;max-height:115px;overflow:auto}.feed div{padding:4px 0;border-bottom:1px solid #ffffff12}
-.controls{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;margin-top:9px}.controls button{padding:0;height:42px;font-size:18px;touch-action:none}
+.controls{display:none!important}.controls button{padding:0;height:42px;font-size:18px;touch-action:none}
 footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#world{height:46vh;min-height:300px}.hero{grid-template-columns:1fr}.pill{justify-self:start}}
 </style>
@@ -115,7 +115,15 @@ for(let i=0;i<5;i++){box(.14,.75,.14,0x76502f,-8+i*2,.38,8);box(.14,.75,.14,0x76
 for(let i=0;i<4;i++){let crop=box(.65,.55,.65,0x75b84f,-5+i*1.6,.28,3);crop.rotation.y=.4}
 let barn=box(5,2.7,4,0xa95d42,-8,1.35,1);let barnroof=new THREE.Mesh(new THREE.ConeGeometry(3.6,1.8,4),mat(0x653b30));barnroof.rotation.y=Math.PI/4;barnroof.position.set(-8,3.5,1);scene.add(barnroof);
 let player=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,4,8),mat(0x287a60));body.position.y=1.25;player.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),mat(0xe4b18a));head.position.y=2.05;player.add(head);let hat=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.12,12),mat(0xe0b85e));hat.position.y=2.35;player.add(hat);player.position.set(0,0,0);scene.add(player);
-let move={};document.querySelectorAll("[data-move]").forEach(b=>{let k=b.dataset.move;b.addEventListener("pointerdown",e=>{e.preventDefault();move[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>move[k]=false))});document.addEventListener("keydown",e=>{let k=e.key.toLowerCase();if("wasd".includes(k))move[k]=true});document.addEventListener("keyup",e=>move[e.key.toLowerCase()]=false);
+let move={};
+// Telefonda ekrana dokunup sürükleyerek karakteri doğrudan hareket ettir.
+let dragPointer=null,dragX=0,dragY=0;
+renderer.domElement.style.touchAction="none";
+renderer.domElement.addEventListener("pointerdown",e=>{e.preventDefault();dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
+renderer.domElement.addEventListener("pointermove",e=>{if(dragPointer!==e.pointerId)return;e.preventDefault();const dx=e.clientX-dragX,dy=e.clientY-dragY;move.w=dy<-7;move.s=dy>7;move.a=dx<-7;move.d=dx>7;});
+function stopDrag(e){if(dragPointer!==null&&(!e||e.pointerId===dragPointer)){move.w=move.s=move.a=move.d=false;dragPointer=null;}}
+renderer.domElement.addEventListener("pointerup",stopDrag);renderer.domElement.addEventListener("pointercancel",stopDrag);renderer.domElement.addEventListener("lostpointercapture",stopDrag);
+document.querySelectorAll("[data-move]").forEach(b=>{let k=b.dataset.move;b.addEventListener("pointerdown",e=>{e.preventDefault();move[k]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>move[k]=false))});document.addEventListener("keydown",e=>{let k=e.key.toLowerCase();if("wasd".includes(k))move[k]=true});document.addEventListener("keyup",e=>move[e.key.toLowerCase()]=false);
 
 // --- XSOIL WORLD canlı yaşam: insanlar, hayvanlar, araçlar ve inşaat ---
 function limb(parent,a,b,r,color){
