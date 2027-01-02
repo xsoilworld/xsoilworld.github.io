@@ -327,7 +327,7 @@ const importedMixers=[];
 // CC0 photoreal PBR asset pack: reusable detailed pine trees, road car and city block.
 // Fallback geometry stays visible if an external asset cannot be reached.
 
-const modelLoadState={ok:0,failed:[],total:15};
+const modelLoadState={ok:0,failed:[],total:17};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -486,6 +486,27 @@ for(let x=-4;x<=4;x+=1) {const brace=new THREE.Mesh(new THREE.BoxGeometry(1,.07,
 const streetCars=[vehicle(-13,17,"car"),vehicle(4,17,"car")];
 streetCars[0].group.rotation.y=0;streetCars[1].group.rotation.y=Math.PI;
 streetCars[0].group.scale.setScalar(.82);streetCars[1].group.scale.setScalar(.9);
+streetCars[0].group.rotation.y=Math.PI/2;streetCars[1].group.rotation.y=-Math.PI/2;
+streetCars[0].group.scale.setScalar(1);streetCars[1].group.scale.setScalar(1);
+// Textured modern sedan: verified CC0 GLB with embedded PBR paint, glass and wheel textures.
+const modernCarGLB="https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922";
+gltfLoader.load(modernCarGLB,gltf=>{
+ const source=gltf.scene;
+ const bounds=new THREE.Box3().setFromObject(source);
+ const size=bounds.getSize(new THREE.Vector3());
+ source.scale.setScalar(4.25/Math.max(size.z,.001));
+ const fitted=new THREE.Box3().setFromObject(source);
+ source.position.y-=fitted.min.y;
+ streetCars.forEach((car,i)=>{
+  car.group.traverse(o=>{if(o.isMesh)o.visible=false;});
+  const clone=source.clone(true);
+  clone.position.y=.04;
+  clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  car.group.add(clone);
+ });
+ modelLoadState.ok+=2;updateModelNotice();
+},undefined,error=>{modelLoadState.failed.push("Modern sedan GLB");updateModelNotice();console.error("Modern sedan failed",error);});
+
 
 const pedestrians=[person(-8,12.9,0x385d86,0x49392b),person(1,12.9,0x8b4d37,0x302c29),person(10,20.9,0x6b8050,0x55432f),person(16,20.9,0x6c557f,0x33313a)];
 pedestrians.forEach((p,i)=>{p.group.rotation.y=i<2?Math.PI:0;p.group.userData.streetWalk={originX:p.group.position.x,phase:i*1.7};});
