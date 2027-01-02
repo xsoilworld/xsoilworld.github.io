@@ -69,9 +69,8 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 </main><footer>XSOIL WORLD • Ücretsiz prototip • Oyun içi XSOIL puanları gerçek kripto varlık değildir.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+<script>
+const THREE = window.THREE;
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"Hayvan yetiştir, süt ve yumurta üret.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Tesisler kur, yapı geliştir ve ödül kazan.",trader:"Ürünleri pazara taşı, ticaret yap.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
@@ -186,30 +185,6 @@ for(let x of [-2.6,2.6])for(let z of [-2.3,2.3]){cbox(.12,3.4,.12,0x9a6538,x,1.7
 const sign=cbox(2.7,.8,.12,0x173c4a,19,2.4,-13);
 const car=vehicle(24,-12,"car");
 
-
-/* GERCEK CC0 GLB VARLIKLARI — CDN'den yüklenir, telefona dosya indirtmez. */
-const assetLoader = new GLTFLoader();
-const assetState = {loaded:0,failed:0};
-function addGLB(url, position, scale, label, rotation=0){
- assetLoader.load(url, gltf=>{
-  const model=gltf.scene;
-  model.position.set(position[0],position[1],position[2]);
-  model.scale.setScalar(scale);
-  model.rotation.y=rotation;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.needsUpdate=true;}}});
-  scene.add(model);assetState.loaded++;
-  const badge=document.querySelector(".worldtag");
-  if(badge)badge.textContent="3D VARLIKLAR • "+assetState.loaded+" model yüklendi";
- },undefined,err=>{assetState.failed++;console.warn("3D model yüklenemedi:",label,err)});
-}
-// CC0 Harvest Day Farm: dokulu çiftlik sahnesi, traktör, ahır, silolar ve çiftlik hayvanları.
-// Modelin arazi yüzeyi tabanından 12 m yukarıdadır; -12 m ile zemine oturtulur.
-addGLB("https://cdn.3dassets.dev/assets/29167/v1/model.glb",[-11,-5.4,-15],0.45,"Harvest Day Farm");
-// CC0 insan modelleri: çiftçi, şantiye ustası ve yürüyen kasabalı.
-// Statik pozludurlar; hareketli NPC animasyonları sonraki geliştirme aşamasıdır.
-addGLB("https://cdn.3dassets.dev/assets/36362/v1/model.glb",[4,0,2],1.05,"Farmer");
-addGLB("https://cdn.3dassets.dev/assets/36355/v1/model.glb",[-5,0,-3],1.0,"Builder");
-addGLB("https://cdn.3dassets.dev/assets/36338/v1/model.glb",[7,0,-4],1.0,"Walking civilian");
 
 let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
 // Sahnedeki canlıların küçük hareketleri
