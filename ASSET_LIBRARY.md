@@ -139,3 +139,94 @@ The target visual bar is realistic, textured 3D assets comparable to the referen
 ### Research limitation / storage status
 
 This update expands and tightens the asset research register. It does not claim that the GLB binaries have been downloaded or mirrored. The prior execution environment could not reach external download hosts, and direct Mint download routes must be inspected on each model page rather than guessed from a slug. The live game has not been changed by this research update. Continue collecting individual asset pages and verified download URLs; do not integrate any unverified URL.
+
+
+## I. Deeper model-level research — inspected 2027-01-02
+
+This section records additional candidates discovered from individual model pages, with explicit acceptance/rejection notes. Catalogue claims are not treated as proof that an asset has been downloaded or integrated.
+
+### I.1 Player and human NPC candidates
+
+| Candidate | Verified page facts | Licence | Quality decision |
+|---|---|---|---|
+| Grab3D Man in T-Shirt and Jeans | CC0; high-detail 371,758 triangles / 4K textures; light 185,879 triangles; separate rigged GLB with walk/run; page viewer exposes skeleton and animation controls | CC0 1.0 | Top player candidate. Use rigged/light version first for mobile; full 4K version only after Android memory test. https://grab3d.com/models/characters/man-in-t-shirt/?anim=walk |
+| Grab3D Woman Base Mesh | CC0; 305,702 triangles / 4K; light 152,851; separate rigged version with walk/run; PBR channels include base colour, roughness, metallic, normal and AO | CC0 1.0 | Top female NPC candidate. Test rigged GLB and downscaled textures. https://grab3d.com/models/characters/woman-base-character/?anim=walk |
+| Grab3D Hiker | CC0; 790,986 triangles / 4K; rigged version with walk/run; 1.80 m | CC0 1.0 | High-detail alternative but too heavy for direct mobile use; only consider retopology/LOD or light version after test. https://grab3d.com/models/characters/hiker/ |
+| Tevy Casual Walker | 27,997 triangles, 1.7 MB, 56-bone rig, idle/walk/wave/look-around, 3 LODs | CC0 1.0 | Best low-cost animated pedestrian test candidate. More game-ready and lighter than 4K hero meshes. https://tevy.dev/models/casual-walker |
+| Vinish people pack | 8 characters; 17-bone skeleton; idle/walk/run; painted faces and cloth textures; 757 KB–1.2 MB each | CC BY 4.0 | Useful profession coverage, but attribution required and visual quality must be reviewed individually. https://vinish.dev/free-3d-models/people |
+| Vinish 36 animation mannequins | 65-bone Mixamo-named skeleton; 36 clips | CC BY 4.0 | Animation retargeting/reference only; mannequin appearance is not final character quality. https://vinish.dev/free-3d-models/character-animations |
+| Innerscene Sam Run | 20 MB GLB; skinned rig; 1.333 s seamless run loop; 30 fps | CC0 | Strong animation reference, but large download. https://www.innerscene.com/tools/library/3d-parts/run-sam-3d-person-animated-fa008c06 |
+
+Character conclusion: strongest route is a detailed Grab3D rigged player with optimized LOD, plus Tevy/Vinish for lighter pedestrians and profession variants. Must test that walk animation plays through Three.js AnimationMixer and that root translation does not double-move the character. No character is approved until the downloaded GLB is parsed and viewed in the actual game camera.
+
+### I.2 High-detail modern buildings and city kits
+
+| Candidate/source | Verified facts | Licence | Quality decision |
+|---|---|---|---|
+| Mint realistic architecture collection | 484 realistic of 576 models; GLB; 2,705–19,992 triangles; CC0 | CC0 1.0 | Main source for unique hero buildings and city landmarks. https://mint.gg/free-3d-models/collection/architecture-and-buildings/realistic |
+| Mint urban buildings | 121 realistic of 143; 18,390–19,994 triangles; GLB | CC0 1.0 | Residential / downtown mix. https://mint.gg/free-3d-models/collection/urban-buildings/realistic |
+| Mint public and civic buildings | 126 realistic of 145; 18,270–19,984 triangles; GLB | CC0 1.0 | Police station, airport, school and public services. https://mint.gg/free-3d-models/collection/public-and-civic-buildings/realistic |
+| Mint city blocks | 15 realistic of 18; 18,388–19,958 triangles; GLB | CC0 1.0 | Corner and street-block landmarks. https://mint.gg/free-3d-models/collection/city-blocks/realistic |
+| Grab3D building assets | Source pages advertise high-detail models and CC0; exact model must be inspected individually | CC0 per model page | Potential hero buildings; do not use an uninspected generic download route. https://grab3d.com/models/ |
+| Carve Broadmere Modern Downtown | 90 GLBs, modular real-scale city kit, but low-poly (street tile 796 triangles; corner 2,492) | CC0 1.0 | Rejected for hero visuals due to low-poly style. May only be considered as distant background geometry if user later approves that compromise. https://www.getcarve.app/assets/collections/broadmere |
+| Carve Towerhythe Modular Skyscrapers | 84 GLBs; modular 4 m floor grid; five tower families; tested to 40 storeys; low-poly pieces (glass floor 936 triangles) | CC0 1.0 | Rejected for close-up hero skyline; potential distant skyline only, not a replacement for realistic detailed buildings. https://www.getcarve.app/assets/collections/towerhythe |
+
+Architecture conclusion: use Mint realistic building GLBs as close-up city assets. For a very large city, repeat optimized instances with varied materials/rotations, but maintain several unique landmarks. Do not use low-poly modular kits for the visible main street.
+
+### I.3 Trucks, vans and motorcycles
+
+| Candidate/source | Verified facts | Licence | Quality decision |
+|---|---|---|---|
+| Mint commercial vehicles | 161 realistic of 200; 13,220–19,994 triangles; per-model GLB with embedded PBR; includes Delivery Van, White Box Truck, Semi Truck Tractor | CC0 1.0 | Primary source for truck/van traffic. https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic |
+| Mint motorcycles | 26 realistic of 33; 18,280–19,994 triangles; PBR GLB; Adventure Touring, Naked Street, Blue Sport Bike, Cruiser, Moped | CC0 1.0 | Primary motorcycle source. https://mint.gg/free-3d-models/collection/motorcycles/realistic |
+| Innerscene Road Motorcycle | 627 KB GLB; real-world scale 0.8 × 2.1 × 1.4 m; frame, twin-cylinder exterior, fork, swingarm, shocks, controls and lamps; static visualization model | CC0 | Useful geometry/scale candidate, but static; wheels/rider must be animated separately. https://www.innerscene.com/tools/library/3d-parts/road-motorcycle-f2519759 |
+| Mint realistic vehicle catalogue | 507 realistic of 640; 12,592–19,998 triangles; GLB; CC0 | CC0 1.0 | Broad selection for cars, trucks and utility fleet. https://mint.gg/free-3d-models/collection/vehicles-and-transport/realistic |
+
+Vehicle conclusion: static vehicle GLBs can be used for parked showroom display. Moving traffic requires wheel pivots identified from the model hierarchy and actual wheel rotation/steering animation. For a player-controlled motorcycle, a separate rigged rider must be seated with hands on grips and feet on pegs; a rider standing beside a bike is not acceptable.
+
+### I.4 Farm animals — realism versus animation
+
+| Candidate | Verified facts | Licence | Quality decision |
+|---|---|---|---|
+| Mint realistic farm animals | 97 realistic of 116; GLB; CC0 | CC0 1.0 | Best visual source for detailed static livestock. https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic |
+| Mint Holstein Cow | 19,482 triangles; 1.4 MB; 3 textures; static model | CC0 1.0 | Visual quality candidate for dairy cow; must add/obtain genuine rigged locomotion if it moves. https://mint.gg/free-3d-models/holstein-cow |
+| Mint Brahma Chicken | 19,910 triangles; 2 MB; separate animated version offered | CC0 1.0 | Strong chicken/hen candidate; choose and test animated version. https://mint.gg/free-3d-models/brahma-chicken |
+| Mint Black Sheep | 19,564 triangles; 2.9 MB; 3 textures; static | CC0 1.0 | Detailed sheep candidate; animation pending. https://mint.gg/free-3d-models/black-sheep |
+| Left It Running Animated Farm Animals | Free starter includes cow, pig, chicken with idle/walk/eat/call; 14 animals in full pack; 114 animations; GLB/FBX; 1,728–4,492 triangles | CC0 | Rejected for user's close-up realism target: explicitly low-poly, despite excellent animation. May be a gameplay prototype only if user changes requirement. https://leftitrunning.itch.io/animated-farm-animals |
+| Carve Meadowbrook animals | 23-joint rigs, 9 clips, 3,432–4,160 triangles | CC0 | Rejected for final art because low-poly/stylized. Animation system can be studied, not used as final visuals. https://www.getcarve.app/assets/collections/meadowbrook-farm-animals |
+| Chucky PSX chicken | 5 baked clips; 256 px PSX texture | Free use | Rejected: PS1-style visual quality is far below target. https://chuckyassets.itch.io/psx-farm-animals-free-sample |
+
+Animal conclusion: the user prioritizes realism over quantity. Use high-detail Mint animal meshes and search for compatible high-quality rigs/animation separately. Do not substitute stylized low-poly animals simply because they have more clips.
+
+### I.5 Boats, watercraft and river traffic
+
+| Candidate/source | Verified facts | Licence | Quality decision |
+|---|---|---|---|
+| Mint realistic boats and watercraft collection | 70 realistic of 88; GLB; CC0 | CC0 1.0 | Primary source for river boats, yachts and ferries. https://mint.gg/free-3d-models/collection/boats-yachts-and-watercraft/realistic |
+| Mint Center Console Fishing Boat | 19,878 triangles; 1.8 MB; 3 textures; static | CC0 1.0 | Detailed motorboat candidate; animate gentle bob/turn in game. https://mint.gg/free-3d-models/center-console-fishing-boat |
+| Mint Small Fishing Boat | 19,878 triangles; 3 MB | CC0 1.0 | River working boat candidate. https://mint.gg/free-3d-models/small-fishing-boat |
+
+### I.6 Technical validation plan for every asset
+
+1. Open the individual asset page and inspect its 3D viewer, not only the cover render.
+2. Check the actual download button/URL on that page. Never guess a slug-based GLB URL.
+3. Download the GLB; verify HTTP status, byte length, GLB magic bytes (glTF) and embedded buffer/image payloads.
+4. Parse in a minimal isolated Three.js viewer using the same Three.js/GLTFLoader version as the game.
+5. Log scene node hierarchy, mesh count, triangle count, materials, textures, skeleton bones and animation clip names.
+6. Render against neutral studio lighting; rotate 360 degrees and inspect underside/back/side surfaces.
+7. Fit to real-world units without non-uniform stretching. Confirm forward axis and ground origin.
+8. Test mobile LOD and texture budgets. Keep hero models detailed; use lower LOD only for far distance.
+9. For animations, test idle-to-walk transitions, foot planting, looping seams, root motion, and camera orientation.
+10. Store the GLB, source URL, licence text, preview image reference and validation report together.
+11. Only then approve the asset for live game use.
+
+### I.7 Next acquisition priority
+
+1. Playable human: Grab3D rigged man (walk/run) or Tevy Casual Walker for the first tested locomotion pipeline.
+2. Female NPC: Grab3D rigged woman (walk/run).
+3. Architecture: Realistic City Building, Apartment Building, Glass Office Building, Hotel Building, City Block Corner Building, Shopping Mall, Airport Terminal, Turkish Apartment Building.
+4. Vehicles: White Box Truck, Delivery Van, Semi Truck Tractor, Adventure Touring Motorcycle, Naked Street Motorcycle, modern car.
+5. Farm: detailed Holstein cow and Brahma chicken, then find matching high-quality animated versions.
+6. Water: Center Console Fishing Boat and Small Fishing Boat.
+
+No live game files are changed by this research catalogue update. No GLB binary is claimed as stored until actual download and integrity verification succeed.
