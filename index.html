@@ -201,17 +201,24 @@ function loadRealModel(url,position,scale,hideOnSuccess,rotationY=0){
     root.scale.setScalar(scale);
     root.rotation.y=rotationY;
     root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;}}});
-    scene.add(root);
-    if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(root);gltf.animations.forEach((clip,i)=>mixer.clipAction(clip).play());importedMixers.push(mixer);}
-  },undefined,error=>console.warn("3D model yüklenemedi:",url,error));
+    scene.add(root);modelLoadState.ok++;updateModelNotice();
+    if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(root);const idle=gltf.animations.find(clip=>/idle/i.test(clip.name))||gltf.animations[0];mixer.clipAction(idle).play();importedMixers.push(mixer);}
+  },undefined,error=>{modelLoadState.failed++;updateModelNotice();console.warn("3D model yüklenemedi:",url,error)});
 }
-loadRealModel("https://tevy.dev/models/farm-tractor/v1/lod2.glb",new THREE.Vector3(10,0,7),1.15,tractor.group,Math.PI);
-loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod2.glb",new THREE.Vector3(7,0,-2),1.0,cow1);
-loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod2.glb",new THREE.Vector3(9,0,-3),.95,cow2);
-loadRealModel("https://tevy.dev/models/sheep/v1/lod2.glb",new THREE.Vector3(5,0,-5),1.0,sheep1);
-loadRealModel("https://tevy.dev/models/road-worker/v1/lod2.glb",new THREE.Vector3(-17,0,1),1.0,worker.group);
-loadRealModel("https://tevy.dev/models/casual-walker/v1/lod2.glb",new THREE.Vector3(19,0,-10),1.0,agent.group);
-loadRealModel("https://tevy.dev/models/casual-walker/v1/lod2.glb",new THREE.Vector3(21,0,-10),1.0,client.group);
+gltfLoader.setCrossOrigin("anonymous");
+const modelLoadState={ok:0,failed:0,total:7};
+function updateModelNotice(){
+ const tag=host.querySelector(".worldtag");
+ if(tag)tag.textContent=modelLoadState.ok===modelLoadState.total?"GERÇEK 3D MODELLER YÜKLENDİ":`3D MODELLER: ${modelLoadState.ok}/${modelLoadState.total} yüklendi`;
+}
+loadRealModel("https://tevy.dev/models/farm-tractor/v1/lod1.glb",new THREE.Vector3(10,0,7),1.0,tractor.group,Math.PI);
+loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod1.glb",new THREE.Vector3(7,0,-2),1.0,cow1);
+loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod1.glb",new THREE.Vector3(9,0,-3),.95,cow2);
+loadRealModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1.0,sheep1);
+loadRealModel("https://tevy.dev/models/road-worker/v1/lod1.glb",new THREE.Vector3(-17,0,1),1.0,worker.group);
+loadRealModel("https://tevy.dev/models/casual-walker/v1/lod1.glb",new THREE.Vector3(19,0,-10),1.0,agent.group);
+loadRealModel("https://tevy.dev/models/casual-walker/v1/lod1.glb",new THREE.Vector3(21,0,-10),1.0,client.group);
+
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
 function cbox(w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);construction.add(m);return m}
 cbox(5,.25,4,0x8d7655,0,.12,0);cbox(4.5,1.5,.2,0xd8c49b,0,.9,-1.9);cbox(.2,1.5,4,0xd8c49b,-2.15,.9,0);cbox(.2,1.5,4,0xd8c49b,2.15,.9,0);
