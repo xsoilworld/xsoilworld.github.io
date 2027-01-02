@@ -70,6 +70,7 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"Hayvan yetiştir, süt ve yumurta üret.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Tesisler kur, yapı geliştir ve ödül kazan.",trader:"Ürünleri pazara taşı, ticaret yap.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
@@ -189,6 +190,28 @@ animal(6,-1,"chicken",0xe9c86e);animal(7,-.4,"chicken",0xffffff);
 const worker=person(-17,1,0xe2a83d,0xf1d5a0);
 const agent=person(19,-10,0x243b65,0x242b35);
 const client=person(21,-10,0x8b4c91,0x40352b);
+
+// Gerçek, CC0 lisanslı GLB varlıkları: düşük LOD dosyaları mobil telefonlar için seçildi.
+const gltfLoader=new GLTFLoader(), importedMixers=[];
+function loadRealModel(url,position,scale,hideOnSuccess,rotationY=0){
+  gltfLoader.load(url,gltf=>{
+    hideOnSuccess.visible=false;
+    const root=gltf.scene;
+    root.position.set(position.x,position.y,position.z);
+    root.scale.setScalar(scale);
+    root.rotation.y=rotationY;
+    root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.FrontSide;}}});
+    scene.add(root);
+    if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(root);gltf.animations.forEach((clip,i)=>mixer.clipAction(clip).play());importedMixers.push(mixer);}
+  },undefined,error=>console.warn("3D model yüklenemedi:",url,error));
+}
+loadRealModel("https://tevy.dev/models/farm-tractor/v1/lod2.glb",new THREE.Vector3(10,0,7),1.15,tractor.group,Math.PI);
+loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod2.glb",new THREE.Vector3(7,0,-2),1.0,cow1);
+loadRealModel("https://tevy.dev/models/dairy-cow/v2/lod2.glb",new THREE.Vector3(9,0,-3),.95,cow2);
+loadRealModel("https://tevy.dev/models/sheep/v1/lod2.glb",new THREE.Vector3(5,0,-5),1.0,sheep1);
+loadRealModel("https://tevy.dev/models/road-worker/v1/lod2.glb",new THREE.Vector3(-17,0,1),1.0,worker.group);
+loadRealModel("https://tevy.dev/models/casual-walker/v1/lod2.glb",new THREE.Vector3(19,0,-10),1.0,agent.group);
+loadRealModel("https://tevy.dev/models/casual-walker/v1/lod2.glb",new THREE.Vector3(21,0,-10),1.0,client.group);
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
 function cbox(w,h,d,color,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);construction.add(m);return m}
 cbox(5,.25,4,0x8d7655,0,.12,0);cbox(4.5,1.5,.2,0xd8c49b,0,.9,-1.9);cbox(.2,1.5,4,0xd8c49b,-2.15,.9,0);cbox(.2,1.5,4,0xd8c49b,2.15,.9,0);
@@ -199,7 +222,7 @@ const car=vehicle(24,-12,"car");
 
 
 
-let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
 
