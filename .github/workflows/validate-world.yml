@@ -1,0 +1,35 @@
+name: Validate XSOIL world module
+
+on:
+  push:
+    paths:
+      - "world-v2.js"
+      - "index.html"
+      - ".github/workflows/validate-world.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript module syntax
+        run: node --check world-v2.js
+      - name: Verify local GLB integration references
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'dairy-cow-lod0.glb' world-v2.js
+          grep -q 'pig-lod0.glb' world-v2.js
+          grep -q 'casual-walker-lod0.glb' world-v2.js
+          grep -q 'world-v2.js?v=2bf0975' index.html
+          test -s public/assets/models/dairy-cow-lod0.glb
+          test -s public/assets/models/pig-lod0.glb
+          test -s public/assets/models/casual-walker-lod0.glb
+          echo "World integration references and all three local GLBs are present."
