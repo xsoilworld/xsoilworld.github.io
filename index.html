@@ -69,10 +69,9 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 </main><footer>XSOIL WORLD • Ücretsiz prototip • Oyun içi XSOIL puanları gerçek kripto varlık değildir.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
 <script type="module">
-import * as THREE from "three";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+const THREE = window.THREE;
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"Hayvan yetiştir, süt ve yumurta üret.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Tesisler kur, yapı geliştir ve ödül kazan.",trader:"Ürünleri pazara taşı, ticaret yap.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
@@ -189,72 +188,16 @@ const car=vehicle(24,-12,"car");
 
 
 
-/* CC0 3D varlıklar: sahne başarılı yüklenmeden eski dünya gizlenmez. */
-const gltfLoader=new GLTFLoader();
-const mixers=[];
-const loadedModels=[];
-const worldTag=document.querySelector(".worldtag");
-if(worldTag)worldTag.textContent="ÜCRETSİZ 3D VARLIKLAR YÜKLENİYOR…";
-function loadAsset(url,position,scale,label,options={}){
- gltfLoader.load(url,gltf=>{
-  const model=gltf.scene;
-  model.position.set(position[0],position[1],position[2]);
-  model.scale.setScalar(scale);
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-  scene.add(model);
-  loadedModels.push({model,label,baseX:position[0],baseZ:position[2],...options});
-  if(gltf.animations&&gltf.animations.length){
-   const mixer=new THREE.AnimationMixer(model);
-   gltf.animations.forEach(clip=>mixer.clipAction(clip).play());
-   mixers.push(mixer);
-  }
-  if(worldTag)worldTag.textContent="3D VARLIKLAR • "+loadedModels.length+" model yüklendi";
-  if(label==="FARM_SCENE"){
-   // Büyük sahne başarıyla geldi; basit prototip dekorlarını ancak şimdi sakla.
-   for(const obj of [...scene.children]){
-    if(obj!==ground&&obj!==player&&!obj.isLight&&obj!==model)obj.visible=false;
-   }
-   model.position.set(-12,0,-13);
-   model.scale.setScalar(.42);
-   player.position.set(-10,0,5);
-   player.visible=true;
-   if(worldTag)worldTag.textContent="XSOIL WORLD • 3D ÇİFTLİK YÜKLENDİ";
-  }
- },undefined,error=>{
-  console.warn(label+" yüklenemedi",error);
-  if(worldTag)worldTag.textContent="3D model bağlantısı bekleniyor • "+label;
- });
-}
-// 92 parçalık, dokulu çiftlik yerleşimi: ahır, ev, silo, traktör ve hayvan alanları.
-loadAsset("https://cdn.3dassets.dev/assets/29167/v1/model.glb",[-12,0,-13],.42,"FARM_SCENE");
-// Ayrı, animasyon klipleri bulunan traktör; sahnede çiftlik yolunda çalışır.
-loadAsset("https://cdn.3dassets.dev/assets/29110/v1/model.glb",[3,0,7],.75,"TRACTOR",{moving:true});
-// Çiftlik hayvanları — CC0 modeller.
-loadAsset("https://cdn.3dassets.dev/assets/29121/v1/model.glb",[4,0,-1],.72,"COW",{idle:true});
-loadAsset("https://cdn.3dassets.dev/assets/29126/v1/model.glb",[6,0,-2],.8,"SHEEP",{idle:true});
-loadAsset("https://cdn.3dassets.dev/assets/29130/v1/model.glb",[5,0,1],.9,"CHICKEN",{idle:true});
-// Meslek karakterleri — çiftçi ve inşaat ustası.
-loadAsset("https://cdn.3dassets.dev/assets/36362/v1/model.glb",[-5,0,4],1,"FARMER",{walk:true});
-loadAsset("https://cdn.3dassets.dev/assets/36355/v1/model.glb",[-17,0,-5],1,"BUILDER",{work:true});
-// Ev / emlak bölgesi için gerçek bina modeli.
-loadAsset("https://cdn.3dassets.dev/assets/28759/v1/model.glb",[14,0,-9],.8,"HOUSE");
-
 let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
-mixers.forEach(m=>m.update(dt));
-loadedModels.forEach(item=>{
- if(item.moving){item.model.position.x=item.baseX+Math.sin(t*.22)*2.0;item.model.position.z=item.baseZ+Math.cos(t*.22)*1.1;}
- if(item.idle){item.model.rotation.y=Math.sin(t*.4)*.12;item.model.position.y=Math.abs(Math.sin(t*1.2))*.035;}
- if(item.walk){item.model.position.x=item.baseX+Math.sin(t*.45)*.35;}
- if(item.work){item.model.rotation.y=Math.sin(t*.8)*.12;}
-});
+
 farmer.group.position.x=13+Math.sin(t*.65)*.18;farmer.arms[0].rotation.z=Math.sin(t*3)*.35;farmer.arms[1].rotation.z=-Math.sin(t*3)*.35;
 tractor.group.position.x=10+Math.sin(t*.28)*2.2;tractor.group.position.z=7+Math.cos(t*.28)*1.2;tractor.wheels.forEach(w=>w.rotation.z=t*2.2);
 cow1.position.x=7+Math.sin(t*.45)*.35;cow2.position.z=-3+Math.cos(t*.38)*.25;sheep1.position.x=5+Math.sin(t*.55)*.4;
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.arms[0].rotation.z=Math.sin(t*2.5)*.55;worker.arms[1].rotation.z=-Math.sin(t*2.5)*.55;
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
 car.group.position.x=24+Math.sin(t*.22)*2.8;car.group.position.z=-12+Math.cos(t*.22)*1.4;car.wheels.forEach(w=>w.rotation.z=t*1.7);
-if(avatarModel){avatarModel.position.copy(player.position);avatarModel.position.y=0;avatarModel.rotation.y=player.rotation.y;}player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));let target=new THREE.Vector3(player.position.x+7,6,player.position.z+10);camera.position.lerp(target,.08);camera.lookAt(player.position.x,1,player.position.z);renderer.render(scene,camera)}animate();
+player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));let target=new THREE.Vector3(player.position.x+7,6,player.position.z+10);camera.position.lerp(target,.08);camera.lookAt(player.position.x,1,player.position.z);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 </script></body></html>
