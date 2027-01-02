@@ -1,0 +1,137 @@
+[
+  {
+    "file": "city-building.glb",
+    "category": "city",
+    "source": "https://mint.gg/free-3d-models/realistic-city-building",
+    "license": "CC0 1.0",
+    "bytes": 2497736,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "hospital.glb",
+    "category": "city",
+    "source": "https://tevy.dev/models/hospital-building",
+    "license": "CC0 1.0",
+    "bytes": 2915264,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "school.glb",
+    "category": "city",
+    "source": "https://tevy.dev/models/school-building",
+    "license": "CC0 1.0",
+    "bytes": 2907008,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "supermarket.glb",
+    "category": "city",
+    "source": "https://tevy.dev/models/supermarket-shell",
+    "license": "CC0 1.0",
+    "bytes": 764228,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "police-station.glb",
+    "category": "city",
+    "source": "https://tevy.dev/models/police-station",
+    "license": "CC0 1.0",
+    "bytes": 2332884,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "fire-station.glb",
+    "category": "city",
+    "source": "https://tevy.dev/models/fire-station",
+    "license": "CC0 1.0",
+    "bytes": 2251276,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "modern-farmhouse.glb",
+    "category": "farm",
+    "source": "https://mint.gg/free-3d-models/modern-farmhouse",
+    "license": "CC0 1.0",
+    "bytes": 2038552,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "red-wooden-barn.glb",
+    "category": "farm",
+    "source": "https://mint.gg/free-3d-models/red-wooden-barn",
+    "license": "CC0 1.0",
+    "bytes": 1989072,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "green-farm-tractor.glb",
+    "category": "farm",
+    "source": "https://mint.gg/free-3d-models/green-farm-tractor",
+    "license": "CC0 1.0",
+    "bytes": 1734904,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "combine-harvester.glb",
+    "category": "farm",
+    "source": "https://mint.gg/free-3d-models/combine-harvester",
+    "license": "CC0 1.0",
+    "bytes": 2202908,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "dairy-cow.glb",
+    "category": "farm animal",
+    "source": "https://mint.gg/free-3d-models/dairy-cow",
+    "license": "CC0 1.0",
+    "bytes": 1324744,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "shorn-sheep.glb",
+    "category": "farm animal",
+    "source": "https://mint.gg/free-3d-models/shorn-sheep",
+    "license": "CC0 1.0",
+    "bytes": 1552912,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "pig.glb",
+    "category": "farm animal",
+    "source": "https://mint.gg/free-3d-models/pig",
+    "license": "CC0 1.0",
+    "bytes": 1484284,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "corn-stalk-plant.glb",
+    "category": "crop",
+    "source": "https://mint.gg/free-3d-models/crops-and-farm-plants",
+    "license": "CC0 1.0",
+    "bytes": 1844520,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  },
+  {
+    "file": "wheat-bundle.glb",
+    "category": "crop",
+    "source": "https://mint.gg/free-3d-models/crops-and-farm-plants",
+    "license": "CC0 1.0",
+    "bytes": 3251696,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending glTF parser and browser rendering"
+  }
+]
