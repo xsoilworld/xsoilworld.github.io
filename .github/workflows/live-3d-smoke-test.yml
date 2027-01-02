@@ -1,6 +1,9 @@
 name: XSOIL live 3D browser smoke test
 
 on:
+  push:
+    paths:
+      - ".github/workflows/live-3d-smoke-test.yml"
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
