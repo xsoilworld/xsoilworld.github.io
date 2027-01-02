@@ -68,11 +68,8 @@ footer{text-align:center;color:#6f898a;font-size:11px;padding:12px}
 </div>
 </main><footer>XSOIL WORLD • Ücretsiz prototip • Oyun içi XSOIL puanları gerçek kripto varlık değildir.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 const $=id=>document.getElementById(id);
 const names={farmer:"Çiftçi",rancher:"Hayvancı",miner:"Madenci",builder:"İnşaatçı",trader:"Tüccar",explorer:"Kaşif"};
 const descriptions={farmer:"Tohum ek, hasat et ve mahsul sat.",rancher:"Hayvan yetiştir, süt ve yumurta üret.",miner:"Taş ve maden çıkar, ham madde sat.",builder:"Tesisler kur, yapı geliştir ve ödül kazan.",trader:"Ürünleri pazara taşı, ticaret yap.",explorer:"Yeni bölgeleri keşfet, deneyim kazan."};
@@ -212,7 +209,7 @@ cow1.position.x=7+Math.sin(t*.45)*.35;cow2.position.z=-3+Math.cos(t*.38)*.25;she
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.arms[0].rotation.z=Math.sin(t*2.5)*.55;worker.arms[1].rotation.z=-Math.sin(t*2.5)*.55;
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
 car.group.position.x=24+Math.sin(t*.22)*2.8;car.group.position.z=-12+Math.cos(t*.22)*1.4;car.wheels.forEach(w=>w.rotation.z=t*1.7);
-player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));realAssets.forEach((m,i)=>{if(i===0){m.position.x=8+Math.sin(Date.now()*.00025)*2.2;m.position.z=8+Math.cos(Date.now()*.00025)*1.4;}});let target=new THREE.Vector3(player.position.x+7,6,player.position.z+10);camera.position.lerp(target,.08);camera.lookAt(player.position.x,1,player.position.z);renderer.render(scene,camera)}animate();
+player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));let target=new THREE.Vector3(player.position.x+7,6,player.position.z+10);camera.position.lerp(target,.08);camera.lookAt(player.position.x,1,player.position.z);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
 </script>
