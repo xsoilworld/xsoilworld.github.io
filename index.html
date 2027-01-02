@@ -294,7 +294,7 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:9};
+const modelLoadState={ok:0,failed:[],total:14};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -305,7 +305,7 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
   if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   // Keep the articulated local player rig visible so its legs and arms animate with movement.
-  if(label==="Kontrol edilen oyuncu"){root.visible=false;}
+  if(label==="Kontrol edilen oyuncu"){root.visible=true;}
   else{fallback.traverse(o=>{if(o.isMesh)o.visible=false;});root.visible=true;}
   if(label==="Traktör"){const bounds=new THREE.Box3().setFromObject(root);const center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;}
   fallback.add(root);modelLoadState.ok++;updateModelNotice();
@@ -336,6 +336,19 @@ loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6
  for(const child of scene.children){if(child.isMesh){const p=child.position;if(p.x>6&&p.x<14&&p.z>-12&&p.z<-6&&p.y<5)child.visible=false;}}
  const realisticFarmhouse=new THREE.Group();realisticFarmhouse.position.set(10,0,-9);scene.add(realisticFarmhouse);
  loadFarmModel("https://tevy.dev/models/red-cottage/v2/lod0.glb",new THREE.Vector3(10,0,-9),1,realisticFarmhouse,"Kırmızı kır evi",4.8);
+ // Replace the simple barn with a textured CC0 timber hay barn.
+ for(const child of scene.children){if(child.isMesh){const p=child.position;if(p.x>-11&&p.x<-5&&p.z>-2&&p.z<4&&p.y<5)child.visible=false;}}
+ const realisticBarn=new THREE.Group();realisticBarn.position.set(-8,0,1);scene.add(realisticBarn);
+ loadFarmModel("https://tevy.dev/models/hay-barn/v2/lod0.glb",new THREE.Vector3(-8,0,1),1,realisticBarn,"Gerçekçi ahır",4.8);
+ // Detailed hen house, stone well, crop rows and mounted plough.
+ const henHouse=new THREE.Group();henHouse.position.set(14,0,-6);scene.add(henHouse);
+ loadFarmModel("https://tevy.dev/models/chicken-coop/v2/lod0.glb",new THREE.Vector3(14,0,-6),1,henHouse,"Tavuk kümesi",1.7);
+ const stoneWell=new THREE.Group();stoneWell.position.set(-15,0,8);scene.add(stoneWell);
+ loadFarmModel("https://tevy.dev/models/frontier-stone-well/v1/lod0.glb",new THREE.Vector3(-15,0,8),1,stoneWell,"Taş kuyu",2.5);
+ const wheatPatch=new THREE.Group();wheatPatch.position.set(-15,0,-3);scene.add(wheatPatch);
+ loadFarmModel("https://tevy.dev/models/wheat-patch/v1/lod1.glb",new THREE.Vector3(-15,0,-3),1,wheatPatch,"Buğday tarlası",1.05);
+ const displayPlough=new THREE.Group();displayPlough.position.set(15,0,8);scene.add(displayPlough);
+ loadFarmModel("https://tevy.dev/models/plough/v1/lod1.glb",new THREE.Vector3(15,0,8),1,displayPlough,"Pulluk",1.62);
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
