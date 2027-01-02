@@ -4,6 +4,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/
 const host=document.getElementById("world");
 if(!host) throw new Error("XSOIL WORLD viewport missing");
 host.innerHTML="";
+const statusTag=document.createElement("div");statusTag.textContent="XSOIL WORLD • YENİ 3D DÜNYA";statusTag.style.cssText="position:absolute;z-index:2;top:10px;left:10px;padding:8px 12px;border-radius:20px;background:#071923d9;color:#fff;font:600 12px system-ui;pointer-events:none";host.appendChild(statusTag);
 host.style.background="#9fc5d0";
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9fc5d0);
@@ -50,6 +51,16 @@ function building(x,z,w,h,d,color,roofColor,city=false){
 building(-17,-13,10,4.5,8,0xd4c6a8,0x9c5137);
 building(-5,-18,12,5,8,0xb4b9b2,0x526c70);
 building(10,-16,9,4.2,7,0xe0d6bc,0x9b5738);
+// Livestock product props: clearly visible eggs and stainless milk cans beside the coop.
+const coopYard=new THREE.Group();coopYard.position.set(-12,0,8);scene.add(coopYard);
+const eggBasket= new THREE.Mesh(new THREE.CylinderGeometry(.58,.42,.38,24,1,true),mat(0x966039));eggBasket.position.set(0,.3,0);coopYard.add(eggBasket);
+const eggShell=mat(0xf2e7cf,.3);for(let i=0;i<8;i++){const a=i*Math.PI*2/8;const egg=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),eggShell);egg.scale.set(.8,1.25,.8);egg.position.set(Math.cos(a)*.28,.57,Math.sin(a)*.28);coopYard.add(egg);}
+function milkCan(x,z){const g=new THREE.Group();g.position.set(x,0,z);const metal=mat(0xaab8bb,.25,.82);const body=new THREE.Mesh(new THREE.CylinderGeometry(.31,.36,.82,28),metal);body.position.y=.42;g.add(body);const neck=new THREE.Mesh(new THREE.CylinderGeometry(.17,.21,.2,24),metal);neck.position.y=.92;g.add(neck);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.07,24),mat(0x64787d,.3,.7));lid.position.y=1.05;g.add(lid);const handle=new THREE.Mesh(new THREE.TorusGeometry(.21,.035,8,24,Math.PI),metal);handle.position.y=.94;handle.rotation.x=Math.PI/2;g.add(handle);coopYard.add(g);}
+milkCan(1.1,0);milkCan(2,0);
+// Three townspeople occupy the farm-to-city street and plaza.
+function npc(x,z,coat,cap){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const skin=mat(0xc9926e),cloth=mat(coat),dark=mat(0x29323b);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.55,6,12),cloth);body.position.y=1.15;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),skin);head.position.y=1.78;g.add(head);const hat=new THREE.Mesh(new THREE.CylinderGeometry(.23,.25,.13,20),mat(cap));hat.position.y=2.02;g.add(hat);for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,5,10),cloth);arm.position.set(side*.39,1.25,0);arm.rotation.z=side*.12;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.5,5,10),dark);leg.position.set(side*.16,.45,0);g.add(leg);}g.traverse(o=>{if(o.isMesh)o.castShadow=true;});return g;}
+const townspeople=[npc(-12,39,0x356c73,0x9b7b44),npc(13,41,0x824c42,0x343c42),npc(28,53,0x475f89,0x5d4937)];
+
 building(-21,3,13,5.2,9,0x9caa90,0x454d42);
 for(let x=-29;x<=25;x+=5){box(farm,x,.16,-3,.12,.32,28,mat(0x775b36));}
 const crops=[];
