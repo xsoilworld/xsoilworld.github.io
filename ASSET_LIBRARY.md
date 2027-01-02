@@ -800,3 +800,34 @@ The workflow downloads original GLBs, validates the GLB magic bytes, version 2 a
 ### U.4 Execution-environment limitation
 
 The assistant's direct container attempted the same source downloads but DNS/network access was unavailable. The repository's GitHub Actions runner is therefore being used as the external download environment. Until the Actions run finishes and the binary files are visible in the repository, no asset is claimed as downloaded or stored. Game source files remain unchanged.
+
+
+## V. First real GLB batch acquired and structurally parsed — 2027-01-02
+
+The first pilot acquisition is complete. Three original CC0 GLB files are now stored in the repository at `public/assets/models/`:
+
+| File | Size | Mesh / primitive | Texture refs | Skin | Animation clips |
+|---|---:|---:|---:|---:|---|
+| `dairy-cow-lod0.glb` | 2,066,640 bytes | 1 / 1 | 3 | 1 | idle, graze, trot, walk |
+| `casual-walker-lod0.glb` | 1,789,516 bytes | 1 / 1 | 3 | 1 | idle, look_around, walk, wave |
+| `pig-lod0.glb` | 1,800,964 bytes | 1 / 1 | 3 | 1 | idle, root, walk |
+
+Acquisition workflow: GitHub Actions run `53274576401` completed successfully. The files' GLB v2 magic/header and declared lengths passed. Structural parsing was then completed by glTF-Transform with the required meshopt, mesh quantization and Khronos extensions registered; validation workflow run `53274706862` completed successfully. The parser reported one scene, 31 nodes, one mesh, one primitive, three texture references and one skin for each animal; the walker has 57 nodes with the same mesh/texture/skin counts.
+
+Repository asset commit: `3e2b46dcd206128eb21c93e5a12b546a3ca8e16c`.
+Asset directory: https://github.com/xsoilworld/xsoilworld.github.io/tree/main/public/assets/models
+Manifest: https://github.com/xsoilworld/xsoilworld.github.io/blob/main/public/assets/models/manifest.json
+
+An isolated browser preview page was added at `asset-preview.html`. It loads only the real acquired GLBs, exposes their animation clips, and supports touch orbit/zoom. It is a test page, not yet the game integration. The page uses Three.js GLTFLoader with MeshoptDecoder and KTX2Loader support.
+
+### Validation status (do not overstate)
+
+- [x] Original GLB files downloaded by GitHub Actions and committed to the repository.
+- [x] GLB v2 header and declared file length checked.
+- [x] Structural parsing completed; scenes, nodes, meshes, texture references, skins and clip names inventoried.
+- [ ] Visual appearance and PBR texture fidelity inspected in the browser preview.
+- [ ] Three.js browser rendering and animation playback checked on Android.
+- [ ] Mobile performance (frame time, memory, draw calls) measured.
+- [ ] Full visual collection for all professions, buildings, transport and production chains acquired.
+
+The current pilot assets are accepted for the next visual/browser test stage only. They are not yet declared fully approved for the live game. `index.html` and `world-v2.js` remain unchanged; no game-code integration has been performed.
