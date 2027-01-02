@@ -204,6 +204,23 @@ function vehicle(x,z,kind){
  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.05,.82,1.02),glass);cabin.position.set(-.38,1.55,0);g.add(cabin);
  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.2,.12,1.18),mat(isTractor?0x26783d:0x5d7780));roof.position.set(-.38,2,0);g.add(roof);
  const seat=new THREE.Mesh(new THREE.BoxGeometry(.38,.16,.38),mat(0x242b2c));seat.position.set(-.45,1.25,0);g.add(seat);
+ if(isTractor){
+  const frame=mat(0x1d4f32),silver=mat(0x9ba4a2);
+  for(const side of [-1,1]){
+   const pillar=new THREE.Mesh(new THREE.BoxGeometry(.09,.84,.09),frame);pillar.position.set(-.9,1.56,side*.53);g.add(pillar);
+   const frontPillar=new THREE.Mesh(new THREE.BoxGeometry(.09,.84,.09),frame);frontPillar.position.set(.12,1.56,side*.53);g.add(frontPillar);
+   const sideGlass=new THREE.Mesh(new THREE.BoxGeometry(.82,.68,.025),glass);sideGlass.position.set(-.39,1.58,side*.515);g.add(sideGlass);
+   const mirrorArm=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,.045),metal);mirrorArm.position.set(-.82,1.72,side*.61);g.add(mirrorArm);
+   const mirror=new THREE.Mesh(new THREE.BoxGeometry(.16,.22,.07),silver);mirror.position.set(-.96,1.78,side*.62);g.add(mirror);
+   const step=new THREE.Mesh(new THREE.BoxGeometry(.48,.08,.42),metal);step.position.set(-.45,.65,side*.78);g.add(step);
+   const rearLamp=new THREE.Mesh(new THREE.BoxGeometry(.1,.16,.12),new THREE.MeshStandardMaterial({color:0xd33b2d,emissive:0x44100a}));rearLamp.position.set(-1.18,.95,side*.55);g.add(rearLamp);
+   for(let vent=0;vent<5;vent++){const slot=new THREE.Mesh(new THREE.BoxGeometry(.025,.035,.58),metal);slot.position.set(.95,1.13+vent*.075,side*.575);g.add(slot);}
+  }
+  const steering=new THREE.Mesh(new THREE.TorusGeometry(.19,.025,8,20),metal);steering.position.set(-.08,1.55,0);steering.rotation.y=Math.PI/2;steering.rotation.x=.28;g.add(steering);
+  const dashboard=new THREE.Mesh(new THREE.BoxGeometry(.35,.2,.72),frame);dashboard.position.set(.08,1.4,0);g.add(dashboard);
+  const exhaustBase=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.16,12),metal);exhaustBase.position.set(.4,1.5,-.37);g.add(exhaustBase);
+  const hoodStripe=new THREE.Mesh(new THREE.BoxGeometry(.85,.025,.05),mat(0x9caa9d));hoodStripe.position.set(.62,1.5,0);g.add(hoodStripe);
+ }
  const wheels=[],wheelPivots=[];
  for(let xw of [-.78,.82])for(let zw of [-.69,.69]){
   const radius=isTractor?(xw<0?.52:.34):.3;
