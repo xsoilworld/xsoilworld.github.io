@@ -219,6 +219,21 @@ const soil= new THREE.Mesh(new THREE.BoxGeometry(15,.12,11),mat(0x765035));soil.
 for(let row=0;row<7;row++){const furrow=new THREE.Mesh(new THREE.BoxGeometry(14,.04,.08),mat(0x4c3428));furrow.position.set(0,.1,-4.5+row*1.5);field.add(furrow);for(let col=0;col<12;col++){let crop=new THREE.Group();let stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.55,6),mat(0x3c8a3e));stem.position.y=.38;crop.add(stem);for(let s of [-1,1]){let leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.48,6),mat(0x70b94b));leaf.position.set(s*.12,.48,0);leaf.rotation.z=s*.55;crop.add(leaf)}crop.position.set(-6+col*1.08,.12,-4.5+row*1.5);field.add(crop)}}
 const farmer=person(13,5,0x397b42,0xd4b35f);
 const tractor=vehicle(10,7,"tractor");tractor.group.rotation.y=.1;
+const plough=new THREE.Group();plough.position.set(-1.75,-.02,0);tractor.group.add(plough);
+const iron=mat(0x424b4c),steel=mat(0x788486),soilDark=mat(0x4d3424);
+const hitch=new THREE.Mesh(new THREE.BoxGeometry(.85,.12,.16),iron);hitch.position.set(.42,.58,0);plough.add(hitch);
+const beam=new THREE.Mesh(new THREE.BoxGeometry(.16,.14,1.55),steel);beam.position.set(-.05,.42,0);plough.add(beam);
+for(let side of [-1,1]){
+ const tine=new THREE.Mesh(new THREE.BoxGeometry(.12,.55,.12),iron);tine.position.set(-.18,.18,side*.55);tine.rotation.z=-.28;plough.add(tine);
+ const blade=new THREE.Mesh(new THREE.ConeGeometry(.19,.36,5),steel);blade.position.set(-.24,-.08,side*.55);blade.rotation.z=Math.PI;plough.add(blade);
+}
+const discGroup=new THREE.Group();discGroup.position.set(-.32,.12,0);plough.add(discGroup);
+for(let k=0;k<5;k++){const disc=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.055,20),steel);disc.rotation.z=Math.PI/2;disc.position.z=(k-2)*.29;disc.rotation.x=.18;discGroup.add(disc)}
+const dustGroup=new THREE.Group();scene.add(dustGroup);
+const dustMat=new THREE.MeshStandardMaterial({color:0x9b7953,transparent:true,opacity:.32,roughness:1});
+const dust=[];
+for(let k=0;k<10;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.random()*.08,7,6),dustMat.clone());p.visible=false;dustGroup.add(p);dust.push(p)}
+
 const cow1=animal(7,-2,"cow",0xf1eee3),cow2=animal(9,-3,"cow",0x8b5b3b),sheep1=animal(5,-5,"sheep",0xe8e3d4);
 animal(6,-1,"chicken",0xe9c86e);animal(7,-.4,"chicken",0xffffff);
 const worker=person(-17,1,0xe2a83d,0xf1d5a0);
@@ -281,7 +296,7 @@ let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);le
 const t=clock.elapsedTime;
 
 farmer.group.position.x=13+Math.sin(t*.65)*.18;farmer.armPivots.forEach((p,i)=>{p.rotation.x=Math.sin(t*2.2+i*Math.PI)*.28;p.rotation.z=(i===0?1:-1)*.08;});farmer.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.2+i*Math.PI)*.18);
-tractor.group.position.x=10+Math.sin(t*.28)*2.2;tractor.group.position.z=7+Math.cos(t*.28)*1.2;tractor.wheels.forEach(w=>w.rotation.z=t*2.2);
+tractor.group.position.x=10+Math.sin(t*.28)*2.2;tractor.group.position.z=7+Math.cos(t*.28)*1.2;tractor.wheels.forEach(w=>w.rotation.z=t*2.2);tractor.wheelPivots.forEach(p=>p.rotation.y=Math.sin(t*.28)*.035);plough.rotation.z=Math.sin(t*1.4)*.025;discGroup.rotation.z=t*1.8;dust.forEach((p,i)=>{const phase=(t*1.7+i*.63)%2.4;p.visible=phase<1.6;p.position.set(tractor.group.position.x-2.1-phase*.45,.18+phase*.28,tractor.group.position.z+(i%5-2)*.23);p.scale.setScalar(.6+phase*.5)});
 cow1.position.x=7+Math.sin(t*.45)*.35;cow2.position.z=-3+Math.cos(t*.38)*.25;sheep1.position.x=5+Math.sin(t*.55)*.4;
 [cow1,cow2,sheep1].forEach((a,i)=>{const u=a.userData;if(u?.legs)u.legs.forEach((leg,j)=>leg.rotation.x=Math.sin(t*2.8+j*Math.PI*.5+i)*.22);if(u?.headPivot)u.headPivot.rotation.z=Math.sin(t*1.4+i)*.08;if(u?.tail)u.tail.rotation.x=Math.sin(t*3+i)*.3;});
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.42);worker.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.12);
