@@ -308,7 +308,9 @@ const dust=[];
 for(let k=0;k<10;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.random()*.08,7,6),dustMat.clone());p.visible=false;dustGroup.add(p);dust.push(p)}
 
 const cow1=animal(7,-2,"cow",0xf1eee3),cow2=animal(9,-3,"cow",0x8b5b3b),sheep1=animal(5,-5,"sheep",0xe8e3d4);
-animal(6,-1,"chicken",0xe9c86e);animal(7,-.4,"chicken",0xffffff);
+const hen1=animal(6,-1,"chicken",0xe9c86e),hen2=animal(7,-.4,"chicken",0xffffff);
+loadFarmModel("https://mint.gg/free-3d-models/download/farm-chicken.glb",new THREE.Vector3(6,0,-1),1,hen1,"Tavuk",.48);
+loadFarmModel("https://mint.gg/free-3d-models/download/farm-chicken.glb",new THREE.Vector3(7,0,-.4),1,hen2,"Tavuk",.48);
 const worker=person(-17,1,0xe2a83d,0xf1d5a0);
 const agent=person(19,-10,0x243b65,0x242b35);
 const client=person(21,-10,0x8b4c91,0x40352b);
@@ -318,7 +320,7 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:20};
+const modelLoadState={ok:0,failed:[],total:23};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -353,6 +355,8 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
  },undefined,error=>{modelLoadState.failed.push(label);updateModelNotice();console.error(label+" yüklenemedi",url,error);});
 }
 updateModelNotice();
+// CC0 dokulu gerçekçi ağaç modeli: mevcut ağaç kümelerinin yerine klonlanır.
+gltfLoader.load("https://mint.gg/free-3d-models/download/horse-chestnut-tree.glb",gltf=>{const source=gltf.scene;const bounds=new THREE.Box3().setFromObject(source);const size=bounds.getSize(new THREE.Vector3());const scale=5.2/Math.max(size.y,.1);source.scale.setScalar(scale);const fitted=new THREE.Box3().setFromObject(source);source.position.y-=fitted.min.y;treeGroups.forEach((group,index)=>{group.clear();const clone=source.clone(true);clone.rotation.y=index*.73;clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});group.add(clone);});modelLoadState.ok++;updateModelNotice();},undefined,error=>{modelLoadState.failed.push("Ağaç modeli");updateModelNotice();console.error("Ağaç modeli yüklenemedi",error);});
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),2.1,tractor.group,"Traktör",2.55);
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
 // Tüm insan karakterlerinde aynı temel model ve aynı boy standardı kullanılır.
