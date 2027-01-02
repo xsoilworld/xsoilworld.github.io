@@ -180,17 +180,21 @@ function person(x,z,shirt,hatColor=0x45372b){
  g.position.set(x,0,z);scene.add(g);return {group:g,arms,legs,armPivots,legPivots};
 }
 function animal(x,z,type,color){
- const g=new THREE.Group(),fur=mat(color),dark=mat(0x40352c),pink=mat(0xd99a91);
- const cow=type==="cow",chicken=type==="chicken",sheep=type==="sheep";
- const body=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),fur);body.scale.set(cow?.85:chicken?.38:.62,cow?.52:chicken?.4:.58,cow?.48:chicken?.38:.48);body.position.y=cow?.9:.65;g.add(body);
- const headPivot=new THREE.Group();headPivot.position.set(cow?.58:.25,cow?1.12:.72,0);g.add(headPivot);
- const head=new THREE.Mesh(new THREE.SphereGeometry(cow?.32:.24,16,12),fur);head.position.set(cow?.14:.1,cow?.04:.1,.02);headPivot.add(head);
- if(cow){for(let side of [-1,1]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.09,.28,8),mat(0xe8d8b6));horn.position.set(.12,.33,side*.2);horn.rotation.z=-.3;headPivot.add(horn)}}
- if(chicken){const comb=new THREE.Mesh(new THREE.SphereGeometry(.11,8,8),mat(0xc83c32));comb.position.set(.1,.38,0);headPivot.add(comb)}
- const legs=[];
- for(let side of [-1,1])for(let front of [-1,1]){const pivot=new THREE.Group();pivot.position.set(side*(cow?.43:.2),cow?.48:.0,front*(cow?.27:.16));g.add(pivot);const leg=new THREE.Mesh(new THREE.CylinderGeometry(.055,.065,cow?.48:.35,8),dark);leg.position.y=-(cow?.24:.17);pivot.add(leg);legs.push(pivot)}
- const tail=new THREE.Group();tail.position.set(-.65,cow?1.05:.75,0);g.add(tail);const tailMesh=new THREE.Mesh(new THREE.CylinderGeometry(.035,.025,.55,7),dark);tailMesh.position.y=-.25;tail.add(tailMesh);
- g.userData={legs,headPivot,tail};g.position.set(x,0,z);scene.add(g);return g;
+ const g=new THREE.Group(),cow=type==="cow",sheep=type==="sheep",pig=type==="pig",chicken=type==="chicken";
+ const fur=new THREE.MeshStandardMaterial({color,roughness:sheep?.98:.88}),dark=mat(0x302a26),hoof=mat(0x35302a),pink=mat(0xd98e83),white=mat(0xf1eee5),black=mat(0x211d1b);
+ const body=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),fur);body.scale.set(cow?.9:pig?.72:chicken?.4:.7,cow?.56:pig?.48:chicken?.42:.64,cow?.52:pig?.48:chicken?.4:.5);body.position.y=cow?.95:pig?.72:chicken?.62:.86;g.add(body);
+ if(cow){for(let k=0;k<5;k++){const patch=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),black);patch.scale.set(.23,.2,.12);patch.position.set(-.5+(k%3)*.45,.96+(k%2)*.2,(k%2?-.43:.43));g.add(patch);}}
+ if(sheep){for(let k=0;k<15;k++){const a=k*2.4,y=.55+(k%4)*.2;const puff=new THREE.Mesh(new THREE.SphereGeometry(.24,14,10),white);puff.position.set(Math.cos(a)*.55,y,Math.sin(a)*.38);puff.scale.set(1,.9,1);g.add(puff)}}
+ const headPivot=new THREE.Group();headPivot.position.set(cow?.68:pig?.55:.42,cow?1.25:pig?.85:.9,0);g.add(headPivot);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(cow?.34:pig?.3:.27,24,18),fur);head.position.set(.12,0,0);headPivot.add(head);
+ if(pig){const snout=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,.12,20),pink);snout.rotation.z=Math.PI/2;snout.position.set(.4,-.05,0);headPivot.add(snout);for(let side of [-1,1]){const nostril=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),dark);nostril.position.set(.47,-.05,side*.09);headPivot.add(nostril)}}
+ if(cow){const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),pink);muzzle.scale.set(1,.7,1.2);muzzle.position.set(.39,-.13,0);headPivot.add(muzzle);for(let side of [-1,1]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.075,.28,12),mat(0xe8d8b6));horn.position.set(-.02,.34,side*.2);horn.rotation.z=-.25;headPivot.add(horn);const ear=new THREE.Mesh(new THREE.SphereGeometry(.14,12,8),pink);ear.scale.set(1,.45,.7);ear.position.set(-.12,.16,side*.34);headPivot.add(ear)}}
+ if(pig||sheep){for(let side of [-1,1]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),pig?pink:fur);ear.scale.set(.7,1.2,.45);ear.position.set(-.05,.22,side*.23);headPivot.add(ear)}}
+ for(let side of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),white);eye.position.set(.25,.12,side*.23);headPivot.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.028,10,8),black);pupil.position.set(.28,.12,side*.27);headPivot.add(pupil)}
+ if(chicken){const comb=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),mat(0xc8322c));comb.position.set(.1,.29,0);headPivot.add(comb);const beak=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,8),mat(0xe4a52e));beak.rotation.z=-Math.PI/2;beak.position.set(.4,-.02,0);headPivot.add(beak);for(let side of [-1,1]){const wing=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),fur);wing.position.set(-.05,.02,side*.3);headPivot.add(wing)}}
+ const legs=[];const legCount=chicken?2:4;for(let n=0;n<legCount;n++){const side=n%2?1:-1,front=n<2?1:-1;const pivot=new THREE.Group();pivot.position.set(side*(cow?.48:.28),cow?.58:chicken?.38:.48,front*(cow?.3:.25));g.add(pivot);const length=cow?.52:chicken?.34:.42;const leg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.07,length,12),dark);leg.position.y=-length/2;pivot.add(leg);const foot=new THREE.Mesh(new THREE.BoxGeometry(.16,.1,.2),hoof);foot.position.set(.04,-length,0);pivot.add(foot);legs.push(pivot)}
+ const tail=new THREE.Group();tail.position.set(-.72,cow?1.18:.82,0);g.add(tail);const tailMesh=new THREE.Mesh(new THREE.CylinderGeometry(.035,.022,.48,10),dark);tailMesh.position.y=-.23;tail.add(tailMesh);if(cow){const tuft=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),dark);tuft.position.y=-.48;tail.add(tuft)}
+ g.userData={legs,headPivot,tail};g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.position.set(x,0,z);scene.add(g);return g;
 }
 function vehicle(x,z,kind){
  const g=new THREE.Group(),isTractor=kind==="tractor",bodyColor=isTractor?0x2d9b4d:0xc8d3d8;
@@ -262,7 +266,7 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
   const root=gltf.scene;root.position.set(0,0,0);root.scale.setScalar(scale);
   if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  if(label==="Kontrol edilen oyuncu"){root.visible=false;}else{fallback.traverse(o=>{if(o.isMesh)o.visible=false;});}if(label==="Traktör"){const bounds=new THREE.Box3().setFromObject(root);const center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;}fallback.add(root);modelLoadState.ok++;updateModelNotice();
+  if(["Kontrol edilen oyuncu","Traktör","Süt ineği","Koyun","Domuz"].includes(label)){root.visible=false;}else{fallback.traverse(o=>{if(o.isMesh)o.visible=false;});}if(label==="Traktör"){const bounds=new THREE.Box3().setFromObject(root);const center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;}fallback.add(root);modelLoadState.ok++;updateModelNotice();
   if(gltf.animations&&gltf.animations.length){
    const mixer=new THREE.AnimationMixer(root);
    const idleClip=gltf.animations.find(c=>/idle|stand|breath/i.test(c.name));
