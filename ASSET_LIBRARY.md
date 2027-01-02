@@ -636,3 +636,52 @@ Continue searching for: detailed civilian passenger aircraft and airport ground-
 ### Q.8 Storage and integration boundary
 
 This is a research-only addition. No game source code was modified. No external GLB file is claimed to be downloaded, stored in GitHub or tested. Exact model pages, licence and download routes must be rechecked at acquisition time, and all assets must pass the project's visual, GLTFLoader and Android performance gates before one-time integration.
+
+
+## R. Roads, rail, airports, mining sites and profession toolkits — research pass (2027-01-02)
+
+Research-only catalogue expansion. The model sources below are candidate libraries; no binary has been acquired or integrated by this entry.
+
+### R.1 Roads, rail and station infrastructure
+
+| Candidate | Published facts | Licence / source | Use / caveat |
+|---|---|---|---|
+| Mint roads and streets | 28 models listed; GLB; CC0 1.0 | https://mint.gg/free-3d-road-models | Road surface and street modules; inspect lane markings, junction geometry and scale per model. |
+| Mint bridges | 16 models listed; GLB; CC0 1.0 | https://mint.gg/free-3d-bridge-models | Bridge variety; individual model quality and modular connections need inspection. |
+| Mint railway models | 15 models listed; GLB; CC0 1.0 | https://mint.gg/free-3d-railway-models | Train/track/station candidates; exact moving parts not assumed. |
+| Mint train models | 11 models listed; GLB; CC0 1.0 | https://mint.gg/free-3d-train-models | Passenger and freight train candidates; wheel/door animation must be tested. |
+| Rail Island station and rail assets | Individual models available; some are procedural/low detail | https://factory.railisland.com/ | Use only assets whose actual preview meets the realistic visual bar; low-detail procedural models are not approved for close views. |
+
+### R.2 Airport and ground-support assets
+
+- Mint airport models: 11 GLB candidates, CC0 1.0. https://mint.gg/free-3d-airport-models
+- Airport candidates include terminal, control tower, hangar and runway-support structures; check individual model pages for exact geometry and material details.
+- Still required for a complete airport: passenger jet, cargo aircraft, baggage tractor, pushback tug, fuel truck, catering truck, stairs, baggage carts, runway lights and animated rotor/engine details. A terminal building alone is not a functioning airport asset set.
+
+### R.3 Mining and industrial site candidates
+
+- Mint mining equipment: 12 GLB models, CC0 1.0. https://mint.gg/free-3d-mining-equipment-models
+- Mint industrial machines: 25 GLB models, CC0 1.0. https://mint.gg/free-3d-industrial-machine-models
+- Mint factory equipment: 19 GLB models, CC0 1.0. https://mint.gg/free-3d-factory-equipment-models
+- The catalogues are useful discovery pools, but a complete mine/factory needs a coherent set: drilling, crushing, screening, conveyor, storage bins, loading, safety structures, control room and workers. Do not imply that a category page supplies all of these.
+
+### R.4 Profession-specific tools and workstations
+
+- Mint construction tools: 18 GLB models, CC0 1.0. https://mint.gg/free-3d-construction-tools
+- Mint workshop tools: 16 GLB models, CC0 1.0. https://mint.gg/free-3d-workshop-tools
+- Mint kitchen tools: 14 GLB models, CC0 1.0. https://mint.gg/free-3d-kitchen-tools
+- Mint office equipment: 21 GLB models, CC0 1.0. https://mint.gg/free-3d-office-equipment
+- Mint farm equipment and tools: 73 realistic candidates in the previously catalogued farm-equipment collection. https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic
+- These are props and equipment sources, not complete profession packs. Match them to the farmer, mechanic, builder, miner, cook, shopkeeper, doctor, police, driver and fisher job loops.
+
+### R.5 Acquisition and quality cautions
+
+1. Collection and category counts are publisher listings, not a promise that every model is photorealistic, animated, or suitable for mobile.
+2. Individual model page and exact download must be checked for licence, creator, file size, materials, mesh topology, scale and animation.
+3. Static tools are suitable props; they do not provide hand interaction. Character hand poses and animation clips are a separate requirement.
+4. Avoid visually inconsistent packs. The final art direction should use consistent realistic PBR assets across world, people, vehicles, equipment and interiors.
+5. No asset is approved as acquired or integrated until its binary is present, GLTFLoader parses it, and it renders correctly on Android.
+
+### R.6 Current project boundary
+
+Only this research register is being expanded. Do not edit index.html or world-v2.js before the visual asset shortlist and binary collection are complete.
