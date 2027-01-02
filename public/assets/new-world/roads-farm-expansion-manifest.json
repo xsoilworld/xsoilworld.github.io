@@ -1,0 +1,128 @@
+[
+  {
+    "file": "asphalt-road.glb",
+    "category": "roads and transport infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/roads-and-intersections/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1462352,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "four-way-intersection.glb",
+    "category": "roads and transport infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/roads-and-intersections/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2183236,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "highway-road.glb",
+    "category": "roads and transport infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/roads-and-intersections/realistic",
+    "license": "CC0 1.0",
+    "bytes": 3044488,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "zebra-crossing.glb",
+    "category": "roads and transport infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/roads-and-intersections/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1606916,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "farm-plow.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1994264,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "grain-silo.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2711616,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "greenhouse.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1997652,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "crop-sprayer.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2339864,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "hay-baler.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1759420,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "power-tiller.glb",
+    "category": "agriculture equipment and farm buildings",
+    "source": "https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2332252,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "dairy-cow.glb",
+    "category": "livestock and farm animals",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1324744,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "woolly-sheep.glb",
+    "category": "livestock and farm animals",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1308776,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "rooster.glb",
+    "category": "livestock and farm animals",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2017284,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "donkey.glb",
+    "category": "livestock and farm animals",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1712052,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  }
+]
