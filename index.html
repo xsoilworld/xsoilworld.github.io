@@ -294,7 +294,7 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:14};
+const modelLoadState={ok:0,failed:[],total:13};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -347,8 +347,7 @@ loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6
  loadFarmModel("https://tevy.dev/models/frontier-stone-well/v1/lod0.glb",new THREE.Vector3(-15,0,8),1,stoneWell,"Taş kuyu",2.5);
  const wheatPatch=new THREE.Group();wheatPatch.position.set(-15,0,-3);scene.add(wheatPatch);
  loadFarmModel("https://tevy.dev/models/wheat-patch/v1/lod1.glb",new THREE.Vector3(-15,0,-3),1,wheatPatch,"Buğday tarlası",1.05);
- const displayPlough=new THREE.Group();displayPlough.position.set(15,0,8);scene.add(displayPlough);
- loadFarmModel("https://tevy.dev/models/plough/v1/lod1.glb",new THREE.Vector3(15,0,8),1,displayPlough,"Pulluk",1.62);
+ // The plough is already mounted behind the tractor; do not spawn a second oversized loose plough in the field.
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
