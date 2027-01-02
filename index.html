@@ -204,9 +204,10 @@ function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / 7 gerçek 3D model yüklendi"+(modelLoadState.failed?" • "+modelLoadState.failed+" model yüklenemedi":"");
 }
-function loadFarmModel(url,pos,scale,fallback,label){
+function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
  gltfLoader.load(url,gltf=>{
   const root=gltf.scene;root.position.copy(pos);root.scale.setScalar(scale);
+  if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   scene.add(root);fallback.visible=false;modelLoadState.ok++;updateModelNotice();
   if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(root);const clip=gltf.animations.find(c=>/idle/i.test(c.name))||gltf.animations[0];if(clip)mixer.clipAction(clip).play();importedMixers.push(mixer);}
@@ -216,12 +217,12 @@ function loadFarmModel(url,pos,scale,fallback,label){
 updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),.95,tractor.group,"Traktör");
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği");
-loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik çalışanı");
+loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik çalışanı",1.85);
 // Replace repeated worker clones with distinct CC0 human models.
-loadFarmModel("https://mint.gg/free-3d-models/download/realistic-human.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi");
-loadFarmModel("https://mint.gg/free-3d-models/download/realistic-man.glb",new THREE.Vector3(19,0,-10),1,agent.group,"Köylü");
-loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun");
-loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz");
+loadFarmModel("https://mint.gg/free-3d-models/download/realistic-human.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi",1.85);
+loadFarmModel("https://mint.gg/free-3d-models/download/realistic-man.glb",new THREE.Vector3(19,0,-10),1,agent.group,"Köylü",1.85);
+loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
+loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
