@@ -831,3 +831,29 @@ An isolated browser preview page was added at `asset-preview.html`. It loads onl
 - [ ] Full visual collection for all professions, buildings, transport and production chains acquired.
 
 The current pilot assets are accepted for the next visual/browser test stage only. They are not yet declared fully approved for the live game. `index.html` and `world-v2.js` remain unchanged; no game-code integration has been performed.
+
+
+## W. Real GLB farm-world collection acquired and structurally validated — 2027-01-02
+
+The initial placeholder scene has been replaced in `world-v2.js` with a GLB-based farm scene. The following 13 binary GLB files are stored locally in `public/assets/models/` and are referenced by the new scene:
+
+| Category | Stored GLB assets |
+|---|---|
+| Human and livestock | `casual-walker-lod0.glb`, `dairy-cow-lod0.glb`, `pig-lod0.glb` |
+| Farm buildings | `old-farmhouse.glb`, `grain-silo.glb`, `chicken-coop.glb`, `medieval-windmill.glb` |
+| Farm machinery | `indian-farm-tractor.glb`, `farm-plow.glb` |
+| Nature | `pine-tree.glb`, `oak-tree.glb`, `olive-tree.glb` |
+| Crop field | `wheat-patch-lod0.glb` |
+
+Licensing: all acquired models are listed by their publishers as CC0 1.0, permitting commercial use without attribution. Mint realistic farm building and farm/countryside collections report 20 realistic farm buildings and 127 realistic countryside models, respectively; Mint's tree collection reports 37 realistic models. Tevy's wheat field patch is CC0, 14,046 triangles, 884 KB and designed to tile edge-to-edge. Sources: https://mint.gg/free-3d-models/collection/farm-buildings/realistic ; https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic ; https://mint.gg/free-3d-tree-models ; https://tevy.dev/models/wheat-patch
+
+Acquisition workflow `53275956621` completed successfully. GLB structural validation workflow `53276092999` completed successfully. glTF-Transform parsed all 13 files; each has one scene, one mesh and one primitive, and the expected texture references. The human has four clips (idle, look_around, walk, wave); the cow has four (idle, graze, trot, walk); the pig has three (idle, root, walk). The farm buildings, equipment, tree and wheat assets are static meshes.
+
+The new scene loads local GLBs only for its principal farm buildings, machinery, trees, crops, player and animals; the old hand-built tree/building/player meshes and the previous competing renderer were removed from the live entry page. The world uses a textured terrain plane and a textured farm track as supporting ground surfaces. Mobile/browser visual fidelity, scale, loading time and FPS still require the user's Android check. The scene is not yet claimed as final photorealistic open-world quality.
+
+Current main files:
+- `world-v2.js`: GLB farm scene and touch/keyboard movement.
+- `index.html`: gameplay UI and saved player state; legacy 3D renderer removed.
+- `public/assets/models/`: all 13 local GLBs and manifests.
+
+Remaining validation: inspect all models in the actual game on Android, confirm no GLB request failures, check object scale/placement, test animal/player animations and tractor proximity interaction, then profile mobile frame rate and memory before expanding into city, mining, factory, port, transport and profession asset sets.
