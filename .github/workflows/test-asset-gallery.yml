@@ -47,13 +47,17 @@ jobs:
           if(!response || response.status()!==200) throw new Error('Asset gallery did not become available; HTTP '+(response?.status()||'no response'));
           await page.waitForLoadState('networkidle',{timeout:90000});
           console.log('Gallery HTTP '+response.status()+' title '+await page.title());
-          await page.waitForFunction(()=>window.XSOIL_GALLERY && document.querySelector('#model option'),null,{timeout:60000});
+          await page.waitForTimeout(12000);
+          if(!await page.evaluate(()=>!!window.XSOIL_GALLERY)) throw new Error('Gallery module did not initialize. Browser errors: '+errors.join(' | ')+'; failed requests: '+failed.join(' | ')+'; page: '+(await page.locator('body').innerText()).slice(0,1200));
+          await page.waitForFunction(()=>window.XSOIL_GALLERY && document.querySelector('#model option'),null,{timeout:15000});
           const count=await page.locator('#model option').count();
           if(count!==54) throw new Error('Expected 54 models in gallery, found '+count);
           for(let i=0;i<count;i++){
             const file=await page.locator('#model option').nth(i).getAttribute('value');
             await page.locator('#model').selectOption(file);
-            await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('YÜKLENDİ'),null,{timeout:45000});
+            await page.waitForFunction(()=>{const t=document.querySelector('#status')?.textContent||'';return t.includes('YÜKLENDİ')||t.includes('YÜKLEME HATASI');},null,{timeout:45000});
+            const currentStatus=await page.locator('#status').innerText();
+            if(currentStatus.includes('YÜKLEME HATASI')) throw new Error('Model failed: '+file+' — '+currentStatus);
             const status=await page.locator('#status').innerText();
             results.push({file,status:status.split('\n').slice(0,4)});
             console.log('MODEL_OK '+file);
