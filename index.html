@@ -202,7 +202,7 @@ const importedMixers=[];
 const modelLoadState={ok:0,failed:[],total:7};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
- if(tag)tag.textContent=modelLoadState.ok+" / 5 gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
+ if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
 }
 function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
  gltfLoader.load(url,gltf=>{
