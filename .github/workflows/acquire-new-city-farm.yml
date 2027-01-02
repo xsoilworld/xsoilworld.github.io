@@ -1,0 +1,78 @@
+name: Acquire NEW XSOIL city and farm GLB assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-new-city-farm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download new CC0 city and farm models (no legacy assets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets/new-world
+          cd public/assets/new-world
+          curl -fL --retry 3 -o city-building.glb https://mint.gg/free-3d-models/download/realistic-city-building.glb
+          curl -fL --retry 3 -o hospital.glb https://tevy.dev/models/hospital-building/v2/lod0.glb
+          curl -fL --retry 3 -o school.glb https://tevy.dev/models/school-building/v1/lod0.glb
+          curl -fL --retry 3 -o supermarket.glb https://tevy.dev/models/supermarket-shell/v2/lod0.glb
+          curl -fL --retry 3 -o police-station.glb https://tevy.dev/models/police-station/v1/lod0.glb
+          curl -fL --retry 3 -o fire-station.glb https://tevy.dev/models/fire-station/v1/lod0.glb
+          curl -fL --retry 3 -o modern-farmhouse.glb https://mint.gg/free-3d-models/download/modern-farmhouse.glb
+          curl -fL --retry 3 -o red-wooden-barn.glb https://mint.gg/free-3d-models/download/red-wooden-barn.glb
+          curl -fL --retry 3 -o green-farm-tractor.glb https://mint.gg/free-3d-models/download/green-farm-tractor.glb
+          curl -fL --retry 3 -o combine-harvester.glb https://mint.gg/free-3d-models/download/combine-harvester.glb
+          curl -fL --retry 3 -o dairy-cow.glb https://mint.gg/free-3d-models/download/dairy-cow.glb
+          curl -fL --retry 3 -o shorn-sheep.glb https://mint.gg/free-3d-models/download/shorn-sheep.glb
+          curl -fL --retry 3 -o pig.glb https://mint.gg/free-3d-models/download/pig.glb
+          curl -fL --retry 3 -o corn-stalk-plant.glb https://mint.gg/free-3d-models/download/corn-stalk-plant.glb
+          curl -fL --retry 3 -o wheat-bundle.glb https://mint.gg/free-3d-models/download/wheat-bundle.glb
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          sources={
+            "city-building.glb":("city","https://mint.gg/free-3d-models/realistic-city-building","CC0 1.0"),
+            "hospital.glb":("city","https://tevy.dev/models/hospital-building","CC0 1.0"),
+            "school.glb":("city","https://tevy.dev/models/school-building","CC0 1.0"),
+            "supermarket.glb":("city","https://tevy.dev/models/supermarket-shell","CC0 1.0"),
+            "police-station.glb":("city","https://tevy.dev/models/police-station","CC0 1.0"),
+            "fire-station.glb":("city","https://tevy.dev/models/fire-station","CC0 1.0"),
+            "modern-farmhouse.glb":("farm","https://mint.gg/free-3d-models/modern-farmhouse","CC0 1.0"),
+            "red-wooden-barn.glb":("farm","https://mint.gg/free-3d-models/red-wooden-barn","CC0 1.0"),
+            "green-farm-tractor.glb":("farm","https://mint.gg/free-3d-models/green-farm-tractor","CC0 1.0"),
+            "combine-harvester.glb":("farm","https://mint.gg/free-3d-models/combine-harvester","CC0 1.0"),
+            "dairy-cow.glb":("farm animal","https://mint.gg/free-3d-models/dairy-cow","CC0 1.0"),
+            "shorn-sheep.glb":("farm animal","https://mint.gg/free-3d-models/shorn-sheep","CC0 1.0"),
+            "pig.glb":("farm animal","https://mint.gg/free-3d-models/pig","CC0 1.0"),
+            "corn-stalk-plant.glb":("crop","https://mint.gg/free-3d-models/crops-and-farm-plants","CC0 1.0"),
+            "wheat-bundle.glb":("crop","https://mint.gg/free-3d-models/crops-and-farm-plants","CC0 1.0")
+          }
+          records=[]
+          for name,(category,source,license_name) in sources.items():
+            p=root/name; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+            records.append({"file":name,"category":category,"source":source,"license":license_name,"bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending glTF parser and browser rendering"})
+          (root/"manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Commit new world assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add fresh CC0 city and farm 3D asset collection"
+          git fetch origin main
+          git rebase origin/main
+          git push
