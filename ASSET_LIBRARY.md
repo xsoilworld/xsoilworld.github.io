@@ -945,3 +945,14 @@ This confirms that all 54 gallery entries can be fetched and loaded by the brows
 After the Pages deployment completed, the rerun of the Playwright/Chromium gallery test passed. All 68 new-world GLB entries were loaded one by one in the mobile-sized browser viewport. Successful run: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53279748684
 
 The earlier 68-model test attempt had opened a stale 54-entry Pages deployment and failed only on the gallery entry count; it did not identify a broken GLB. The post-deployment rerun passed. This is browser loading verification, not yet a full art-direction, texture, animation, or physical Android performance approval.
+
+
+### Verified 68-model browser test — 2027-01-02
+
+The post-deployment Playwright/Chromium run succeeded for all 68 new-world gallery entries. The run's test step explicitly loaded all 68 entries: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53279748684
+
+The initial attempt against the previous Pages deployment saw 54 options and was rerun after deployment; the rerun passed. No asset was classified as broken. This confirms browser loading, not full art review or Android device performance.
+
+### Next asset research — bridges, farm buildings and industrial production
+
+Research found additional CC0 realistic collections: 11 realistic bridge models; 127 realistic farm/countryside models; and 24 realistic industrial machine models. Useful candidates include stone arch bridge, wooden bridge, suspension bridge, chicken coop, dairy cow shed, stone well, windmill, pig pen, CNC milling machine, hydraulic press, tunnel boring machine and wind turbine. Sources: https://mint.gg/free-3d-models/collection/bridges/realistic ; https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic ; https://mint.gg/free-3d-models/collection/industrial-machinery/realistic
