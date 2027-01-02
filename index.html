@@ -178,12 +178,12 @@ const playerRig=person(0,0,0x287a60,0xe0b85e);const player=playerRig.group;
 let move={};let playerMotion=null;let drivingTractor=false;let tractorSteer=0;
 // Telefonda ekrana dokunup sürükleyerek karakteri doğrudan hareket ettir.
 let dragPointer=null,dragX=0,dragY=0;
-let cameraDistance=12.5,pinchStart=0,pinchZoomStart=12.5;
+let cameraDistance=9.5,pinchStart=0,pinchZoomStart=9.5;
 renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();cameraDistance=Math.max(5,Math.min(28,cameraDistance+e.deltaY*.012));},{passive:false});
 renderer.domElement.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZoomStart=cameraDistance;}},{passive:false});
 renderer.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchStart>0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(5,Math.min(28,pinchZoomStart*pinchStart/Math.max(1,d)));}},{passive:false});
 renderer.domElement.addEventListener("touchend",e=>{if(e.touches.length<2)pinchStart=0;},{passive:true});
-document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const action=b.dataset.zoom;if(action==="in")cameraDistance=Math.max(5,cameraDistance-1);else if(action==="out")cameraDistance=Math.min(28,cameraDistance+1);else cameraDistance=12.5;}));
+document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const action=b.dataset.zoom;if(action==="in")cameraDistance=Math.max(5,cameraDistance-1);else if(action==="out")cameraDistance=Math.min(28,cameraDistance+1);else cameraDistance=9.5;}));
 renderer.domElement.style.touchAction="none";
 renderer.domElement.addEventListener("pointerdown",e=>{e.preventDefault();dragPointer=e.pointerId;dragX=e.clientX;dragY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
 renderer.domElement.addEventListener("pointermove",e=>{if(dragPointer!==e.pointerId)return;e.preventDefault();const dx=e.clientX-dragX,dy=e.clientY-dragY;move.w=dy<-7;move.s=dy>7;move.a=dx<-7;move.d=dx>7;});
@@ -323,9 +323,9 @@ const canMat=new THREE.MeshStandardMaterial({color:0x9da9aa,metalness:.72,roughn
 function milkCan(x,z){const g=new THREE.Group();g.position.set(x,0,z);const body=new THREE.Mesh(new THREE.CylinderGeometry(.26,.32,.72,24),canMat);body.position.y=.38;g.add(body);const neck=new THREE.Mesh(new THREE.CylinderGeometry(.15,.19,.18,20),canMat);neck.position.y=.82;g.add(neck);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.06,20),mat(0x65777a));lid.position.y=.94;g.add(lid);const handle=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,8,24,Math.PI),canMat);handle.position.y=.82;handle.rotation.x=Math.PI/2;g.add(handle);farmGoods.add(g);return g;}
 milkCan(-.85,.1);milkCan(1,.1);
 
-const worker=person(-13,20.8,0xe2a83d,0xf1d5a0);
-const agent=person(12,20.8,0x243b65,0x242b35);
-const client=person(15,20.8,0x8b4c91,0x40352b);
+const worker=person(-13,14.2,0xe2a83d,0xf1d5a0);
+const agent=person(9,14.2,0x243b65,0x242b35);
+const client=person(12,14.2,0x8b4c91,0x40352b);
 
 // Restore the exact LOD0 model URLs that were visible in the user's earlier successful screenshot.
 // Do not hide the fallback meshes unless a real GLB has loaded successfully.
@@ -427,7 +427,7 @@ for(const z of [13.65,20.35]){const walk=new THREE.Mesh(new THREE.BoxGeometry(48
 for(let x=-25;x<25;x+=4){const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.018,.12),lineMat);dash.position.set(x,.06,17);town.add(dash);}
 const townBuildings=[];
 function townBuilding(x,z,w,height,depth,wall,roof){
- const h=Math.min(height,8.5);
+ const h=Math.min(height,5.2);
  const b=new THREE.Group();b.position.set(x,0,z);town.add(b);townBuildings.push(b);
  const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,depth),mat(wall));base.position.y=h/2+.18;b.add(base);
  const top=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.22,depth+.3),mat(roof));top.position.y=h+.29;b.add(top);
@@ -442,24 +442,24 @@ function townBuilding(x,z,w,height,depth,wall,roof){
  b.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return b;
 }
 // Expanded modern city center replaces the earlier small houses.
-townBuilding(-30,23,8,11,7,0xb9c6c8,0x344b59);
-townBuilding(-20,23,7.5,8.5,7,0xd7c9b4,0x5b5149);
-townBuilding(-10,23,9,14,7,0x9fb8bd,0x405766);
-townBuilding(1,23,8.5,10,7,0xd4d0c4,0x46545d);
-townBuilding(12,23,9,12,7,0xc7b69f,0x704a3d);
-townBuilding(24,23,8,9.5,7,0xb4c8bd,0x4b5e60);
-townBuilding(34,23,7.5,12,7,0xd4c8b5,0x565d63);
-townBuilding(-30,30,8,8.5,7,0xc3d0cb,0x4e6066);
-townBuilding(-19,30,9,13,7,0xd9c8ae,0x73513f);
-townBuilding(-7,30,8.5,10,7,0xb4c4ca,0x40545d);
-townBuilding(5,30,9,14,7,0xc5c9c2,0x48545a);
-townBuilding(17,30,8.5,9,7,0xd6c4a8,0x7a5140);
-townBuilding(29,30,9,12,7,0xb5c7c8,0x4b6069);
-townBuilding(-25,37,10,12,7,0xd5c8b8,0x4c5b62);
-townBuilding(-11,37,9,9.5,7,0xb6c9c1,0x5b5147);
-townBuilding(3,37,10,13,7,0xc8c5bb,0x45535d);
-townBuilding(18,37,9,10,7,0xd8c7ad,0x79513d);
-townBuilding(32,37,9,12,7,0xb7c7c8,0x4e6068);
+townBuilding(-30,26,8,11,7,0xb9c6c8,0x344b59);
+townBuilding(-20,26,7.5,8.5,7,0xd7c9b4,0x5b5149);
+townBuilding(-10,26,9,14,7,0x9fb8bd,0x405766);
+townBuilding(1,26,8.5,10,7,0xd4d0c4,0x46545d);
+townBuilding(12,26,9,12,7,0xc7b69f,0x704a3d);
+townBuilding(24,26,8,9.5,7,0xb4c8bd,0x4b5e60);
+townBuilding(34,26,7.5,12,7,0xd4c8b5,0x565d63);
+townBuilding(-30,36,8,8.5,7,0xc3d0cb,0x4e6066);
+townBuilding(-19,36,9,13,7,0xd9c8ae,0x73513f);
+townBuilding(-7,36,8.5,10,7,0xb4c4ca,0x40545d);
+townBuilding(5,36,9,14,7,0xc5c9c2,0x48545a);
+townBuilding(17,36,8.5,9,7,0xd6c4a8,0x7a5140);
+townBuilding(29,36,9,12,7,0xb5c7c8,0x4b6069);
+townBuilding(-25,46,10,12,7,0xd5c8b8,0x4c5b62);
+townBuilding(-11,46,9,9.5,7,0xb6c9c1,0x5b5147);
+townBuilding(3,46,10,13,7,0xc8c5bb,0x45535d);
+townBuilding(18,46,9,10,7,0xd8c7ad,0x79513d);
+townBuilding(32,46,9,12,7,0xb7c7c8,0x4e6068);
 
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
