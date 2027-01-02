@@ -1,0 +1,110 @@
+[
+  {
+    "file": "stone-arch-bridge.glb",
+    "category": "bridges",
+    "source": "https://mint.gg/free-3d-models/collection/bridges/realistic",
+    "license": "CC0 1.0",
+    "bytes": 3314972,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "wooden-garden-bridge.glb",
+    "category": "bridges",
+    "source": "https://mint.gg/free-3d-models/collection/bridges/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1721792,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "red-suspension-bridge.glb",
+    "category": "bridges",
+    "source": "https://mint.gg/free-3d-models/collection/bridges/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2788096,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "chicken-coop.glb",
+    "category": "farm buildings and livestock infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2434944,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "dairy-cow-shed.glb",
+    "category": "farm buildings and livestock infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2820768,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "stone-well.glb",
+    "category": "farm buildings and livestock infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+    "license": "CC0 1.0",
+    "bytes": 3624232,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "windmill.glb",
+    "category": "farm buildings and livestock infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+    "license": "CC0 1.0",
+    "bytes": 3293592,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "pig-pen.glb",
+    "category": "farm buildings and livestock infrastructure",
+    "source": "https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+    "license": "CC0 1.0",
+    "bytes": 3049404,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "cnc-milling-machine.glb",
+    "category": "industrial production and energy",
+    "source": "https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1447644,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "hydraulic-press.glb",
+    "category": "industrial production and energy",
+    "source": "https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2383840,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "tunnel-boring-machine.glb",
+    "category": "industrial production and energy",
+    "source": "https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+    "license": "CC0 1.0",
+    "bytes": 4077372,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "wind-turbine.glb",
+    "category": "industrial production and energy",
+    "source": "https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1814528,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  }
+]
