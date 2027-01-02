@@ -294,7 +294,7 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:8};
+const modelLoadState={ok:0,failed:[],total:9};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -325,13 +325,17 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
 }
 updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),.95,tractor.group,"Traktör");
-loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği");
+loadFarmModel("https://mint.gg/free-3d-models/download/dairy-cow.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",2.25);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(0,0,0),1,player,"Kontrol edilen oyuncu",1.85);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Köylü karakteri",2.25);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar karakteri",2.25);
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
+ // Replace the main blocky farmhouse with a textured CC0 stone farmhouse GLB.
+ for(const child of scene.children){if(child.isMesh){const p=child.position;if(p.x>6&&p.x<14&&p.z>-12&&p.z<-6&&p.y<5)child.visible=false;}}
+ const realisticFarmhouse=new THREE.Group();realisticFarmhouse.position.set(10,0,-9);scene.add(realisticFarmhouse);
+ loadFarmModel("https://mint.gg/free-3d-models/download/italian-stone-farmhouse.glb",new THREE.Vector3(10,0,-9),1,realisticFarmhouse,"Gerçekçi taş çiftlik evi",4.8);
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
