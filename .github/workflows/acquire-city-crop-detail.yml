@@ -1,0 +1,76 @@
+name: Acquire city detail and crop diversity assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-city-crop-detail.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download more CC0 city and crop GLBs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd public/assets/new-world
+          base="https://mint.gg/free-3d-models/download"
+          curl -fL --retry 3 -o apartment-building.glb "$base/apartment-building.glb"
+          curl -fL --retry 3 -o bank-building.glb "$base/bank-building.glb"
+          curl -fL --retry 3 -o factory-building.glb "$base/factory-building.glb"
+          curl -fL --retry 3 -o airport-terminal.glb "$base/airport-terminal-building.glb"
+          curl -fL --retry 3 -o bus-stop.glb "$base/bus-stop-shelter.glb"
+          curl -fL --retry 3 -o traffic-light.glb "$base/three-lamp-traffic-light.glb"
+          curl -fL --retry 3 -o street-light.glb "$base/modern-led-street-light.glb"
+          curl -fL --retry 3 -o park-bench.glb "$base/wooden-park-bench.glb"
+          curl -fL --retry 3 -o tomato-plant.glb "$base/potted-tomato-plant.glb"
+          curl -fL --retry 3 -o rice-plant.glb "$base/rice-plant.glb"
+          curl -fL --retry 3 -o grape-vine.glb "$base/grape-vine-with-grapes.glb"
+          curl -fL --retry 3 -o carrot-bunch.glb "$base/carrot-bunch.glb"
+          curl -fL --retry 3 -o red-tomato.glb "$base/ripe-red-tomato.glb"
+          curl -fL --retry 3 -o red-cabbage.glb "$base/red-cabbage-head.glb"
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          sources={
+            "apartment-building.glb":("city building","https://mint.gg/free-3d-models/collection/architecture-and-buildings","CC0 1.0"),
+            "bank-building.glb":("city building","https://mint.gg/free-3d-models/collection/commercial-and-public-buildings/realistic","CC0 1.0"),
+            "factory-building.glb":("industry","https://mint.gg/free-3d-models/collection/architecture-and-buildings","CC0 1.0"),
+            "airport-terminal.glb":("airport","https://mint.gg/free-3d-models/collection/public-and-civic-buildings/realistic","CC0 1.0"),
+            "bus-stop.glb":("city street props","https://mint.gg/free-3d-models/collection/city-and-street-props/realistic","CC0 1.0"),
+            "traffic-light.glb":("city street props","https://mint.gg/free-3d-models/collection/city-and-street-props/realistic","CC0 1.0"),
+            "street-light.glb":("city street props","https://mint.gg/free-3d-models/collection/city-and-street-props/realistic","CC0 1.0"),
+            "park-bench.glb":("city street props","https://mint.gg/free-3d-models/collection/city-and-street-props/realistic","CC0 1.0"),
+            "tomato-plant.glb":("crop","https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic","CC0 1.0"),
+            "rice-plant.glb":("crop","https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic","CC0 1.0"),
+            "grape-vine.glb":("crop","https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic","CC0 1.0"),
+            "carrot-bunch.glb":("market produce","https://mint.gg/free-3d-models/collection/root-vegetables-greens/realistic","CC0 1.0"),
+            "red-tomato.glb":("market produce","https://mint.gg/free-3d-models/collection/vegetables-herbs-produce/realistic","CC0 1.0"),
+            "red-cabbage.glb":("market produce","https://mint.gg/free-3d-models/collection/vegetables-herbs-produce/realistic","CC0 1.0")
+          }
+          records=[]
+          for name,(category,source,license_name) in sources.items():
+            p=root/name; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+            records.append({"file":name,"category":category,"source":source,"license":license_name,"bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending structural and browser rendering"})
+          (root/"city-crop-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Commit city and crop detail models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add detailed city props and crop GLB assets"
+          git fetch origin main
+          git rebase origin/main
+          git push
