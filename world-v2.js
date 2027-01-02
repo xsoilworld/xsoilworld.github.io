@@ -167,9 +167,9 @@ for(let row=0;row<7;row++)for(let col=0;col<13;col++){
 }
 // Real, textured, CC0 GLB architecture. Keep procedural fallback only if a download fails.
 const architectureAssets=[
- {url:"https://grab3d.com/dl/city-block-filler/city-block-filler.glb",name:"Textured City Block",height:18,slots:buildingSlots.filter((p,i)=>i%3!==0&&i%7!==0)},
+ {url:"https://grab3d.com/dl/city-block-filler/city-block-filler.glb",name:"Textured City Block",height:18,slots:buildingSlots.filter((p,i)=>i!==45&&i%13!==0)},
  {url:"https://grab3d.com/dl/office-tower/office-tower.glb",name:"Glass Office Tower",height:46,slots:buildingSlots.filter((p,i)=>i%13===0)},
- {url:"https://grab3d.com/dl/city-hall/city-hall.glb",name:"City Hall Landmark",height:25,slots:buildingSlots.filter((p,i)=>i%7===0&&i%13!==0)}
+ {url:"https://grab3d.com/dl/city-hall/city-hall.glb",name:"City Hall Landmark",height:25,slots:buildingSlots.filter((p,i)=>i===45)}
 ];
 let architectureLoaded=0,architectureFailed=0;
 architectureAssets.forEach(asset=>{
