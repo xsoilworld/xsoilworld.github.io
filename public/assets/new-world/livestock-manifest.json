@@ -1,0 +1,47 @@
+[
+  {
+    "file": "chicken.glb",
+    "category": "livestock",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2568208,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "goat.glb",
+    "category": "livestock",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2546884,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "horse.glb",
+    "category": "livestock",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1264592,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "alpaca.glb",
+    "category": "livestock",
+    "source": "https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1606736,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "oak-tree.glb",
+    "category": "orchard and nature",
+    "source": "https://mint.gg/free-3d-tree-models",
+    "license": "CC0 1.0",
+    "bytes": 3518144,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  }
+]
