@@ -8,7 +8,16 @@
     "glb_version": 2,
     "validation": "GLB header and declared length passed",
     "note": "Animated dairy cow; idle, graze, trot, walk; LOD0.",
-    "runtime_validation": "pending"
+    "runtime_validation": "pending — visual preview and Android rendering not yet checked",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitives and texture references",
+    "textures": 3,
+    "skins": 1,
+    "animations": [
+      "idle",
+      "graze",
+      "trot",
+      "walk"
+    ]
   },
   {
     "file": "casual-walker-lod0.glb",
@@ -19,7 +28,16 @@
     "glb_version": 2,
     "validation": "GLB header and declared length passed",
     "note": "Rigged human; idle, walk, wave, look-around; LOD0.",
-    "runtime_validation": "pending"
+    "runtime_validation": "pending — visual preview and Android rendering not yet checked",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitives and texture references",
+    "textures": 3,
+    "skins": 1,
+    "animations": [
+      "idle",
+      "look_around",
+      "walk",
+      "wave"
+    ]
   },
   {
     "file": "pig-lod0.glb",
@@ -30,6 +48,14 @@
     "glb_version": 2,
     "validation": "GLB header and declared length passed",
     "note": "Pig model; verify available clips in GLTFLoader before gameplay use.",
-    "runtime_validation": "pending"
+    "runtime_validation": "pending — visual preview and Android rendering not yet checked",
+    "structural_validation": "PASS — glTF-Transform parsed scene, mesh, primitives and texture references",
+    "textures": 3,
+    "skins": 1,
+    "animations": [
+      "idle",
+      "root",
+      "walk"
+    ]
   }
 ]
