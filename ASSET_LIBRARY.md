@@ -85,3 +85,57 @@ A rider is a separate rigged human asset. Align hands, hips and feet to grips, s
 
 ## Storage status — transparent
 The asset catalogue and source/licence references are stored in this repository. Binary GLB files have NOT yet been mirrored into the repository. The current execution environment cannot reach external download hosts, so no binary download or integrity verification is claimed. This prevents repeating the earlier failure of adding guessed or untested model URLs to the live game.
+
+## H. Expanded high-quality source research (2027-01-02)
+
+The target visual bar is realistic, textured 3D assets comparable to the reference renders shown to the user. Low-poly, primitive, untextured, billboard, sprite and AI-generated flat image substitutes are explicitly rejected. Note that Mint describes its catalogue as "realistic" and reports triangle counts and embedded PBR textures; this is a useful screening filter, but a visual preview must still be inspected per asset before acceptance.
+
+### Larger CC0 pools verified from source pages
+
+| Category | Current catalogue count | Format / licence | Source |
+|---|---:|---|---|
+| Realistic architecture and buildings | 484 realistic of 576 | GLB with embedded PBR textures; CC0 1.0 | https://mint.gg/free-3d-models/collection/architecture-and-buildings/realistic |
+| Realistic modern architecture | 99 realistic of 113 | GLB; 18,270–19,994 triangles; CC0 1.0 | https://mint.gg/free-3d-models/collection/modern-architecture/realistic |
+| Realistic commercial buildings | 24 realistic of 26 | GLB; 18,500–19,994 triangles; CC0 1.0 | https://mint.gg/free-3d-models/collection/commercial-buildings/realistic |
+| Realistic vehicles and transport | 507 realistic of 640 | GLB; 12,592–19,998 triangles; CC0 1.0 | https://mint.gg/free-3d-models/collection/vehicles-and-transport/realistic |
+| Realistic everyday people | 48 | GLB; examples 19,000–19,988 triangles; CC0 1.0 | https://mint.gg/free-3d-everyday-people-models |
+| Realistic uniformed characters | 75 realistic of 109 | GLB; 18,648–19,998 triangles; CC0 1.0 | https://mint.gg/free-3d-models/collection/uniformed-characters/realistic |
+| Realistic model catalogue | 7,779 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/style/realistic |
+| All GLB catalogue | 9,659 | Binary GLB with packed textures/materials; CC0 1.0 | https://mint.gg/free-3d-models/format/glb |
+
+### Specifically shortlisted visual candidates
+
+- Realistic City Building: 19,750 triangles, 2.5 MB, CC0. Select from architecture collection and inspect its page preview before use.
+- Turkish Apartment Building: 18,802 triangles, 2.7 MB, CC0. Candidate for local residential blocks.
+- Airport Terminal Building: 18,626 triangles, 2.5 MB, CC0. Candidate for airport district.
+- City Block Corner Building: 18,588 triangles, 2.9 MB, CC0. Candidate for downtown street corners.
+- Glass Office Building: 18,558 triangles, 2.4 MB, CC0. Candidate for modern skyline.
+- Hotel Building: 19,330 triangles, 3.5 MB, CC0. Candidate for waterfront / central district.
+- Car Dealership Showroom: 19,474 triangles, 1.3 MB, CC0. Candidate for vehicle retail.
+- Supermarket with Parking Lot: 19,992 triangles, 1.6 MB, CC0. Candidate for suburban commercial area.
+- Realistic Woman: 19,090 triangles, 1.3 MB, CC0. Static model only unless page proves rig/animations; not accepted as playable character without skeleton and clips.
+- Realistic Man: 19,622 triangles, 1.2 MB, CC0. Static model only unless page proves rig/animations; not accepted as playable character without skeleton and clips.
+- Police Officer Character: 18,860 triangles, 1.3 MB, CC0. Verify rig/animations separately; use as static NPC only if unrigged.
+- Delivery Rider on Scooter: 18,964 triangles, 1.5 MB, CC0. Verify whether rider and scooter are one mesh and whether rigging is present before use.
+
+### Other libraries screened
+
+- Carve: https://www.getcarve.app/ — more than 12,000 free CC0 assets, including authored packs and GLBs. It contains both stylized and realistic assets; accept only individual assets whose preview meets the target visual bar. Some examples are explicitly low-poly and are rejected for this project.
+- Innerscene: https://www.innerscene.com/ — candidate source for skinned human GLB animation. The 20 MB relaxed-walk sample is too heavy for immediate mobile integration; optimize and test before considering it.
+- Morpheo: https://www.morpheoai.com/library/characters/realistic-humans — realistic rigged human pair and 42 clips are listed as CC0; download requires a free account, so file-level validation remains pending.
+- Vinish: https://vinish.dev/free-3d-models/people — rigged and animated, but CC BY 4.0, not CC0. Accept only if attribution is included in the game credits.
+
+### Quality acceptance gate — stricter than catalogue metadata
+
+1. Human visual review of the actual 3D preview: no cartoon proportions, primitive limbs, flat face textures, missing details or mismatched asset style.
+2. For PBR assets: inspect albedo/base-colour, normal, roughness and metallic maps; verify embedded textures and material assignments.
+3. For player characters: skinned mesh + skeleton + locomotion clips (idle, walk, run); validate foot contact and root-motion/in-place handling. Static citizens can be used only as background props, not as the playable avatar.
+4. For cars/trucks/motorcycles: detailed body/interior/glass/tires; wheel pivots must be identified and tested for rolling/steering if the vehicle moves. A separate rider must be rigged and correctly seated.
+5. For farm animals: distinguish static display mesh from rigged/animated animal; egg, milk and animal-production gameplay requires visible chicken/hen, eggs, dairy cow and milk props as separate 3D assets.
+6. Check licence on the individual model page, not only the collection page. Store source URL, author, licence and required attribution with every binary.
+7. Verify binary file signature, parse with GLTFLoader, render in isolated preview scene, then test on Android Chrome. Failed models never replace working assets.
+8. Performance budget: test draw calls, triangle count, texture memory and frame time. Use LOD/instancing and shared materials for city repetition, not by degrading the hero assets.
+
+### Research limitation / storage status
+
+This update expands and tightens the asset research register. It does not claim that the GLB binaries have been downloaded or mirrored. The prior execution environment could not reach external download hosts, and direct Mint download routes must be inspected on each model page rather than guessed from a slug. The live game has not been changed by this research update. Continue collecting individual asset pages and verified download URLs; do not integrate any unverified URL.
