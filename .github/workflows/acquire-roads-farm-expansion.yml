@@ -1,0 +1,64 @@
+name: Acquire roads, bridges and farm expansion assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download realistic CC0 GLB models
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd public/assets/new-world
+          base="https://mint.gg/free-3d-models/download"
+          curl -fL --retry 3 -o asphalt-road.glb "$base/asphalt-road-segment.glb"
+          curl -fL --retry 3 -o four-way-intersection.glb "$base/four-way-road-intersection.glb"
+          curl -fL --retry 3 -o highway-road.glb "$base/highway-road-section.glb"
+          curl -fL --retry 3 -o zebra-crossing.glb "$base/zebra-crossing-road-section.glb"
+          curl -fL --retry 3 -o farm-plow.glb "$base/farm-plow.glb"
+          curl -fL --retry 3 -o grain-silo.glb "$base/grain-silo.glb"
+          curl -fL --retry 3 -o greenhouse.glb "$base/polytunnel-greenhouse.glb"
+          curl -fL --retry 3 -o crop-sprayer.glb "$base/crop-sprayer.glb"
+          curl -fL --retry 3 -o hay-baler.glb "$base/hay-baler.glb"
+          curl -fL --retry 3 -o power-tiller.glb "$base/power-tiller-walking-tractor.glb"
+          curl -fL --retry 3 -o dairy-cow.glb "$base/dairy-cow.glb"
+          curl -fL --retry 3 -o woolly-sheep.glb "$base/woolly-sheep.glb"
+          curl -fL --retry 3 -o rooster.glb "$base/rooster.glb"
+          curl -fL --retry 3 -o donkey.glb "$base/donkey.glb"
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          roads=["asphalt-road.glb","four-way-intersection.glb","highway-road.glb","zebra-crossing.glb"]
+          farm=["farm-plow.glb","grain-silo.glb","greenhouse.glb","crop-sprayer.glb","hay-baler.glb","power-tiller.glb"]
+          animals=["dairy-cow.glb","woolly-sheep.glb","rooster.glb","donkey.glb"]
+          sources={}
+          for f in roads: sources[f]=("roads and transport infrastructure","https://mint.gg/free-3d-models/collection/roads-and-intersections/realistic")
+          for f in farm: sources[f]=("agriculture equipment and farm buildings","https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic")
+          for f in animals: sources[f]=("livestock and farm animals","https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic")
+          records=[]
+          for name,(category,source) in sources.items():
+            p=root/name; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+            records.append({"file":name,"category":category,"source":source,"license":"CC0 1.0","bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending structural and browser rendering"})
+          (root/"roads-farm-expansion-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps({"count":len(records),"assets":records},indent=2))
+          PY
+      - name: Commit expansion models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add realistic roads and farm expansion GLBs"
+          git fetch origin main
+          git rebase origin/main
+          git push
