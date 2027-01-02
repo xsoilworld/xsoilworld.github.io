@@ -315,6 +315,8 @@ for(let k=0;k<10;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.r
 
 const cow1=animal(7,-2,"cow",0xf1eee3),cow2=animal(9,-3,"cow",0x8b5b3b),sheep1=animal(5,-5,"sheep",0xe8e3d4);
 const hen1=animal(6,-1,"chicken",0xe9c86e),hen2=animal(7,-.4,"chicken",0xffffff);
+const eggBasket=new THREE.Group();eggBasket.position.set(8,0,-1.4);scene.add(eggBasket);const basketMesh=new THREE.Mesh(new THREE.CylinderGeometry(.48,.34,.34,20,1,true),mat(0x9a6030));basketMesh.position.y=.28;eggBasket.add(basketMesh);const eggShell=new THREE.MeshStandardMaterial({color:0xf4ead5,roughness:.32});for(let e=0;e<7;e++){const angle=e*Math.PI*2/7,egg=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),eggShell);egg.scale.set(.78,1.25,.78);egg.position.set(Math.cos(angle)*.22,.55,Math.sin(angle)*.22);eggBasket.add(egg);}
+
 const farmGoods=new THREE.Group();farmGoods.position.set(8,0,-1.4);scene.add(farmGoods);
 const basketMat=mat(0x9a6030),eggMat=new THREE.MeshStandardMaterial({color:0xf4ead5,roughness:.32});
 const basket=new THREE.Mesh(new THREE.CylinderGeometry(.48,.34,.34,20,1,true),basketMat);basket.position.set(0,.28,0);farmGoods.add(basket);
