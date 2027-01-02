@@ -938,3 +938,10 @@ The 54 new-world files are stored in public/assets/new-world/ with category-spec
 The automated Playwright/Chromium test successfully opened the live 3D asset gallery and loaded all 54 new-world GLB entries one by one at a 412 × 915 mobile viewport. The workflow completed successfully: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53279076380
 
 This confirms that all 54 gallery entries can be fetched and loaded by the browser's Three.js GLTFLoader in the test environment. It is not a full visual-quality sign-off: model appearance, texture fidelity, correct scale/orientation, animation quality, and performance on the user's actual Android phone still require inspection. No files were removed as faulty because this test passed for all 54.
+
+
+### 68-model browser gallery verification — 2027-01-02
+
+After the Pages deployment completed, the rerun of the Playwright/Chromium gallery test passed. All 68 new-world GLB entries were loaded one by one in the mobile-sized browser viewport. Successful run: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53279748684
+
+The earlier 68-model test attempt had opened a stale 54-entry Pages deployment and failed only on the gallery entry count; it did not identify a broken GLB. The post-deployment rerun passed. This is browser loading verification, not yet a full art-direction, texture, animation, or physical Android performance approval.
