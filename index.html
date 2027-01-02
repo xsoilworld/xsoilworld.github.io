@@ -320,13 +320,8 @@ const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(Me
 const importedMixers=[];
 // CC0 photoreal PBR asset pack: reusable detailed pine trees, road car and city block.
 // Fallback geometry stays visible if an external asset cannot be reached.
-gltfLoader.load("https://mint.gg/free-3d-models/download/pine-tree.glb",gltf=>{
- const source=gltf.scene;const bounds=new THREE.Box3().setFromObject(source);const size=bounds.getSize(new THREE.Vector3());source.scale.setScalar(4.7/Math.max(size.y,.01));const fitted=new THREE.Box3().setFromObject(source);source.position.y-=fitted.min.y;
- treeGroups.forEach((g,i)=>{g.children.forEach(o=>{o.visible=false;});const clone=source.clone(true);clone.rotation.y=(i%5)*.73;clone.scale.multiplyScalar(.88+(i%4)*.09);g.add(clone);clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});});
- modelLoadState.ok++;updateModelNotice();
-},undefined,e=>{modelLoadState.failed.push("Gerçekçi çam ağaçları");updateModelNotice();console.warn("Pine GLB failed",e);});
 
-const modelLoadState={ok:0,failed:[],total:23};
+const modelLoadState={ok:0,failed:[],total:20};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -364,11 +359,11 @@ updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),2.1,tractor.group,"Traktör",2.55);
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
 // Tüm insan karakterlerinde aynı temel model ve aynı boy standardı kullanılır.
-loadFarmModel("https://vinish-models.pages.dev/low-poly-people/farmer.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",1.84);
-loadFarmModel("https://vinish-models.pages.dev/low-poly-people/builder.glb",new THREE.Vector3(-17,0,1),1,worker.group,"İnşaat işçisi",1.82);
+loadFarmModel("https://vinish-models.pages.dev/workers-and-jobs/farmer.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",1.81);
+loadFarmModel("https://models.vinish.dev/people/construction-worker.glb",new THREE.Vector3(-17,0,1),1,worker.group,"İnşaat işçisi",1.78);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(0,0,0),1,player,"Kontrol edilen oyuncu",1.8);
-loadFarmModel("https://vinish-models.pages.dev/low-poly-people/business-man.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Emlak danışmanı",1.85);
-loadFarmModel("https://vinish-models.pages.dev/low-poly-people/shopkeeper.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar",1.8);
+loadFarmModel("https://models.vinish.dev/people/business-man.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Emlak danışmanı",1.81);
+loadFarmModel("https://models.vinish.dev/people/casual-man.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar",1.79);
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
  // Additional detailed livestock, using lighter LOD1 meshes for mobile performance.
@@ -442,10 +437,6 @@ townBuilding(-2,31,6.2,5.6,5.5,0xc2b8a6,0x774b38);
 townBuilding(6,31,5.6,8.2,5.5,0xc7d0d0,0x536a73);
 townBuilding(14,31,6.2,5.1,5.5,0xd6c3a6,0x865340);
 townBuilding(21,31,5.3,6.8,5.5,0xb8c6c0,0x59656a);
-const realisticCityBlock=new THREE.Group();realisticCityBlock.position.set(24,0,25);town.add(realisticCityBlock);
-gltfLoader.load("https://mint.gg/free-3d-models/download/abandoned-apartment-building.glb",gltf=>{
- const root=gltf.scene;const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());root.scale.setScalar(8/Math.max(size.y,.01));const fit=new THREE.Box3().setFromObject(root);root.position.y-=fit.min.y;root.position.x=-new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3()).x;realisticCityBlock.add(root);root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});modelLoadState.ok++;updateModelNotice();
-},undefined,e=>{modelLoadState.failed.push("Gerçekçi apartman");updateModelNotice();console.warn("Building GLB failed",e);});
 
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
@@ -462,11 +453,6 @@ for(let x=-4;x<=4;x+=1) {const brace=new THREE.Mesh(new THREE.BoxGeometry(1,.07,
 const streetCars=[vehicle(-13,17,"car"),vehicle(4,17,"car")];
 streetCars[0].group.rotation.y=Math.PI/2;streetCars[1].group.rotation.y=-Math.PI/2;
 streetCars[0].group.scale.setScalar(.82);streetCars[1].group.scale.setScalar(.9);
-gltfLoader.load("https://mint.gg/free-3d-models/download/realistic-modern-car.glb",gltf=>{
- const source=gltf.scene;const bounds=new THREE.Box3().setFromObject(source);const size=bounds.getSize(new THREE.Vector3());source.scale.setScalar(4.2/Math.max(size.z,.01));const fitted=new THREE.Box3().setFromObject(source);source.position.y-=fitted.min.y;
- streetCars.forEach((car,i)=>{car.group.traverse(o=>{if(o.isMesh)o.visible=false;});const clone=source.clone(true);clone.rotation.y=Math.PI/2;clone.position.y=.05;car.group.add(clone);clone.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});});
- modelLoadState.ok++;updateModelNotice();
-},undefined,e=>{modelLoadState.failed.push("Gerçekçi şehir otomobili");updateModelNotice();console.warn("Car GLB failed",e);});
 
 const pedestrians=[person(-8,12.9,0x385d86,0x49392b),person(1,12.9,0x8b4d37,0x302c29),person(10,20.9,0x6b8050,0x55432f),person(16,20.9,0x6c557f,0x33313a)];
 pedestrians.forEach((p,i)=>{p.group.rotation.y=i<2?Math.PI:0;p.group.userData.streetWalk={originX:p.group.position.x,phase:i*1.7};});
