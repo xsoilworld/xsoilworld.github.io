@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>XSOIL WORLD — 3D Asset Preview</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101820; color: #edf3f5; }
+    #stage { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .panel { position: fixed; z-index: 2; top: 12px; left: 12px; right: 12px; max-width: 560px; padding: 14px; border: 1px solid #43525d; border-radius: 14px; background: rgba(12,20,27,.88); backdrop-filter: blur(12px); }
+    h1 { font-size: 16px; margin: 0 0 4px; letter-spacing: .04em; }
+    .sub { font-size: 12px; color: #aebdc5; margin-bottom: 12px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 11px; color: #b8c6cd; margin-bottom: 4px; }
+    select, button { width: 100%; min-height: 40px; border-radius: 9px; border: 1px solid #50616d; background: #1d2a34; color: #f3f7f9; padding: 8px 10px; font-size: 13px; }
+    button { cursor: pointer; }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    .row button { flex: 1; }
+    #status { font-size: 12px; line-height: 1.45; color: #c4d1d7; margin-top: 10px; white-space: pre-line; }
+    .hint { position: fixed; bottom: 14px; left: 12px; right: 12px; text-align: center; color: #c0cbd0; font-size: 11px; text-shadow: 0 1px 3px #000; pointer-events: none; }
+    @media (max-width: 420px) { .panel { padding: 11px; } .controls { grid-template-columns: 1fr; gap: 6px; } .sub { margin-bottom: 8px; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <section class="panel">
+    <h1>XSOIL WORLD — 3D MODEL TEST</h1>
+    <div class="sub">Gerçek GLB dosyaları · model / doku / iskelet / animasyon kontrolü</div>
+    <div class="controls">
+      <div>
+        <label for="model">3D MODEL</label>
+        <select id="model">
+          <option value="dairy-cow-lod0.glb">Süt ineği</option>
+          <option value="casual-walker-lod0.glb">İnsan karakteri</option>
+          <option value="pig-lod0.glb">Domuz</option>
+        </select>
+      </div>
+      <div>
+        <label for="animation">ANİMASYON</label>
+        <select id="animation"><option value="">Yükleniyor…</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <button id="play">Animasyonu oynat</button>
+      <button id="reset">Kamerayı sıfırla</button>
+    </div>
+    <div id="status">3D motor başlatılıyor…</div>
+  </section>
+  <div class="hint">Modeli parmağınla döndür · iki parmakla yakınlaştır / uzaklaştır</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+    const stage = document.getElementById('stage');
+    const modelSelect = document.getElementById('model');
+    const animationSelect = document.getElementById('animation');
+    const status = document.getElementById('status');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x101820);
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.01, 2000);
+    camera.position.set(3, 2.2, 4.5);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.55;
+    controls.target.set(0, 1, 0);
+    scene.add(new THREE.HemisphereLight(0xddeeff, 0x30343a, 2.0));
+    const key = new THREE.DirectionalLight(0xffffff, 3.0);
+    key.position.set(5, 8, 6);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xb5d6ff, 1.1);
+    fill.position.set(-5, 3, -4);
+    scene.add(fill);
+
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const ktx2 = new KTX2Loader();
+    ktx2.setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/');
+    ktx2.detectSupport(renderer);
+    loader.setKTX2Loader(ktx2);
+
+    let current = null;
+    let mixer = null;
+    let activeAction = null;
+    let clips = [];
+    let modelGeneration = 0;
+
+    function fitCamera(object) {
+      const box = new THREE.Box3().setFromObject(object);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      object.position.sub(center);
+      const maxDim = Math.max(size.x, size.y, size.z, 0.1);
+      const distance = maxDim / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5))) * 1.8;
+      camera.position.set(distance * 0.8, distance * 0.48, distance * 1.05);
+      camera.near = Math.max(0.001, distance / 1000);
+      camera.far = distance * 100;
+      camera.updateProjectionMatrix();
+      controls.target.set(0, 0, 0);
+      controls.minDistance = maxDim * 0.35;
+      controls.maxDistance = maxDim * 12;
+      controls.update();
+    }
+
+    function setStatus(text) { status.textContent = text; }
+
+    function playClip(name) {
+      if (!mixer || !clips.length) return;
+      if (activeAction) activeAction.stop();
+      const clip = clips.find(c => c.name === name) || clips[0];
+      activeAction = mixer.clipAction(clip);
+      activeAction.reset().fadeIn(0.2).play();
+      document.getElementById('play').textContent = 'Animasyon oynuyor';
+    }
+
+    async function loadModel(filename) {
+      const generation = ++modelGeneration;
+      if (mixer) mixer.stopAllAction();
+      if (current) {
+        scene.remove(current);
+        current.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            const materials = Array.isArray(o.material) ? o.material : [o.material];
+            materials.forEach(m => m.dispose());
+          }
+        });
+      }
+      current = null; mixer = null; activeAction = null; clips = [];
+      animationSelect.innerHTML = '';
+      setStatus('Model indiriliyor ve hazırlanıyor…');
+      const url = './public/assets/models/' + filename;
+      try {
+        const gltf = await loader.loadAsync(url);
+        if (generation !== modelGeneration) return;
+        current = gltf.scene;
+        scene.add(current);
+        fitCamera(current);
+        clips = gltf.animations || [];
+        mixer = new THREE.AnimationMixer(current);
+        animationSelect.innerHTML = '';
+        if (clips.length) {
+          for (const clip of clips) {
+            const option = document.createElement('option');
+            option.value = clip.name;
+            option.textContent = clip.name;
+            animationSelect.appendChild(option);
+          }
+          playClip(clips[0].name);
+        } else {
+          animationSelect.innerHTML = '<option value="">Animasyon bulunamadı</option>';
+        }
+        let meshes = 0, materials = 0, textures = 0, skinned = 0;
+        current.traverse(o => {
+          if (o.isMesh) {
+            meshes++;
+            if (o.isSkinnedMesh) skinned++;
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            materials += mats.length;
+            for (const m of mats) {
+              for (const value of Object.values(m)) if (value && value.isTexture) textures++;
+            }
+          }
+        });
+        const box = new THREE.Box3().setFromObject(current);
+        const size = box.getSize(new THREE.Vector3());
+        setStatus(
+          'YÜKLENDİ: ' + filename +
+          '\nMesh: ' + meshes + ' · İskeletli mesh: ' + skinned +
+          '\nAnimasyon: ' + clips.map(c => c.name).join(', ') +
+          '\nBoyut: ' + size.x.toFixed(2) + ' × ' + size.y.toFixed(2) + ' × ' + size.z.toFixed(2) + ' m (kaynak ölçeği kontrol edilmeli)'
+        );
+      } catch (error) {
+        console.error(error);
+        setStatus('YÜKLEME HATASI: ' + (error?.message || error));
+      }
+    }
+
+    modelSelect.addEventListener('change', () => loadModel(modelSelect.value));
+    animationSelect.addEventListener('change', () => playClip(animationSelect.value));
+    document.getElementById('play').addEventListener('click', () => {
+      if (animationSelect.value) playClip(animationSelect.value);
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      if (current) fitCamera(current);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(clock.getDelta(), 0.05);
+      if (mixer) mixer.update(delta);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    loadModel(modelSelect.value);
+  </script>
+</body>
+</html>
