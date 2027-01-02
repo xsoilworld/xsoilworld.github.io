@@ -500,3 +500,82 @@ Continue researching and cataloguing individual assets for: playable humanoid ba
 5. Test representative scenes and memory/frame time on Android before the full one-time integration.
 6. Keep a missing/failing model list; never replace a missing 3D model with a flat image, emoji, primitive placeholder or unverified remote URL.
 7. This research pass does not modify index.html or world-v2.js. No game-code integration is authorised until the complete visual asset collection is ready.
+
+
+## O. Nature, terrain, crops and landscape — research pass (2027-01-02)
+
+This section expands the world-environment layer. All entries below are source-page catalogue facts or individual model-page facts, not downloaded binaries.
+
+### O.1 Realistic CC0 collections
+
+| Category | Published count | Format / licence | Source |
+|---|---:|---|---|
+| Garden and landscape plants | 239 realistic of 310 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/garden-and-landscape-plants/realistic |
+| Trees and foliage | 180 realistic of 240 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/trees-and-foliage/realistic |
+| Crop and farm plants | 9 realistic of 11 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic |
+| Tree models | 48 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-tree-models |
+| Nature models | 52 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-nature-models |
+| Landscape / terrain models | 68 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-landscape-models |
+| Forest models | 50 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-forest-models |
+
+### O.2 Crop and landscape candidates
+
+- Corn Stalk Plant: 18,976 triangles; 1.8 MB; CC0. https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic
+- Cotton Plant: 19,844 triangles; 2.2 MB; CC0.
+- Grape Vine with Grapes: 19,376 triangles; 2.1 MB; CC0.
+- Lettuce Plant: 19,644 triangles; 1.4 MB; CC0.
+- Potted Tomato Plant: 18,858 triangles; 3 MB; CC0.
+- Pumpkin Vine Plant: 19,124 triangles; 1.6 MB; CC0.
+- Rice Plant and Wheat Bundle are also listed; verify exact seasonal/harvest states before use.
+- Pine Tree: 19,446 triangles; 2.8 MB; CC0. Coconut Palm Tree: 19,584 triangles; 3.6 MB; CC0. Oak Tree: 18,644 triangles; 3.5 MB; CC0. https://mint.gg/free-3d-models/collection/trees-and-foliage/realistic
+- River Valley Landscape: 38,376 triangles; 2.5 MB; CC0; river water can be separated from the land mesh. https://mint.gg/free-3d-models/river-valley-landscape
+- Rolling Green Hills, Mountain Valley with Lake, Desert Sand Dunes, Coastal Cliffs with Beach, African Savanna and Forest Clearing are listed in the landscape collection. https://mint.gg/free-3d-landscape-models
+- Innerscene River Rock: 9 KB GLB; CC0; mesh and base material; source page records dimensions. https://www.innerscene.com/tools/library/3d-parts/river-rock-bfea3f8a
+- Grab3D River Segment: 7,720 triangles; 611 KB GLB; 2K textures; CC0; modular 4 × 4 m stream tile with banks, sand, stones and reeds. https://grab3d.com/models/nature/river-segment/
+
+### O.3 Quality exclusions
+
+- The Nature & Countryside pack is CC0 but explicitly low-poly / retro 64-bit style; exclude from realistic close-up assets. https://kkyqr.itch.io/nature-countryside-low-poly-3d-models
+- The Agribusiness pack is broad (82 models) but explicitly low-poly; do not use as the realism-first hero set. https://kkyqr.itch.io/agribusiness-agriculture-3d-props
+- A realistic-looking static terrain tile does not provide a complete world map, dynamic water, weather or seasonal simulation. Those systems need separate validated assets and runtime logic.
+
+## P. Market goods, food, retail and heavy machinery — research pass (2027-01-02)
+
+### P.1 Realistic CC0 retail / product catalogues
+
+| Category | Published count | Format / licence | Source |
+|---|---:|---|---|
+| Grocery and supermarket items | 96 realistic of 107 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/grocery-and-supermarket-items/realistic |
+| Food and drinks | 121 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-models/style/realistic/food |
+| Food and beverages | 155 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/food-and-beverages |
+| Food, fruit and drink | 326 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/food-and-drinks |
+| Grocery store | 208 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/grocery-store |
+| Food trucks and market stalls | 8 realistic of 11 | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/food-trucks-and-market-stalls/realistic |
+| Shopping malls and supermarkets | 21 listed | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/shopping-malls-and-supermarkets |
+
+Useful visible goods include milk cartons, water bottles, jars of honey and jam, fruit, potatoes, dates, packaged snacks, drinks, bread and prepared meals. These can support farm-to-market production chains, retail inventories, transport and wholesale trade. Each exact product model still needs its own page/licence/visual review.
+
+### P.2 Market and stall prop pack
+
+Carve Market pack lists 15 CC0 GLBs: fruit, fish and bread stall props, pottery stall, flower cart, apple crates, grain sacks, spice baskets, cheese wheels, market scales, fountain, notice board, lamp post, bunting and cobblestone tile. https://www.getcarve.app/assets/collections/market
+
+The pack is explicitly low-poly and small (individual props roughly 296–1,920 triangles). It is recorded as a possible distant/background or UI-scale prop source only, not approved for the user's realistic close-up market visuals.
+
+### P.3 Heavy machinery and construction
+
+| Category / asset | Published facts | Licence / source |
+|---|---|---|
+| Heavy machinery and construction collection | 39 models; GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction |
+| Heavy machinery models | 44 models; GLB; CC0 1.0 | https://mint.gg/free-3d-heavy-machinery-models |
+| Tracked Excavator (Tevy) | 23,306 triangles; 2.6 MB; 3 LODs; 3.25 × 5.04 × 9.02 m; separate boom, stick, bucket, cab door, tracks and hydraulic moving-part nodes | CC0 1.0; pinned LOD0 GLB https://tevy.dev/models/excavator/v1/lod0.glb |
+| Construction equipment collection | 33 models; GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/construction-equipment |
+
+Examples listed include backhoe loader, bucket-wheel excavator, bulldozer, concrete mixer truck, crawler crane, dump truck, forklift, mini excavator, road roller, wheel loader, combine harvester, semi truck and fuel tanker. Tevy's excavator is a particularly useful mechanical candidate because its page documents separate moving components and three LOD tiers. Its binary still needs download and runtime validation.
+
+### P.4 Still-open research categories
+
+Continue with individual model-level research for: aircraft and helicopters; detailed ships, ferries, ports and harbour equipment; mining operations and underground equipment; solar/wind and electrical infrastructure; roads, bridges, rail stations and airports; professional tools and machinery; full profession-specific animated human characters; animal species and behaviour clips; weather, snow, rain, fire, smoke and day/night environmental effects.
+
+### P.5 Acquisition status
+
+This section stores source links and research notes only. No GLB binaries are claimed as downloaded, validated or mirrored. The live game code remains untouched. Do not substitute low-poly market props or low-poly landscape packs for the requested realistic visual standard.
