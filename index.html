@@ -186,16 +186,32 @@ function animal(x,z,type,color){
  g.userData={legs,headPivot,tail};g.position.set(x,0,z);scene.add(g);return g;
 }
 function vehicle(x,z,kind){
- const g=new THREE.Group(),bodyColor=kind==="tractor"?0x2d9b4d:0xc8d3d8;
- const chassis=new THREE.Mesh(new THREE.BoxGeometry(kind==="tractor"?2.2:1.8,.55,1.2),mat(bodyColor));chassis.position.y=.85;g.add(chassis);
- const cabin=new THREE.Mesh(new THREE.BoxGeometry(kind==="tractor"?1.05:1.05,.8,1.05),mat(kind==="tractor"?0x4ca85b:0x86b7c5));cabin.position.set(-.25,1.48,0);g.add(cabin);
- const wheels=[];
- for(let xw of [-.7,.7])for(let zw of [-.66,.66]){
-  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(kind==="tractor"?.48:.3,kind==="tractor"?.48:.3,.22,16),mat(0x20272b));wheel.rotation.x=Math.PI/2;wheel.position.set(xw,kind==="tractor"?.48:.35,zw);g.add(wheel);wheels.push(wheel);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.24,12),mat(0xaeb6aa));hub.rotation.x=Math.PI/2;hub.position.copy(wheel.position);g.add(hub);
+ const g=new THREE.Group(),isTractor=kind==="tractor",bodyColor=isTractor?0x2d9b4d:0xc8d3d8;
+ const metal=mat(0x343b3d),glass=new THREE.MeshStandardMaterial({color:isTractor?0x9bc8d4:0x86b7c5,roughness:.22,metalness:.08,transparent:true,opacity:.78});
+ const chassis=new THREE.Mesh(new THREE.BoxGeometry(isTractor?2.45:1.8,.48,1.22),mat(bodyColor));chassis.position.y=.83;g.add(chassis);
+ const hood=new THREE.Mesh(new THREE.BoxGeometry(isTractor?1.28:1.05,.62,1.12),mat(bodyColor));hood.position.set(.63,1.18,0);g.add(hood);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.05,.82,1.02),glass);cabin.position.set(-.38,1.55,0);g.add(cabin);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.2,.12,1.18),mat(isTractor?0x26783d:0x5d7780));roof.position.set(-.38,2,0);g.add(roof);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.38,.16,.38),mat(0x242b2c));seat.position.set(-.45,1.25,0);g.add(seat);
+ const wheels=[],wheelPivots=[];
+ for(let xw of [-.78,.82])for(let zw of [-.69,.69]){
+  const radius=isTractor?(xw<0?.52:.34):.3;
+  const pivot=new THREE.Group();pivot.position.set(xw,radius,zw);g.add(pivot);
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.24,20),metal);wheel.rotation.x=Math.PI/2;pivot.add(wheel);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(radius*.36,radius*.36,.255,16),mat(0xb8bfc0));hub.rotation.x=Math.PI/2;pivot.add(hub);
+  const hubCap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.16,radius*.16,.27,12),mat(0x5e686a));hubCap.rotation.x=Math.PI/2;pivot.add(hubCap);
+  if(isTractor){for(let k=0;k<12;k++){const tread=new THREE.Mesh(new THREE.BoxGeometry(radius*.42,.09,.27),mat(0x171d1e));tread.position.set(Math.sin(k*Math.PI/6)*radius,.0,Math.cos(k*Math.PI/6)*radius);tread.rotation.z=k*Math.PI/6;pivot.add(tread)}}
+  wheels.push(wheel);wheelPivots.push(pivot);
  }
- if(kind==="tractor"){const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,.55,8),mat(0x333b3c));exhaust.position.set(.75,1.45,-.35);g.add(exhaust)}
- g.position.set(x,0,z);scene.add(g);return {group:g,wheels};
+ if(isTractor){
+  const grille=new THREE.Mesh(new THREE.BoxGeometry(.035,.35,.68),mat(0x202a2b));grille.position.set(1.28,1.13,0);g.add(grille);
+  for(const side of [-1,1]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.08,.16,.2),new THREE.MeshStandardMaterial({color:0xffedb0,emissive:0x887744}));lamp.position.set(1.3,1.48,side*.43);g.add(lamp)}
+  const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(.055,.065,.62,10),metal);exhaust.position.set(.38,1.72,-.37);g.add(exhaust);
+  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.13,10),mat(0x161b1c));pipe.position.set(.38,2.08,-.37);g.add(pipe);
+  const fenderMat=mat(0x246f3b);
+  for(const side of [-1,1]){const fender=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,.22),fenderMat);fender.position.set(-.78,1.02,side*.72);g.add(fender)}
+ }
+ g.position.set(x,0,z);scene.add(g);return {group:g,wheels,wheelPivots};
 }
 // Ekin sıraları ve sürülmüş tarla
 const field= new THREE.Group();field.position.set(17,.03,10);scene.add(field);
