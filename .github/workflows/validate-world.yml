@@ -31,5 +31,5 @@ jobs:
             test -s "public/assets/models/$file"
             echo "OK: $file"
           done
-          grep -q 'world-v2.js?v=da69689' index.html
+          grep -q 'world-v2.js?v=61eacda' index.html
           echo "All 13 real GLB assets are present and referenced."
