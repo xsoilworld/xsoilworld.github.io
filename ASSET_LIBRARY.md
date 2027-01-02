@@ -857,3 +857,34 @@ Current main files:
 - `public/assets/models/`: all 13 local GLBs and manifests.
 
 Remaining validation: inspect all models in the actual game on Android, confirm no GLB request failures, check object scale/placement, test animal/player animations and tractor proximity interaction, then profile mobile frame rate and memory before expanding into city, mining, factory, port, transport and profession asset sets.
+
+
+## X. Expanded asset research — industry, transport, nature, market and professions (2027-01-02)
+
+This research batch broadens the intended world beyond the city/farm starter scene. Counts below are publisher-reported catalogue counts, not files already acquired or approved for runtime.
+
+| World system | Candidate source and reported coverage | License / format | Selection notes |
+|---|---|---|---|
+| Nature, rocks, plants and terrain | Stuffin3D nature: 557 assets, including 543 textured PBR models | CC0, GLB | Strong realistic vegetation/rock candidates; verify PBR maps and file weight. https://stuffin3d.com/free-nature-3d-models |
+| Realistic trees | Mint tree collection: 48 models | CC0, GLB | Pine, palms, birch, cherry blossom and more; choose realistic variants only. https://mint.gg/free-3d-tree-models |
+| Livestock | Mint: 116 farm animals; 97 tagged realistic | CC0, GLB | Chickens, goats, cows, sheep, pigs, horses, alpacas. Static unless clips are verified. https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic |
+| Animated livestock | Vinish: 10 rigged animals/pets with clips | CC BY 4.0, GLB | Walk/run/eat/sleep/play/call; attribution required. https://vinish.dev/free-3d-models/premium-farm-animals-and-pets |
+| Realistic profession NPCs | Mint: 132 people/profession models; 94 realistic | CC0, GLB | Pilot, mechanic, baker, police, construction, factory and office workers; rig/animation status checked per model. https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic |
+| Rigged profession workers | Vinish: 12 workers with Idle/Walk/Run | CC BY 4.0, GLB | Farmer, mechanic, chef, pilot, firefighter, nurse, courier, gardener; attribution required. https://vinish.dev/free-3d-models/workers-and-jobs |
+| Grocery / market products | Mint: 107 items; 96 realistic | CC0, GLB | Milk carton, fruit, vegetables, honey, jam, packaged goods. https://mint.gg/free-3d-models/collection/grocery-and-supermarket-items/realistic |
+| Food and drinks | Mint: 121 realistic food/drink models | CC0, GLB | Markets, restaurants, production and trade. https://mint.gg/free-3d-models/style/realistic/food |
+| Heavy machinery | Mint: 39 construction/heavy machinery models; 36 realistic | CC0, GLB | Excavators, bulldozers, concrete mixers, cranes, forklifts. https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction |
+| Realistic construction | Mint: 184 models | CC0, GLB | Forklift, excavator, wheel loader, shipping container, conveyor, port crane and pumps. https://mint.gg/free-3d-models/style/realistic/construction |
+| Commercial transport | Mint: 161 realistic truck/van/commercial vehicle models | CC0, GLB | Delivery vans, box trucks, semi-trucks, container trucks. https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic |
+| Rail transport | Mint: 82 realistic train/transit models | CC0, GLB | Bullet train, steam locomotive, freight locomotive, station platform. https://mint.gg/free-3d-models/collection/trains-locomotives-and-transit/realistic |
+| Vehicle collection | 3DAssets.dev: 36 models, cars, vans, truck, motorcycle, aircraft, helicopters and boats | CC0, GLB | Cohesive transport pack; verify per-file quality and animation. https://3dassets.dev/packs/transport-collection-hd |
+| Home and interior props | Mint: 178 appliances/interior props; 169 realistic | CC0, GLB | Furniture, beds, desks, appliances and interior dressing. https://mint.gg/free-3d-models/collection/home-appliances-and-interior-props/realistic |
+
+### Style and quality exclusions
+- Kenney Nature Kit is CC0 and includes 329 GLBs, but is explicitly low-poly/flat-colour; useful for prototyping or distant LOD only, not the close-up realistic target. https://www.tyrbo.ai/free-game-assets/kenney-nature-kit
+- Carve Townsfolk and voxel workers are deliberately blocky/voxel, excluded from the main realistic character set.
+- Vinish rigged animal and worker packs are more detailed and animated, but CC BY 4.0 attribution must be preserved in shipped credits.
+- Do not assume a catalogue listing proves animation, moving wheel, rig, scale, or PBR texture set. Verify downloaded GLB JSON structure and preview in Three.js.
+
+### Next-stage acquisition / validation gate
+The next GitHub Actions acquisition batch is designed to add industry machinery, logistics, road/rail/sea/air transport, trees, market goods and profession models into public/assets/new-world/. The expanded manifest records source, publisher licence declaration, bytes and GLB header checks. A GLB header check is only a first filter: all acquired models still require glTF structural parsing, mesh/material/texture/animation inventory, browser preview, and Android visual/performance tests before final game integration.
