@@ -210,7 +210,14 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
   if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   fallback.traverse(o=>{if(o.isMesh)o.visible=false;});fallback.add(root);modelLoadState.ok++;updateModelNotice();
-  if(gltf.animations&&gltf.animations.length){const mixer=new THREE.AnimationMixer(root);const clip=gltf.animations.find(c=>/idle/i.test(c.name))||gltf.animations[0];if(clip)mixer.clipAction(clip).play();importedMixers.push(mixer);}
+  if(gltf.animations&&gltf.animations.length){
+   const mixer=new THREE.AnimationMixer(root);
+   const idleClip=gltf.animations.find(c=>/idle|stand|breath/i.test(c.name))||gltf.animations[0];
+   const walkClip=gltf.animations.find(c=>/walk|run|jog|move/i.test(c.name));
+   const idleAction=mixer.clipAction(idleClip);idleAction.play();
+   if(label==="Kontrol edilen oyuncu")playerMotion={idleAction,walkAction:walkClip?mixer.clipAction(walkClip):null,root};
+   importedMixers.push(mixer);
+  }
   console.info(label+" yüklendi");
  },undefined,error=>{modelLoadState.failed.push(label);updateModelNotice();console.error(label+" yüklenemedi",url,error);});
 }
@@ -235,7 +242,7 @@ const car=vehicle(24,-12,"car");
 
 
 
-let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));const inputX=(move.d?1:0)-(move.a?1:0),inputZ=(move.s?1:0)-(move.w?1:0);const moving=Math.hypot(inputX,inputZ)>.01;if(moving){const len=Math.hypot(inputX,inputZ),dx=inputX/len,dz=inputZ/len;player.position.x+=dx*4.2*dt;player.position.z+=dz*4.2*dt;player.rotation.y=Math.atan2(dx,dz);}if(playerMotion){const {idleAction,walkAction,root}=playerMotion;if(walkAction){if(moving){if(!walkAction.isRunning()){idleAction.fadeOut(.12);walkAction.reset().fadeIn(.12).play();}}else if(walkAction.isRunning()){walkAction.fadeOut(.12);idleAction.reset().fadeIn(.12).play();}}else{root.position.y=moving?.035+Math.abs(Math.sin(clock.elapsedTime*10))*.045:0;}}
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
 
