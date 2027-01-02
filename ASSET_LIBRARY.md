@@ -579,3 +579,60 @@ Continue with individual model-level research for: aircraft and helicopters; det
 ### P.5 Acquisition status
 
 This section stores source links and research notes only. No GLB binaries are claimed as downloaded, validated or mirrored. The live game code remains untouched. Do not substitute low-poly market props or low-poly landscape packs for the requested realistic visual standard.
+
+
+## Q. Air, sea, ports, mining, energy and transport infrastructure — research pass (2027-01-02)
+
+This section adds additional world-scale systems. It records candidate sources and technical facts only; no binary is claimed as acquired.
+
+### Q.1 Aircraft and helicopters
+
+| Collection / model | Published facts | Licence / source | Notes |
+|---|---|---|---|
+| Realistic aircraft, jets and helicopters | 73 realistic of 93; GLB; 18,810–19,956 triangles | CC0 1.0; https://mint.gg/free-3d-models/collection/aircraft-jets-and-helicopters/realistic | Broad aviation source; individual models need visual and node inspection. |
+| Realistic aircraft and spacecraft | 124 listed; GLB; 18,644–19,998 triangles | CC0 1.0; https://mint.gg/free-3d-models/style/realistic/aircraft | Includes commercial passenger airliner and quadcopter camera drone candidates. |
+| Realistic helicopters | 14 listed; GLB; 18,818–19,942 triangles | CC0 1.0; https://mint.gg/free-3d-models/collection/helicopters/realistic | Civilian Utility Helicopter candidate among listed models. |
+| Tevy Light Helicopter | 71,420 triangles; 3.3 MB; 3 LODs; 9.07 × 3.17 × 9.89 m; main/tail rotors and four cabin doors are separate moving parts | CC0 1.0; https://tevy.dev/models/light-helicopter | Strong mechanically articulated candidate; use LOD1/2 for distant/mobile instances. |
+
+### Q.2 Cargo shipping, ferry and harbour
+
+| Collection / model | Published facts | Licence / source | Notes |
+|---|---|---|---|
+| Realistic harbour and lighthouse | 24 realistic of 31; GLB; 10,728–19,996 triangles | CC0 1.0; https://mint.gg/free-3d-models/collection/docks-harbors-and-lighthouses/realistic | Includes Cargo Container Ship, Container Port Terminal and Passenger Car Ferry. |
+| Realistic cargo ships, ferries and naval vessels | 19 realistic of 28; GLB; 18,710–19,972 triangles | CC0 1.0; https://mint.gg/free-3d-models/collection/ships-freighters-submarines/realistic | Cargo freighter, oil tanker and ferry options. |
+| Tevy Car Ferry | 52,121 triangles; 2.8 MB; 3 LODs; bow visor, ramps, propellers, rudders and hydraulic parts listed as moving nodes | CC0 1.0; https://tevy.dev/models/car-ferry | Useful ferry gameplay candidate; verify animation/control implementation. |
+| Innerscene Ro-ro Ferry | 6.1 MB GLB; real-world-scale generic ferry with ramps, lifeboats and twin propellers | CC0 1.0; https://www.innerscene.com/tools/library/3d-parts/ro-ro-ferry-90b664df | Detailed static mesh candidate; check performance and exact material maps. |
+| Mint Cargo Container Ship | 19,526 triangles; 2.2 MB | CC0 1.0; listed in harbour and ship collections | Candidate for port logistics and freight routes. |
+
+### Q.3 Mining and industrial extraction
+
+- Tevy Mining Haul Truck: 70,202 triangles, 8.7 MB, 3 LODs; 9.65 × 7.64 × 15.73 m. Separate dump body, hydraulic rams, steering and wheel nodes are documented. CC0 1.0. https://tevy.dev/models/haul-truck
+- Tevy's mining truck LOD1 is 37,306 triangles / 1.4 MB; LOD2 is 9,094 triangles / 362 KB. Prefer LODs for distance and mobile population.
+- Mint Mining Haul Truck: 19,934 triangles, 1.9 MB GLB; page advertises a separate drivable GLB. CC0 1.0. https://mint.gg/free-3d-models/mining-haul-truck
+- Still missing: a coherent realistic mining site set (ore faces, crushers, conveyors, drills, loaders, processing plant, safety structures and mineral stockpiles). Do not treat one haul truck as a complete mine.
+
+### Q.4 Renewable energy and electrical grid
+
+- 3DAssets.dev Wind and Solar Energy Farm: 40 models, 36,196 triangles total, 1.8 MB pack; CC0 1.0. Contains three-blade turbines with rotating rotor, repeatable solar module, trackers, inverters, battery container and fenced substation. https://3dassets.dev/packs/wind-and-solar-energy-farm
+- Mint power-grid collection: 9 CC0 GLB models, including coal power plant, hydroelectric power plant, electrical substation, solar panel and nuclear power station. https://mint.gg/free-3d-power-grid-models
+- 1DesignTool Substation: 8,708 triangles, 646 KB, 40 meshes/materials; explicitly low-poly. CC0, but exclude from hero visuals under current realism target. https://1designtool.com/3d/models/wind-and-solar-farm-substation
+
+### Q.5 Bridges and transport infrastructure
+
+- Tevy Steel Truss Bridge: 14,620 triangles, 1.4 MB, 3 LODs; 55.28 × 12.89 × 16.84 m; LOD1 3,324 tris and LOD2 924 tris. CC0 1.0. https://tevy.dev/models/steel-truss-bridge
+- Grab3D Steel Truss Railway Bridge: 22,720 triangles full / 11,360 light; 4K / 1K textures; 16 m track module; CC0 1.0. https://grab3d.com/models/buildings/railway-bridge/
+- Rail Island Arch Bridge: 1,992 triangles, 10 materials, 72 × 17 × 21.2 m; CC0. This is procedural and low-detail; background-only candidate, not approved for close-up. https://factory.railisland.com/model/proc-preview-bridge-arch/
+
+### Q.6 Explicit style exclusions
+
+- Carve Harbor Tugboat (704 triangles), Service Pier (420 triangles), Empty Container Ship (696 triangles), Full Cargo Dock (1,304 triangles) are CC0 but explicitly tiny low-poly / vertex-colour meshes. Exclude from realistic close-up port scenes; only consider as distant background after visual approval.
+- Carve Open-Deck Passenger Ferry is explicitly low-poly; exclude from realism-critical ferry scenes.
+- The 1DesignTool substation is explicitly low-poly; do not use as the main power facility.
+
+### Q.7 Remaining research work
+
+Continue searching for: detailed civilian passenger aircraft and airport ground-service vehicles; realistic container terminals and cranes; port workers and dock equipment; mining drills, ore crushers and processing plants; realistic wind/solar/battery assets with animation; power lines, substations and utility workers; bridges, roads, tunnels, rail track systems and station interiors; complete professional toolkits; additional rigged professions and interaction animations.
+
+### Q.8 Storage and integration boundary
+
+This is a research-only addition. No game source code was modified. No external GLB file is claimed to be downloaded, stored in GitHub or tested. Exact model pages, licence and download routes must be rechecked at acquisition time, and all assets must pass the project's visual, GLTFLoader and Android performance gates before one-time integration.
