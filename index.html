@@ -431,18 +431,25 @@ function townBuilding(x,z,w,h,depth,wall,roof){
  const signboard=new THREE.Mesh(new THREE.BoxGeometry(w*.55,.34,.08),mat(0x1b4851));signboard.position.set(-w*.18,2.9,front*(depth/2+.09));b.add(signboard);
  b.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return b;
 }
-townBuilding(-18,23,5.4,5.2,5.5,0xc9b99e,0x704a36);
-townBuilding(-11,23,6.2,6.4,5.5,0xc9b99e,0x704a36);
-townBuilding(-3,23,5.2,8.1,5.5,0xd5d0c4,0x46545d);
-townBuilding(5,23,6.4,5.5,5.5,0xb6c5c0,0x8c4d3d);
-townBuilding(13,23,6.5,7.2,5.5,0xd7c6a8,0x5a5148);
-townBuilding(20,23,5.5,6.1,5.5,0xc4c8c4,0x53636b);
-townBuilding(-18,31,6,4.8,5.5,0xb8c8c2,0x8a4d3b);
-townBuilding(-10,31,5.4,7.4,5.5,0xd9c9ae,0x535d65);
-townBuilding(-2,31,6.2,5.6,5.5,0xc2b8a6,0x774b38);
-townBuilding(6,31,5.6,8.2,5.5,0xc7d0d0,0x536a73);
-townBuilding(14,31,6.2,5.1,5.5,0xd6c3a6,0x865340);
-townBuilding(21,31,5.3,6.8,5.5,0xb8c6c0,0x59656a);
+// Expanded modern city center replaces the earlier small houses.
+townBuilding(-30,25,8,11,7,0xb9c6c8,0x344b59);
+townBuilding(-20,25,7.5,8.5,7,0xd7c9b4,0x5b5149);
+townBuilding(-10,25,9,14,7,0x9fb8bd,0x405766);
+townBuilding(1,25,8.5,10,7,0xd4d0c4,0x46545d);
+townBuilding(12,25,9,12,7,0xc7b69f,0x704a3d);
+townBuilding(24,25,8,9.5,7,0xb4c8bd,0x4b5e60);
+townBuilding(34,25,7.5,12,7,0xd4c8b5,0x565d63);
+townBuilding(-30,36,8,8.5,7,0xc3d0cb,0x4e6066);
+townBuilding(-19,36,9,13,7,0xd9c8ae,0x73513f);
+townBuilding(-7,36,8.5,10,7,0xb4c4ca,0x40545d);
+townBuilding(5,36,9,14,7,0xc5c9c2,0x48545a);
+townBuilding(17,36,8.5,9,7,0xd6c4a8,0x7a5140);
+townBuilding(29,36,9,12,7,0xb5c7c8,0x4b6069);
+townBuilding(-25,47,10,12,7,0xd5c8b8,0x4c5b62);
+townBuilding(-11,47,9,9.5,7,0xb6c9c1,0x5b5147);
+townBuilding(3,47,10,13,7,0xc8c5bb,0x45535d);
+townBuilding(18,47,9,10,7,0xd8c7ad,0x79513d);
+townBuilding(32,47,9,12,7,0xb7c7c8,0x4e6068);
 
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
