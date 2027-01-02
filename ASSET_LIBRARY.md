@@ -907,3 +907,16 @@ The first 15 city/farm assets plus these 20 new assets give 35 newly acquired GL
 Acquisition workflow: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277688110 (success). Expanded manifest: public/assets/new-world/expanded-manifest.json. The validation workflow now parses both asset folders using glTF-Transform with Khronos extensions and meshopt registered: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277751456 (success). Result: 48 GLB files parsed, zero parser failures; this count includes the 13 legacy pilot GLBs and 35 new-world GLBs.
 
 This validates GLB structure, scenes and mesh data only. It does not prove that every model looks correct in the live scene, that all textures render as intended, that characters animate, or that Android frame rate/memory are acceptable. The expanded assets are stored for the single planned integration pass; they have not all been placed into the live game scene yet.
+
+
+### Additional city and agriculture coverage research — 2027-01-02
+
+- Public/civic buildings: 145 catalogue models, 126 realistic (police, airport terminal, schools, hospital, theatre, university), CC0 GLB. https://mint.gg/free-3d-models/collection/public-and-civic-buildings/realistic
+- Commercial/public buildings: 205 catalogue models, 181 realistic (bank, office, factory, supermarket), CC0 GLB. https://mint.gg/free-3d-models/collection/commercial-and-public-buildings/realistic
+- Urban street props: 76 city/street props overall, including realistic traffic lights, LED street lamps, benches, bins, bus shelters and signage; CC0 GLB. https://mint.gg/free-3d-models/collection/city-and-street-props
+- Realistic urban street props: 95-model realistic street-prop category including road segments, highway sections, EV chargers and traffic control; CC0 GLB. https://mint.gg/free-3d-models/style/realistic/street-props
+- Crop plants: 11 farm plant models, 9 realistic (corn, cotton, grape vine, lettuce, tomato, pumpkin, rice, strawberry, wheat), CC0 GLB. https://mint.gg/free-3d-models/collection/crops-and-farm-plants/realistic
+- Vegetables: 71 models, 68 realistic, CC0 GLB; includes potato, corn, carrot, tomato, cabbage, onion and more. https://mint.gg/free-3d-models/collection/vegetables/realistic
+- Fresh produce: 65 models, 61 realistic, CC0 GLB. https://mint.gg/free-3d-models/collection/vegetables-herbs-produce/realistic
+
+A further acquisition workflow adds selected public buildings, street props, crop plants and market produce. Catalogue counts are publisher-reported and do not imply all items have been acquired.
