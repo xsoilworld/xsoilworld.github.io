@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'JS'
           import { NodeIO } from '@gltf-transform/core';
-          import { EXTMeshoptCompression } from '@gltf-transform/extensions';
+          import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
           import { MeshoptDecoder } from 'meshoptimizer';
           import fs from 'node:fs';
           import path from 'node:path';
@@ -41,7 +41,7 @@ jobs:
           const files = fs.readdirSync(dir).filter(x => x.endsWith('.glb'));
           if (!files.length) throw new Error('No GLB files found');
           const io = new NodeIO()
-            .registerExtensions([EXTMeshoptCompression])
+            .registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
             .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
           let failed = false;
 
