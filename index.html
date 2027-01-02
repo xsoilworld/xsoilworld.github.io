@@ -199,10 +199,10 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:7};
+const modelLoadState={ok:0,failed:[],total:5};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
- if(tag)tag.textContent=modelLoadState.ok+" / 7 gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
+ if(tag)tag.textContent=modelLoadState.ok+" / 5 gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
 }
 function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
  gltfLoader.load(url,gltf=>{
@@ -219,8 +219,8 @@ loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vecto
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği");
 loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik çalışanı",1.85);
 // Replace repeated worker clones with distinct CC0 human models.
-loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi",1.85);
-loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(19,0,-10),1,agent.group,"Köylü",1.85);
+// Keep the procedural farmer fallback until a distinct human asset is verified.
+// Keep the procedural villager fallback until a distinct human asset is verified.
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
 
