@@ -1,5 +1,5 @@
 name: Validate XSOIL GLB assets
-# Structural validation includes the expanded real-world farm and nature asset batch.
+# Structural validation includes the expanded real-world city, farm, transport and production asset batches.
 
 on:
   push:
