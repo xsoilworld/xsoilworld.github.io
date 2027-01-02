@@ -199,10 +199,10 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:0,total:3};
+const modelLoadState={ok:0,failed:0,total:6};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
- if(tag)tag.textContent=modelLoadState.ok+" / 3 gerçek 3D model yüklendi"+(modelLoadState.failed?" • "+modelLoadState.failed+" model yüklenemedi":"");
+ if(tag)tag.textContent=modelLoadState.ok+" / 6 gerçek 3D model yüklendi"+(modelLoadState.failed?" • "+modelLoadState.failed+" model yüklenemedi":"");
 }
 function loadFarmModel(url,pos,scale,fallback,label){
  gltfLoader.load(url,gltf=>{
@@ -217,6 +217,10 @@ updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),.95,tractor.group,"Traktör");
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği");
 loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik çalışanı");
+// Reuse the already successful human GLB for the farmer and two village characters.
+loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi");
+loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(19,0,-10),1,agent.group,"Köylü");
+loadFarmModel("https://tevy.dev/models/road-worker/v1/lod0.glb",new THREE.Vector3(21,0,-10),1,client.group,"Ziyaretçi");
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
@@ -229,7 +233,7 @@ const car=vehicle(24,-12,"car");
 
 
 
-let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));importedMixers.forEach(m=>m.update(dt));let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));let speed=5*dt;if(move.w)player.position.z-=speed;if(move.s)player.position.z+=speed;if(move.a)player.position.x-=speed;if(move.d)player.position.x+=speed;
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
 
