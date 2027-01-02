@@ -88,5 +88,15 @@
     "glb_version": 2,
     "validation": "GLB v2 header and length passed",
     "runtime_validation": "pending structural parser and browser/Android review"
+  },
+  {
+    "file": "wheat-patch-lod0.glb",
+    "category": "crop field",
+    "source": "https://tevy.dev/models/wheat-patch/v1/lod0.glb",
+    "license": "CC0 1.0",
+    "bytes": 905536,
+    "glb_version": 2,
+    "validation": "GLB v2 header and length passed",
+    "runtime_validation": "pending structural parser and browser/Android review"
   }
 ]
