@@ -39,8 +39,15 @@ jobs:
           page.on('pageerror',e=>errors.push(e.message));
           page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
           page.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));
-          await page.goto('https://xsoilworld.github.io/asset-gallery.html',{waitUntil:'networkidle',timeout:90000});
-          await page.waitForFunction(()=>window.XSOIL_GALLERY && document.querySelector('#model option'),null,{timeout:30000});
+          let response=null;
+          for(let attempt=0;attempt<18;attempt++){
+            try{response=await page.goto('https://xsoilworld.github.io/asset-gallery.html',{waitUntil:'domcontentloaded',timeout:30000});if(response && response.status()===200)break;}catch(e){}
+            await page.waitForTimeout(10000);
+          }
+          if(!response || response.status()!==200) throw new Error('Asset gallery did not become available; HTTP '+(response?.status()||'no response'));
+          await page.waitForLoadState('networkidle',{timeout:90000});
+          console.log('Gallery HTTP '+response.status()+' title '+await page.title());
+          await page.waitForFunction(()=>window.XSOIL_GALLERY && document.querySelector('#model option'),null,{timeout:60000});
           const count=await page.locator('#model option').count();
           if(count!==54) throw new Error('Expected 54 models in gallery, found '+count);
           for(let i=0;i<count;i++){
