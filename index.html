@@ -324,7 +324,7 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
  },undefined,error=>{modelLoadState.failed.push(label);updateModelNotice();console.error(label+" yüklenemedi",url,error);});
 }
 updateModelNotice();
-loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),.95,tractor.group,"Traktör");
+loadFarmModel("https://mint.gg/free-3d-models/download/green-farm-tractor.glb",new THREE.Vector3(10,0,7),2.1,tractor.group,"Traktör",2.55);
 loadFarmModel("https://mint.gg/free-3d-models/download/dairy-cow.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",2.25);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(0,0,0),1,player,"Kontrol edilen oyuncu",1.85);
@@ -335,7 +335,7 @@ loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6
  // Replace the main blocky farmhouse with a textured CC0 stone farmhouse GLB.
  for(const child of scene.children){if(child.isMesh){const p=child.position;if(p.x>6&&p.x<14&&p.z>-12&&p.z<-6&&p.y<5)child.visible=false;}}
  const realisticFarmhouse=new THREE.Group();realisticFarmhouse.position.set(10,0,-9);scene.add(realisticFarmhouse);
- loadFarmModel("https://mint.gg/free-3d-models/download/italian-stone-farmhouse.glb",new THREE.Vector3(10,0,-9),1,realisticFarmhouse,"Gerçekçi taş çiftlik evi",4.8);
+ loadFarmModel("https://mint.gg/free-3d-models/download/wooden-farmhouse.glb",new THREE.Vector3(10,0,-9),1,realisticFarmhouse,"Gerçekçi taş çiftlik evi",4.8);
 
 
 const construction=new THREE.Group();construction.position.set(-17,0,-5);scene.add(construction);
