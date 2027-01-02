@@ -1,5 +1,6 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js";
 
 const host=document.getElementById("world");
 if(!host) throw new Error("XSOIL WORLD viewport missing");
@@ -70,6 +71,8 @@ for(let row=0;row<7;row++)for(let col=0;col<11;col++){
 }
 const loader=new GLTFLoader();
 loader.setCrossOrigin("anonymous");
+loader.setMeshoptDecoder(MeshoptDecoder);
+const localMixers=[];
 const loaded=[];
 const modernBuildingURL="https://mint.gg/free-3d-models/download/modern-commercial-building.glb";
 const modernBuildingSlots=[[-78,94,0],[-50,137,Math.PI/2],[49,95,0],[77,160,Math.PI/2],[5,181,0]];
@@ -97,8 +100,28 @@ function loadModel(url,pos,scale,label){
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(root);loaded.push(label);
  },undefined,e=>console.warn("Model load failed",label,e));
 }
-loadModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",[8,0,1],1.6,"Cow");
-loadModel("https://tevy.dev/models/sheep/v1/lod1.glb",[12,0,3],1.2,"Sheep");
+function loadLocalAnimatedModel(file,pos,targetHeight,label,preferredClip){
+ loader.load("./public/assets/models/"+file,gltf=>{
+  const root=gltf.scene;
+  const bounds=new THREE.Box3().setFromObject(root);
+  const height=Math.max(bounds.getSize(new THREE.Vector3()).y,.001);
+  root.scale.setScalar(targetHeight/height);
+  const fitted=new THREE.Box3().setFromObject(root);
+  root.position.set(pos[0],-fitted.min.y,pos[1]);
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  farm.add(root);
+  if(gltf.animations?.length){
+   const mixer=new THREE.AnimationMixer(root);
+   const clip=gltf.animations.find(a=>a.name.toLowerCase()===preferredClip)||gltf.animations[0];
+   mixer.clipAction(clip).play();
+   localMixers.push(mixer);
+  }
+  loaded.push(label+" (local GLB)");
+ },undefined,error=>console.warn("Local GLB failed",label,error));
+}
+loadLocalAnimatedModel("dairy-cow-lod0.glb",[8,1],1.5,"Dairy cow","graze");
+loadLocalAnimatedModel("pig-lod0.glb",[12,3],.8,"Pig","root");
+loadLocalAnimatedModel("casual-walker-lod0.glb",[-8,0],1.75,"Farm visitor","idle");
 loadModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",[20,0,-5],3.5,"Tractor");
 loadModel("https://tevy.dev/models/chicken-coop/v2/lod0.glb",[-12,0,4],4,"Coop");
 loadModel("https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922",[-6,0,30],4.5,"Modern sedan");
@@ -245,6 +268,7 @@ document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",e
 const clock=new THREE.Clock();let walk=0;
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ localMixers.forEach(mixer=>mixer.update(dt));
  const forward=(keys.w||keys.ArrowUp?1:0)-(keys.s||keys.ArrowDown?1:0),right=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0);
  const dx=Math.sin(yaw)*forward+Math.cos(yaw)*right,dz=-Math.cos(yaw)*forward+Math.sin(yaw)*right;
  const mag=Math.hypot(dx,dz);
