@@ -327,7 +327,7 @@ const importedMixers=[];
 // CC0 photoreal PBR asset pack: reusable detailed pine trees, road car and city block.
 // Fallback geometry stays visible if an external asset cannot be reached.
 
-const modelLoadState={ok:0,failed:[],total:17};
+const modelLoadState={ok:0,failed:[],total:22};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -507,6 +507,35 @@ gltfLoader.load(modernCarGLB,gltf=>{
  modelLoadState.ok+=2;updateModelNotice();
 },undefined,error=>{modelLoadState.failed.push("Modern sedan GLB");updateModelNotice();console.error("Modern sedan failed",error);});
 
+
+// Additional CC0 vehicles: animated box truck, realistic pickup and motorcycle with a seated biker.
+const extraVehicleAssets=[
+ {url:"https://www.getcarve.app/assets/work-vehicles-box-truck.glb",name:"Kamyon",pos:new THREE.Vector3(20,0,17),length:5.7,rotation:Math.PI/2},
+ {url:"https://tevy.dev/models/pickup-truck/v1/lod0.glb",name:"Kamyonet",pos:new THREE.Vector3(-21,0,17),length:4.7,rotation:-Math.PI/2},
+ {url:"https://www.getcarve.app/assets/rides-motorcycle.glb",name:"Motosiklet",pos:new THREE.Vector3(22,0,11.2),length:2.25,rotation:Math.PI/2}
+];
+extraVehicleAssets.forEach(asset=>{
+ const holder=new THREE.Group();holder.position.copy(asset.pos);holder.rotation.y=asset.rotation;town.add(holder);
+ gltfLoader.load(asset.url,gltf=>{
+  const root=gltf.scene;const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());
+  root.scale.setScalar(asset.length/Math.max(size.x,size.z,.001));
+  const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  holder.add(root);
+  if(gltf.animations?.length){const mixer=new THREE.AnimationMixer(root);const clip=gltf.animations.find(c=>/drive|idle/i.test(c.name))||gltf.animations[0];mixer.clipAction(clip).play();importedMixers.push(mixer);}
+  modelLoadState.ok++;updateModelNotice();
+ },undefined,error=>{modelLoadState.failed.push(asset.name);updateModelNotice();console.error(asset.name+" GLB failed",error);});
+});
+// Biker character asset includes authored seated/motorcycle pose clips; align beside the bike as a visual rider.
+const bikerSeat=new THREE.Group();bikerSeat.position.set(22,.05,11.2);bikerSeat.rotation.y=Math.PI/2;town.add(bikerSeat);
+gltfLoader.load("https://www.getcarve.app/assets/rallygate-biker.glb",gltf=>{
+ const root=gltf.scene;const b=new THREE.Box3().setFromObject(root);const h=b.getSize(new THREE.Vector3()).y;
+ root.scale.setScalar(1.72/Math.max(h,.001));const fit=new THREE.Box3().setFromObject(root);root.position.y-=fit.min.y-.55;
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ bikerSeat.add(root);
+ if(gltf.animations?.length){const mixer=new THREE.AnimationMixer(root);const clip=gltf.animations.find(c=>/sit|motor|bike|idle/i.test(c.name))||gltf.animations[0];mixer.clipAction(clip).play();importedMixers.push(mixer);}
+ modelLoadState.ok++;updateModelNotice();
+},undefined,error=>{modelLoadState.failed.push("Motosiklet sürücüsü");updateModelNotice();console.error("Biker GLB failed",error);});
 
 const pedestrians=[person(-8,12.9,0x385d86,0x49392b),person(1,12.9,0x8b4d37,0x302c29),person(10,20.9,0x6b8050,0x55432f),person(16,20.9,0x6c557f,0x33313a)];
 pedestrians.forEach((p,i)=>{p.group.rotation.y=i<2?Math.PI:0;p.group.userData.streetWalk={originX:p.group.position.x,phase:i*1.7};});
