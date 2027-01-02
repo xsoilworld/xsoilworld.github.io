@@ -1,0 +1,58 @@
+name: XSOIL live 3D browser smoke test
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - name: Open live game and verify real GLB scene
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader']});
+          const page = await browser.newPage({viewport:{width:412,height:915},deviceScaleFactor:1});
+          const errors=[];
+          const failed=[];
+          page.on('pageerror',e=>errors.push(e.message));
+          page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+          page.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));
+          await page.goto('https://xsoilworld.github.io/',{waitUntil:'networkidle',timeout:90000});
+          await page.waitForTimeout(12000);
+          const state=await page.evaluate(()=>({
+            title:document.title,
+            canvas:!!document.querySelector('#world canvas'),
+            worldText:document.querySelector('#world')?.innerText||'',
+            canvasSize:document.querySelector('#world canvas')?.getBoundingClientRect().toJSON()||null
+          }));
+          await page.screenshot({path:'xsoil-live-mobile.png',fullPage:true});
+          console.log(JSON.stringify({state,errors,failed},null,2));
+          if(!state.canvas) throw new Error('3D canvas was not created');
+          if(errors.length) throw new Error('Browser console/page errors: '+errors.join(' | '));
+          if(failed.some(x=>x.includes('.glb'))) throw new Error('One or more GLB requests failed');
+          await browser.close();
+          JS
+      - name: Upload live screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xsoil-live-mobile-preview
+          path: xsoil-live-mobile.png
+          if-no-files-found: ignore
