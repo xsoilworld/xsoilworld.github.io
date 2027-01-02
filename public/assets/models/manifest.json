@@ -1,0 +1,35 @@
+[
+  {
+    "file": "dairy-cow-lod0.glb",
+    "category": "animal",
+    "source": "https://tevy.dev/models/dairy-cow",
+    "license": "CC0 1.0",
+    "bytes": 2066640,
+    "glb_version": 2,
+    "validation": "GLB header and declared length passed",
+    "note": "Animated dairy cow; idle, graze, trot, walk; LOD0.",
+    "runtime_validation": "pending"
+  },
+  {
+    "file": "casual-walker-lod0.glb",
+    "category": "character",
+    "source": "https://tevy.dev/models/casual-walker",
+    "license": "CC0 1.0",
+    "bytes": 1789516,
+    "glb_version": 2,
+    "validation": "GLB header and declared length passed",
+    "note": "Rigged human; idle, walk, wave, look-around; LOD0.",
+    "runtime_validation": "pending"
+  },
+  {
+    "file": "pig-lod0.glb",
+    "category": "animal",
+    "source": "https://tevy.dev/models/pig",
+    "license": "CC0 1.0",
+    "bytes": 1800964,
+    "glb_version": 2,
+    "validation": "GLB header and declared length passed",
+    "note": "Pig model; verify available clips in GLTFLoader before gameplay use.",
+    "runtime_validation": "pending"
+  }
+]
