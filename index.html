@@ -98,7 +98,7 @@ $("setPlace").onclick=()=>{if(selected){data.place=selected;render();log("Dünya
 render();
 // Three.js 3D scene
 const host=$("world"),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8dc);scene.fog=new THREE.Fog(0x9bc8dc,28,75);
-const camera=new THREE.PerspectiveCamera(58,host.clientWidth/host.clientHeight,.1,120);
+const camera=new THREE.PerspectiveCamera(58,host.clientWidth/host.clientHeight,.1,120);camera.position.set(7,9,12);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xeaf7ff,0x536c45,1.65));
 const ambient=new THREE.AmbientLight(0xffffff,.28);scene.add(ambient);
@@ -392,7 +392,7 @@ herds.forEach(({a,speed,phase},i)=>{const u=a.userData;if(!u.roam){u.roam={tx:a.
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.42);worker.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.12);
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
 car.group.position.x=24+Math.sin(t*.22)*2.8;car.group.position.z=-12+Math.cos(t*.22)*1.4;car.wheels.forEach(w=>w.rotation.z=t*1.7);
-if(!drivingTractor){player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+7,6,playerWorld.z+10);camera.position.lerp(target,.08);camera.lookAt(playerWorld.x,1,playerWorld.z);renderer.render(scene,camera)}animate();
+if(!drivingTractor){player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+7,8,playerWorld.z+11);camera.position.lerp(target,.08);camera.lookAt(playerWorld.x,1,playerWorld.z);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
 </script>
