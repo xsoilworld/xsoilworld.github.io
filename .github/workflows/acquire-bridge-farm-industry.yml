@@ -1,0 +1,78 @@
+name: Acquire bridge, farm and industrial production assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-bridge-farm-industry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download realistic CC0 GLB assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd public/assets/new-world
+          base="https://mint.gg/free-3d-models/download"
+          curl -fL --retry 3 -o stone-arch-bridge.glb "$base/stone-arch-bridge.glb"
+          curl -fL --retry 3 -o wooden-garden-bridge.glb "$base/wooden-garden-bridge.glb"
+          curl -fL --retry 3 -o red-suspension-bridge.glb "$base/red-suspension-bridge.glb"
+          curl -fL --retry 3 -o chicken-coop.glb "$base/chicken-coop.glb"
+          curl -fL --retry 3 -o dairy-cow-shed.glb "$base/dairy-cow-shed.glb"
+          curl -fL --retry 3 -o stone-well.glb "$base/medieval-stone-well.glb"
+          curl -fL --retry 3 -o windmill.glb "$base/medieval-windmill.glb"
+          curl -fL --retry 3 -o pig-pen.glb "$base/pig-pen.glb"
+          curl -fL --retry 3 -o cnc-milling-machine.glb "$base/cnc-milling-machine.glb"
+          curl -fL --retry 3 -o hydraulic-press.glb "$base/hydraulic-press.glb"
+          curl -fL --retry 3 -o tunnel-boring-machine.glb "$base/tunnel-boring-machine.glb"
+          curl -fL --retry 3 -o wind-turbine.glb "$base/wind-turbine.glb"
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          groups={
+            "bridges":["stone-arch-bridge.glb","wooden-garden-bridge.glb","red-suspension-bridge.glb"],
+            "farm buildings and livestock infrastructure":["chicken-coop.glb","dairy-cow-shed.glb","stone-well.glb","windmill.glb","pig-pen.glb"],
+            "industrial production and energy":["cnc-milling-machine.glb","hydraulic-press.glb","tunnel-boring-machine.glb","wind-turbine.glb"]
+          }
+          sources={
+            "stone-arch-bridge.glb":"https://mint.gg/free-3d-models/collection/bridges/realistic",
+            "wooden-garden-bridge.glb":"https://mint.gg/free-3d-models/collection/bridges/realistic",
+            "red-suspension-bridge.glb":"https://mint.gg/free-3d-models/collection/bridges/realistic",
+            "chicken-coop.glb":"https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+            "dairy-cow-shed.glb":"https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+            "stone-well.glb":"https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+            "windmill.glb":"https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+            "pig-pen.glb":"https://mint.gg/free-3d-models/collection/farm-barn-countryside/realistic",
+            "cnc-milling-machine.glb":"https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+            "hydraulic-press.glb":"https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+            "tunnel-boring-machine.glb":"https://mint.gg/free-3d-models/collection/industrial-machinery/realistic",
+            "wind-turbine.glb":"https://mint.gg/free-3d-models/collection/industrial-machinery/realistic"
+          }
+          records=[]
+          for category,files in groups.items():
+            for name in files:
+              p=root/name; data=p.read_bytes()
+              if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+              version,length=struct.unpack_from("<II",data,4)
+              if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+              records.append({"file":name,"category":category,"source":sources[name],"license":"CC0 1.0","bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending structural and browser rendering"})
+          (root/"bridge-farm-industry-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps({"count":len(records),"assets":records},indent=2))
+          PY
+      - name: Commit bridge farm and industry models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add bridges farm buildings and industrial production GLBs"
+          git fetch origin main
+          git rebase origin/main
+          git push
