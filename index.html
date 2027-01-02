@@ -447,6 +447,26 @@ townBuilding(21,31,5.3,6.8,5.5,0xb8c6c0,0x59656a);
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
 
+// Trafik ışıkları: kavşak girişlerinde üç lambalı, çalışan sinyal grupları.
+function trafficSignal(x,z,face=1){
+ const g=new THREE.Group();g.position.set(x,0,z);town.add(g);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.075,.095,4.6,12),mat(0x343b40));pole.position.y=2.3;g.add(pole);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(.95,.09,.09),mat(0x343b40));arm.position.set(face*.43,4.35,0);g.add(arm);
+ const housing=new THREE.Mesh(new THREE.BoxGeometry(.48,1.35,.38),mat(0x20292d));housing.position.set(face*.85,3.55,0);g.add(housing);
+ const lamps=[];
+ [0.43,0,-.43].forEach((y,index)=>{const lampMat=new THREE.MeshStandardMaterial({color:index===0?0xff2424:index===1?0xffc52e:0x26d66b,emissive:0x000000,emissiveIntensity:1.8});const lamp=new THREE.Mesh(new THREE.SphereGeometry(.145,16,12),lampMat);lamp.position.set(face*.85,3.55+y,.205);g.add(lamp);lamps.push(lampMat);});
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return lamps;
+}
+const trafficSignals=[trafficSignal(-5,13.05,1),trafficSignal(5,20.95,-1)];
+// Üniformalı trafik polisi: ortak iki kollu karakter iskeleti, rozet ve telsiz.
+const police=person(-7,12.9,0x183d68,0x172b42);
+police.group.rotation.y=Math.PI/2;
+const policeVest=new THREE.Mesh(new THREE.BoxGeometry(.57,.66,.035),mat(0x244e70));policeVest.position.set(0,1.31,.29);police.group.add(policeVest);
+const badge=new THREE.Mesh(new THREE.CircleGeometry(.075,16),mat(0xe5c35e));badge.position.set(-.19,1.48,.315);police.group.add(badge);
+const belt=new THREE.Mesh(new THREE.BoxGeometry(.62,.09,.36),mat(0x1d252b));belt.position.y=.96;police.group.add(belt);
+const radio=new THREE.Mesh(new THREE.BoxGeometry(.12,.2,.07),mat(0x20282d));radio.position.set(.27,1.15,.24);police.group.add(radio);
+police.group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+
 // Şantiye: temel, iskele, kat döşemeleri ve kule vinç.
 const site=new THREE.Group();site.position.set(-19,0,14);town.add(site);
 const concrete=mat(0x9a9b96),steelFrame=mat(0x48565b),safety=mat(0xe5a33b);
@@ -467,6 +487,8 @@ camera.position.set(3.1,3.3,5.0);camera.lookAt(0,1,0);renderer.render(scene,came
 let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));const inputX=(move.d?1:0)-(move.a?1:0),inputZ=(move.s?1:0)-(move.w?1:0);const moving=Math.hypot(inputX,inputZ)>.01;if(drivingTractor){const throttle=(move.w?1:0)-(move.s?1:0);tractorSteer+=(inputX-tractorSteer)*Math.min(1,dt*5);if(Math.abs(throttle)>.01){tractor.group.rotation.y-=tractorSteer*dt*1.35;const speed=throttle*5.2;tractor.group.position.x+=Math.sin(tractor.group.rotation.y)*speed*dt;tractor.group.position.z+=Math.cos(tractor.group.rotation.y)*speed*dt;tractor.wheels.forEach(w=>w.rotation.z+=speed*dt*1.4);}}else if(moving){const len=Math.hypot(inputX,inputZ),dx=inputX/len,dz=inputZ/len;const nx=player.position.x+dx*4.2*dt,nz=player.position.z+dz*4.2*dt;const blocked=[{x:10,z:-9,rx:3.1,rz:2.7},{x:-12,z:-14,rx:3.1,rz:2.7},{x:-8,z:1,rx:3,rz:2.5},{x:-17,z:-5,rx:3,rz:2.5}].some(b=>Math.abs(nx-b.x)<b.rx&&Math.abs(nz-b.z)<b.rz);if(!blocked){player.position.x=nx;player.position.z=nz;}player.rotation.y=Math.atan2(dx,dz);}if(moving&&!drivingTractor){const gait=clock.elapsedTime*8.5;playerRig.legPivots.forEach((p,i)=>p.rotation.x=Math.sin(gait+i*Math.PI)*.48);playerRig.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(gait+i*Math.PI+Math.PI)*.32);player.position.y=Math.abs(Math.sin(gait*2))*.045;}else{playerRig.legPivots.forEach(p=>p.rotation.x=0);playerRig.armPivots.forEach(p=>p.rotation.x=0);player.position.y=0;}if(playerMotion){const {idleAction,walkAction}=playerMotion;if(walkAction&&moving&&!drivingTractor){if(idleAction&&idleAction.isRunning())idleAction.fadeOut(.12);if(!walkAction.isRunning())walkAction.reset().fadeIn(.12).play();}else if(walkAction&&walkAction.isRunning()){walkAction.fadeOut(.12);if(idleAction)idleAction.reset().fadeIn(.12).play();else walkAction.stop();}}
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
+const trafficPhase=t%12;
+trafficSignals.forEach(lamps=>{lamps[0].emissive.setHex(trafficPhase<5?0xff1717:0x000000);lamps[1].emissive.setHex(trafficPhase>=5&&trafficPhase<6?0xffb900:0x000000);lamps[2].emissive.setHex(trafficPhase>=6?0x16e45b:0x000000);});
 if(drivingTractor)farmer.group.visible=false;else farmer.group.visible=true;
 if(cropRegrowAt&&performance.now()>=cropRegrowAt){cropPlants.forEach(c=>c.visible=true);cropRegrowAt=0;}
 
