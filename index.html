@@ -454,6 +454,50 @@ townBuilding(32,47,9,12,7,0xb7c7c8,0x4e6068);
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
 
+// Şehrin kuzey kıyısında kıvrılarak akan geniş nehir, kıyı şeridi ve taş köprü.
+const riverGroup=new THREE.Group();town.add(riverGroup);
+const riverCurve=z=>58+Math.sin(z*.075)*2.1+Math.sin(z*.19)*.55;
+const riverSegments=100,riverVertices=[],riverIndices=[],riverUvs=[];
+for(let i=0;i<=riverSegments;i++){
+ const x=-48+i*(96/riverSegments),center=riverCurve(x);
+ riverVertices.push(x,.015,center-5.2,x,.015,center+5.2);
+ riverUvs.push(i/riverSegments,0,i/riverSegments,1);
+ if(i<riverSegments){const a=i*2;riverIndices.push(a,a+1,a+2,a+1,a+3,a+2);}
+}
+const riverGeo=new THREE.BufferGeometry();riverGeo.setAttribute("position",new THREE.Float32BufferAttribute(riverVertices,3));riverGeo.setAttribute("uv",new THREE.Float32BufferAttribute(riverUvs,2));riverGeo.setIndex(riverIndices);riverGeo.computeVertexNormals();
+const waterMat=new THREE.MeshPhysicalMaterial({color:0x267f9b,roughness:.19,metalness:.18,clearcoat:.9,clearcoatRoughness:.12,transparent:true,opacity:.94});
+const riverWater=new THREE.Mesh(riverGeo,waterMat);riverWater.receiveShadow=true;riverGroup.add(riverWater);
+const bankMat=mat(0x9caa83),stoneMat=mat(0x777d79),foamMat=new THREE.MeshBasicMaterial({color:0xb9e5e5,transparent:true,opacity:.36});
+for(const side of [-1,1]){
+ const bankGeo=new THREE.BufferGeometry(),v=[];
+ for(let i=0;i<=riverSegments;i++){const x=-48+i*(96/riverSegments),c=riverCurve(x),edge=c+side*5.35,outer=c+side*7.0;v.push(x,.02,edge,x,.08,outer);}
+ bankGeo.setAttribute("position",new THREE.Float32BufferAttribute(v,3));const idx=[];for(let i=0;i<riverSegments;i++){let a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}bankGeo.setIndex(idx);bankGeo.computeVertexNormals();
+ const bank=new THREE.Mesh(bankGeo,new THREE.MeshStandardMaterial({color:0x9b9a79,roughness:1,side:THREE.DoubleSide}));riverGroup.add(bank);
+ for(let j=0;j<16;j++){const x=-44+j*5.7,c=riverCurve(x);const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+(j%3)*.12,1),stoneMat);rock.position.set(x,.12,c+side*(5.5+(j%2)*.55));rock.scale.y=.55;rock.castShadow=true;riverGroup.add(rock);}
+}
+const rippleLines=[];
+for(let i=0;i<18;i++){const line=new THREE.Mesh(new THREE.TorusGeometry(.55+(i%4)*.18,.018,5,24),foamMat);line.rotation.x=Math.PI/2;line.position.set(-42+i*4.8,.045,riverCurve(-42+i*4.8)+(i%2?1.2:-1.3));line.scale.set(1.8,.55,1);riverGroup.add(line);rippleLines.push(line);}
+function riverBoat(x,z,kind=0){
+ const g=new THREE.Group();g.position.set(x,.08,z);riverGroup.add(g);
+ const hullMat=mat(kind?0x193e50:0x8a4d2e),deckMat=mat(kind?0xd7d6c7:0xeee0c5),glass=new THREE.MeshStandardMaterial({color:0x8fcbd7,roughness:.16,metalness:.18});
+ const hull=new THREE.Mesh(new THREE.CapsuleGeometry(.62,2.6,5,12),hullMat);hull.rotation.z=Math.PI/2;hull.scale.set(1,.55,.72);hull.position.y=.2;g.add(hull);
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(2.9,.12,1.08),deckMat);deck.position.y=.48;g.add(deck);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.05,.62,.82),kind?glass:mat(0xf0eee3));cabin.position.set(-.15,.83,0);g.add(cabin);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.2,.1,.98),mat(kind?0x1c3440:0x9b2924));roof.position.set(-.15,1.19,0);g.add(roof);
+ const bow=new THREE.Mesh(new THREE.ConeGeometry(.43,.85,4),deckMat);bow.rotation.z=-Math.PI/2;bow.position.set(1.5,.48,0);g.add(bow);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,1.1,8),mat(0x51412e));mast.position.set(.85,1.1,0);g.add(mast);
+ const sail=new THREE.Mesh(new THREE.PlaneGeometry(.62,.72),new THREE.MeshStandardMaterial({color:kind?0xf0eee0:0xe7d6ad,side:THREE.DoubleSide,roughness:.9}));sail.position.set(.72,1.12,.035);g.add(sail);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return g;
+}
+const riverBoats=[riverBoat(-28,riverCurve(-28)-1.3,0),riverBoat(1,riverCurve(1)+1.7,1),riverBoat(29,riverCurve(29)-1.2,0)];
+riverBoats.forEach((b,i)=>b.userData.river={originX:b.position.x,phase:i*2.1,speed:i===1?1.05:.72});
+const bridge=new THREE.Group();bridge.position.set(0,0,58);riverGroup.add(bridge);
+const bridgeDeck=new THREE.Mesh(new THREE.BoxGeometry(9,.55,15),mat(0x777d7e));bridgeDeck.position.y=1.05;bridge.add(bridgeDeck);
+const bridgeRoad=new THREE.Mesh(new THREE.BoxGeometry(7,.08,14),asphalt);bridgeRoad.position.y=1.35;bridge.add(bridgeRoad);
+for(const side of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.22,.72,14),stoneMat);rail.position.set(side*4.25,1.75,0);bridge.add(rail);for(let z=-6;z<=6;z+=3){const post=new THREE.Mesh(new THREE.BoxGeometry(.32,1.05,.32),stoneMat);post.position.set(side*4.25,1.8,z);bridge.add(post);}}
+for(let x=-3;x<=3;x+=3){const pier=new THREE.Mesh(new THREE.BoxGeometry(.65,2.3,.65),stoneMat);pier.position.set(x,-.05,0);bridge.add(pier);}
+bridge.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+
 // Trafik ışıkları: kavşak girişlerinde üç lambalı, çalışan sinyal grupları.
 function trafficSignal(x,z,face=1){
  const g=new THREE.Group();g.position.set(x,0,z);town.add(g);
@@ -557,6 +601,9 @@ herds.forEach(({a,speed,phase},i)=>{const u=a.userData;if(!u.roam){u.roam={tx:a.
  if(u.legs)u.legs.forEach((leg,j)=>leg.rotation.x=walking?Math.sin(t*8+j*Math.PI*.5+i)*.34:0);if(u.headPivot){u.headPivot.rotation.z=state.mode==="graze"?.34:state.mode==="drink"?.52:Math.sin(t*.7+i)*.025;}if(u.tail)u.tail.rotation.x=Math.sin(t*1.8+i)*.16;});
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.42);worker.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.12);
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
+// Nehir tekneleri akıntı yönünde ilerler, hafifçe yalpalar ve su halkaları hareket eder.
+riverBoats.forEach(b=>{const r=b.userData.river;b.position.x=r.originX+Math.sin(t*.08+r.phase)*2.2+t*r.speed*.08;if(b.position.x>49)b.position.x=-49;b.position.y=.08+Math.sin(t*1.7+r.phase)*.045;b.rotation.z=Math.sin(t*.65+r.phase)*.018;b.rotation.y=Math.sin(t*.13+r.phase)*.035;});
+rippleLines.forEach((line,i)=>{line.position.x=-48+((i*7.3+t*.42)%96);line.position.z=riverCurve(line.position.x)+(i%2?1.2:-1.3);line.material.opacity=.2+.16*Math.sin(t*2+i);});
 // Cadde trafiği ve kaldırımlarda yürüyen yayalar.
 streetCars.forEach((car,i)=>{const direction=i===0?1:-1;const nextX=car.group.position.x+direction*dt*2.5;const blockedByPedestrian=pedestrians.some(p=>Math.abs(p.group.position.x-nextX)<1.8&&Math.abs(p.group.position.z-17)<1.7);const blockedByPlayer=!drivingTractor&&Math.abs(player.position.x-nextX)<1.8&&Math.abs(player.position.z-17)<1.7;if(!blockedByPedestrian&&!blockedByPlayer)car.group.position.x=nextX;if(car.group.position.x>27)car.group.position.x=-27;if(car.group.position.x< -27)car.group.position.x=27;car.wheelPivots.forEach(w=>w.rotation.z+=dt*5);});
 pedestrians.forEach((p,i)=>{const st=p.group.userData.streetWalk;const dir=i%2===0?1:-1;p.group.position.x=st.originX+Math.sin(t*.32+st.phase)*3.1;p.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2;const gait=t*3.8+st.phase;p.legPivots.forEach((leg,j)=>leg.rotation.x=Math.sin(gait+j*Math.PI)*.28);p.armPivots.forEach((arm,j)=>arm.rotation.x=Math.sin(gait+j*Math.PI+Math.PI)*.2);});
