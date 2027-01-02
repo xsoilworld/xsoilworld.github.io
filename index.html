@@ -255,7 +255,7 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
   const root=gltf.scene;root.position.set(0,0,0);root.scale.setScalar(scale);
   if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  fallback.traverse(o=>{if(o.isMesh)o.visible=false;});fallback.add(root);modelLoadState.ok++;updateModelNotice();
+  if(label==="Traktör"){root.visible=false;}else{fallback.traverse(o=>{if(o.isMesh)o.visible=false;});}fallback.add(root);modelLoadState.ok++;updateModelNotice();
   if(gltf.animations&&gltf.animations.length){
    const mixer=new THREE.AnimationMixer(root);
    const idleClip=gltf.animations.find(c=>/idle|stand|breath/i.test(c.name));
