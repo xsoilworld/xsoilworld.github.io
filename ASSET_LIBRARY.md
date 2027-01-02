@@ -888,3 +888,22 @@ This research batch broadens the intended world beyond the city/farm starter sce
 
 ### Next-stage acquisition / validation gate
 The next GitHub Actions acquisition batch is designed to add industry machinery, logistics, road/rail/sea/air transport, trees, market goods and profession models into public/assets/new-world/. The expanded manifest records source, publisher licence declaration, bytes and GLB header checks. A GLB header check is only a first filter: all acquired models still require glTF structural parsing, mesh/material/texture/animation inventory, browser preview, and Android visual/performance tests before final game integration.
+
+
+### X acquisition batch stored and structurally parsed — 2027-01-02
+
+A second acquisition workflow downloaded and committed 20 additional CC0-listed GLBs into public/assets/new-world/:
+
+- Mining/construction: excavator, bulldozer, forklift.
+- Factory/port logistics: container crane, conveyor belt.
+- Road freight: delivery van, semi-truck.
+- Rail/sea/air: bullet train, cargo ship, airliner.
+- Nature: pine tree, palm tree.
+- Market inventory: green apple, milk carton, honey jar, strawberry jam.
+- Professions: mechanic, doctor, construction worker, farmer.
+
+The first 15 city/farm assets plus these 20 new assets give 35 newly acquired GLBs in public/assets/new-world/. The older 13-model pilot remains in its separate public/assets/models/ folder and is not included in the new-scene asset directory.
+
+Acquisition workflow: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277688110 (success). Expanded manifest: public/assets/new-world/expanded-manifest.json. The validation workflow now parses both asset folders using glTF-Transform with Khronos extensions and meshopt registered: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53277751456 (success). Result: 48 GLB files parsed, zero parser failures; this count includes the 13 legacy pilot GLBs and 35 new-world GLBs.
+
+This validates GLB structure, scenes and mesh data only. It does not prove that every model looks correct in the live scene, that all textures render as intended, that characters animate, or that Android frame rate/memory are acceptable. The expanded assets are stored for the single planned integration pass; they have not all been placed into the live game scene yet.
