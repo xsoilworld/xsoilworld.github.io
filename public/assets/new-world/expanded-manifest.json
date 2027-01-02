@@ -1,0 +1,182 @@
+[
+  {
+    "file": "excavator.glb",
+    "category": "mining and construction",
+    "source": "https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction",
+    "license": "CC0 1.0",
+    "bytes": 2159532,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "bulldozer.glb",
+    "category": "mining and construction",
+    "source": "https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction",
+    "license": "CC0 1.0",
+    "bytes": 2891256,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "forklift.glb",
+    "category": "warehouse",
+    "source": "https://mint.gg/free-3d-models/collection/heavy-machinery-and-construction",
+    "license": "CC0 1.0",
+    "bytes": 1902920,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "port-crane.glb",
+    "category": "port and logistics",
+    "source": "https://mint.gg/free-3d-models/style/realistic/construction",
+    "license": "CC0 1.0",
+    "bytes": 2742944,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "conveyor.glb",
+    "category": "factory production",
+    "source": "https://mint.gg/free-3d-models/style/realistic/construction",
+    "license": "CC0 1.0",
+    "bytes": 2543300,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "delivery-van.glb",
+    "category": "city logistics",
+    "source": "https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1778440,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "semi-truck.glb",
+    "category": "freight transport",
+    "source": "https://mint.gg/free-3d-models/collection/trucks-vans-and-commercial-vehicles/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1589712,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "bullet-train.glb",
+    "category": "rail transport",
+    "source": "https://mint.gg/free-3d-models/collection/trains-locomotives-and-transit/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1436224,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "cargo-ship.glb",
+    "category": "sea transport",
+    "source": "https://mint.gg/free-3d-models/collection/boats-ships-and-watercraft/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2161260,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "airplane.glb",
+    "category": "air transport",
+    "source": "https://3dassets.dev/packs/transport-collection-hd",
+    "license": "CC0 1.0",
+    "bytes": 1905508,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "pine-tree.glb",
+    "category": "nature",
+    "source": "https://mint.gg/free-3d-tree-models",
+    "license": "CC0 1.0",
+    "bytes": 2772072,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "palm-tree.glb",
+    "category": "nature",
+    "source": "https://mint.gg/free-3d-tree-models",
+    "license": "CC0 1.0",
+    "bytes": 3438356,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "green-apple.glb",
+    "category": "market goods",
+    "source": "https://mint.gg/free-3d-models/style/realistic/food",
+    "license": "CC0 1.0",
+    "bytes": 1072136,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "milk-carton.glb",
+    "category": "market goods",
+    "source": "https://mint.gg/free-3d-models/collection/grocery-and-supermarket-items/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1161064,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "honey-jar.glb",
+    "category": "market goods",
+    "source": "https://mint.gg/free-3d-models/style/realistic/food",
+    "license": "CC0 1.0",
+    "bytes": 1365316,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "strawberry-jam.glb",
+    "category": "market goods",
+    "source": "https://mint.gg/free-3d-models/style/realistic/food",
+    "license": "CC0 1.0",
+    "bytes": 2378760,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "mechanic.glb",
+    "category": "profession character",
+    "source": "https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1382020,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "doctor.glb",
+    "category": "profession character",
+    "source": "https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1493104,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "construction-worker.glb",
+    "category": "profession character",
+    "source": "https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic",
+    "license": "CC0 1.0",
+    "bytes": 2231244,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  },
+  {
+    "file": "farmer.glb",
+    "category": "profession character",
+    "source": "https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic",
+    "license": "CC0 1.0",
+    "bytes": 1769216,
+    "validation": "GLB v2 header and byte length passed",
+    "runtime_validation": "pending structural and browser rendering"
+  }
+]
