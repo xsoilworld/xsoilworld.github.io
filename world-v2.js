@@ -70,6 +70,26 @@ for(let row=0;row<7;row++)for(let col=0;col<11;col++){
 }
 const loader=new GLTFLoader();
 const loaded=[];
+const modernBuildingURL="https://mint.gg/free-3d-models/download/modern-commercial-building.glb";
+const modernBuildingSlots=[[-78,94,0],[-50,137,Math.PI/2],[49,95,0],[77,160,Math.PI/2],[5,181,0]];
+loader.load(modernBuildingURL,gltf=>{
+ const source=gltf.scene;
+ const rawBounds=new THREE.Box3().setFromObject(source);
+ const rawHeight=rawBounds.getSize(new THREE.Vector3()).y;
+ const scale=16/Math.max(rawHeight,.001);
+ modernBuildingSlots.forEach(([x,z,rotation],index)=>{
+  const model=source.clone(true);
+  model.scale.setScalar(scale);
+  model.rotation.y=rotation;
+  const bounds=new THREE.Box3().setFromObject(model);
+  model.position.set(x,-bounds.min.y,z);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  scene.add(model);
+ });
+ loaded.push("Modern CC0 buildings × "+modernBuildingSlots.length);
+ statusTag.textContent="XSOIL WORLD • MODERN 3D BİNALAR YÜKLENDİ";
+},undefined,error=>{console.error("Modern building GLB failed",error);statusTag.textContent="XSOIL WORLD • MODERN BİNALAR YÜKLENEMEDİ";});
+
 function loadModel(url,pos,scale,label){
  loader.load(url,g=>{
   const root=g.scene;const b=new THREE.Box3().setFromObject(root);const size=b.getSize(new THREE.Vector3());root.scale.setScalar(scale/Math.max(size.x,size.y,size.z));const fit=new THREE.Box3().setFromObject(root);root.position.y-=fit.min.y;root.position.add(new THREE.Vector3(...pos));
