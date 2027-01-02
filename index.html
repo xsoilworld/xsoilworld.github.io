@@ -304,7 +304,11 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
   const root=gltf.scene;root.position.set(0,0,0);root.scale.setScalar(scale);
   if(targetHeight>0){const bounds=new THREE.Box3().setFromObject(root);const size=bounds.getSize(new THREE.Vector3());if(size.y>0)root.scale.multiplyScalar(targetHeight/size.y);const fitted=new THREE.Box3().setFromObject(root);root.position.y-=fitted.min.y;}
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  if(["Kontrol edilen oyuncu","Traktör","Süt ineği","Koyun","Domuz"].includes(label)){root.visible=false;}else{fallback.traverse(o=>{if(o.isMesh)o.visible=false;});}if(label==="Traktör"){const bounds=new THREE.Box3().setFromObject(root);const center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;}fallback.add(root);modelLoadState.ok++;updateModelNotice();
+  // Use the downloaded GLB asset as the visible model; hide the procedural placeholder.
+  fallback.traverse(o=>{if(o.isMesh)o.visible=false;});
+  root.visible=true;
+  if(label==="Traktör"){const bounds=new THREE.Box3().setFromObject(root);const center=bounds.getCenter(new THREE.Vector3());root.position.x-=center.x;root.position.z-=center.z;root.position.y-=bounds.min.y;}
+  fallback.add(root);modelLoadState.ok++;updateModelNotice();
   if(gltf.animations&&gltf.animations.length){
    const mixer=new THREE.AnimationMixer(root);
    const idleClip=gltf.animations.find(c=>/idle|stand|breath/i.test(c.name));
