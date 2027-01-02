@@ -98,39 +98,36 @@ render();
 // Three.js 3D scene
 const host=$("world"),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8dc);scene.fog=new THREE.Fog(0x9bc8dc,28,75);
 const camera=new THREE.PerspectiveCamera(58,host.clientWidth/host.clientHeight,.1,120);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xeaf7ff,0x536c45,2));
-const sun=new THREE.DirectionalLight(0xfff1d2,2.4);sun.position.set(-12,22,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeaf7ff,0x536c45,1.65));
+const ambient=new THREE.AmbientLight(0xffffff,.28);scene.add(ambient);
+const sun=new THREE.DirectionalLight(0xfff1d2,3.1);sun.position.set(-18,28,16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.bias=-.00018;sun.shadow.normalBias=.025;scene.add(sun);
 function mat(c,rough=.9){return new THREE.MeshStandardMaterial({color:c,roughness:rough})}
 function box(w,h,d,c,x,y,z){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
-let ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100,40,40),mat(0x659b59));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// Procedural high-resolution grass and soil textures: no external image dependency.
+function makeTexture(base,strokes,count,roughness=.96){
+ const cv=document.createElement("canvas");cv.width=cv.height=512;const ctx=cv.getContext("2d");ctx.fillStyle=base;ctx.fillRect(0,0,512,512);
+ for(let i=0;i<count;i++){ctx.globalAlpha=.12+Math.random()*.25;ctx.strokeStyle=strokes[i%strokes.length];ctx.lineWidth=.5+Math.random()*2;ctx.beginPath();let x=Math.random()*512,y=Math.random()*512;ctx.moveTo(x,y);ctx.lineTo(x+(Math.random()-.5)*22,y+(Math.random()-.5)*22);ctx.stroke()}
+ ctx.globalAlpha=1;const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(9,9);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return new THREE.MeshStandardMaterial({map:t,roughness});
+}
+const grassMat=makeTexture("#648b4b",["#355f38","#91aa60","#b3b86a","#4a743e"],950);
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100,80,80),grassMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// Soft circular ground shadows beneath important buildings and animals.
+function shadowDisc(x,z,rx,rz){const m=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:0x1b2b20,transparent:true,opacity:.13,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);m.scale.set(rx,rz,1);scene.add(m)}
+shadowDisc(10,-9,5,4);shadowDisc(-12,-14,5,4);shadowDisc(-8,1,5,4);shadowDisc(17,10,10,8);
 // rolling low-poly hills
 for(let i=0;i<16;i++){let m=new THREE.Mesh(new THREE.ConeGeometry(5+Math.random()*5,3+Math.random()*4,7),mat(i%2?0x709e62:0x7aaa69));m.position.set((Math.random()-.5)*75,-1.2,(Math.random()-.5)*75);m.scale.y=.55;scene.add(m)}
 // path
-let path=new THREE.Mesh(new THREE.PlaneGeometry(7,65),mat(0xc5ad7c));path.rotation.x=-Math.PI/2;path.position.set(0,.025,-5);scene.add(path);
+const pathMat=makeTexture("#b99c6b",["#8d714b","#d5bf8b","#a58758"],480);pathMat.map.repeat.set(2,12);let path=new THREE.Mesh(new THREE.PlaneGeometry(7,65),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.026,-5);path.receiveShadow=true;scene.add(path);
 function tree(x,z){let g=new THREE.Group();let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.6,7),mat(0x76502f));trunk.position.y=.8;g.add(trunk);let crown=new THREE.Mesh(new THREE.ConeGeometry(1.15,2.6,7),mat(0x2f7548));crown.position.y=2.5;g.add(crown);g.position.set(x,0,z);g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g)}
 for(let i=0;i<32;i++){let x=(Math.random()-.5)*48,z=(Math.random()-.5)*48;if(Math.abs(x)>6||Math.abs(z)>8)tree(x,z)}
 function house(x,z){box(5,3.1,4,0xd9c39b,x,1.55,z);let roof=new THREE.Mesh(new THREE.ConeGeometry(3.7,2,4),mat(0x874b37));roof.rotation.y=Math.PI/4;roof.position.set(x,4,z);roof.scale.set(1,.7,.8);scene.add(roof);box(.9,1.8,.12,0x563b2c,x,0.9,z+2.06);box(.8,.8,.1,0x7bc7d8,x-1.4,1.9,z+2.06);box(.8,.8,.1,0x7bc7d8,x+1.4,1.9,z+2.06)}
 house(10,-9);house(-12,-14);
 for(let i=0;i<5;i++){box(.14,.75,.14,0x76502f,-8+i*2,.38,8);box(.14,.75,.14,0x76502f,-8+i*2,.38,-8)}
-for(let i=0;i<4;i++){let crop=box(.65,.55,.65,0x75b84f,-5+i*1.6,.28,3);crop.rotation.y=.4}
+for(let row=0;row<6;row++)for(let col=0;col<13;col++){const x=-6+col*.95,z=2+row*.72;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,.7,7),mat(0x4e8d39));stem.position.set(x,.38,z);scene.add(stem);for(let side of [-1,1]){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.55,7),mat(side===1?0x8fba4e:0x659d3e));leaf.position.set(x+side*.12,.55,z);leaf.rotation.z=side*.6;scene.add(leaf)}}
 let barn=box(5,2.7,4,0xa95d42,-8,1.35,1);let barnroof=new THREE.Mesh(new THREE.ConeGeometry(3.6,1.8,4),mat(0x653b30));barnroof.rotation.y=Math.PI/4;barnroof.position.set(-8,3.5,1);scene.add(barnroof);
 let player=new THREE.Group();let body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,4,8),mat(0x287a60));body.position.y=1.25;player.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),mat(0xe4b18a));head.position.y=2.05;player.add(head);let hat=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.12,12),mat(0xe0b85e));hat.position.y=2.35;player.add(hat);player.position.set(0,0,0);scene.add(player);
 
-/* CC0 GAME ASSETS — gerçek GLB modelleri; eski sahne yedek olarak korunur. */
-const gltfLoader=new GLTFLoader();
-const realAssets=[];
-function loadCC0(url,name,pos,scale,rotate=0){
- gltfLoader.load(url,g=>{
-  const model=g.scene;model.position.set(pos[0],pos[1],pos[2]);model.scale.setScalar(scale);model.rotation.y=rotate;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-  scene.add(model);realAssets.push(model);
-  const badge=document.querySelector(".worldtag");if(badge)badge.textContent="GERÇEK 3D MODEL: "+name;
- },undefined,e=>console.warn("CC0 model yüklenemedi: "+name,e));
-}
-loadCC0("https://tevy.dev/models/farm-tractor/v1/lod2.glb","TRAKTÖR",[8,0,8],1.25,Math.PI/2);
-loadCC0("https://www.innerscene.com/api/library/low-poly-farm-cow-adddc92a/download","İNEK",[5,0,-3],1.4,Math.PI/2);
-loadCC0("https://www.innerscene.com/api/library/low-poly-character-worker-male-t-pose-rigged-42e268c8/download","İNŞAAT İŞÇİSİ",[-8,0,-5],1.0,Math.PI);
 
 let move={};
 // Telefonda ekrana dokunup sürükleyerek karakteri doğrudan hareket ettir.
@@ -218,61 +215,6 @@ car.group.position.x=24+Math.sin(t*.22)*2.8;car.group.position.z=-12+Math.cos(t*
 player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));realAssets.forEach((m,i)=>{if(i===0){m.position.x=8+Math.sin(Date.now()*.00025)*2.2;m.position.z=8+Math.cos(Date.now()*.00025)*1.4;}});let target=new THREE.Vector3(player.position.x+7,6,player.position.z+10);camera.position.lerp(target,.08);camera.lookAt(player.position.x,1,player.position.z);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
-// External module loader reads these only after the classic Three.js scene is ready.
-window.XSOIL_SCENE = scene;
-window.XSOIL_CAMERA = camera;
-window.XSOIL_PLAYER = player;
 </script>
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
-(async()=>{
- const waitForScene=()=>new Promise(resolve=>{
-  const check=()=>window.XSOIL_SCENE?resolve():setTimeout(check,100);
-  check();
- });
- await waitForScene();
- const scene=window.XSOIL_SCENE, loader=new GLTFLoader();
- const badge=document.querySelector(".worldtag");
- const status=document.querySelector("#sceneStatus") || badge;
- const models=[];
- function add(url,label,pos,scale,rotation=0){
-  return new Promise(resolve=>{
-   loader.load(url,gltf=>{
-    const root=gltf.scene;
-    root.position.set(pos[0],pos[1],pos[2]);root.scale.setScalar(scale);root.rotation.y=rotation;
-    root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.needsUpdate=true;}}});
-    scene.add(root);models.push({root,label,baseX:pos[0],baseZ:pos[2]});
-    if(status)status.textContent="GERÇEK DOKULU MODEL • "+label+" YÜKLENDİ";
-    resolve(root);
-   },undefined,error=>{
-    console.error("XSOIL asset failed:",label,error);
-    if(status)status.textContent=label+" modeli yüklenemedi; mevcut sahne korunuyor.";
-    resolve(null);
-   });
-  });
- }
- // CC0 models: embedded PBR textures, approximately 19k triangles each.
- const tractor=await add("https://mint.gg/free-3d-models/download/green-farm-tractor.glb","YEŞİL TRAKTÖR",[7,0,7],2.0,0);
- const cow=await add("https://mint.gg/free-3d-models/download/dairy-cow.glb","SİYAH-BEYAZ SÜT İNEĞİ",[9,0,-3],1.0,Math.PI/2);
- // Keep the detailed tractor in motion along the farm lane.
- if(tractor){
-  const wheels=[];
-  tractor.traverse(o=>{if(o.isMesh && /wheel|tire|tyre/i.test(o.name))wheels.push(o)});
-  const start=performance.now();
-  function moveTractor(now){
-   const t=(now-start)/1000;
-   tractor.position.x=7+Math.sin(t*.18)*2.4;
-   tractor.position.z=7+Math.cos(t*.18)*1.2;
-   wheels.forEach(w=>w.rotation.x+=.025);
-   requestAnimationFrame(moveTractor);
-  }
-  requestAnimationFrame(moveTractor);
- }
- // A few cows use the same real textured model; small spacing keeps them distinct.
- if(cow){
-  const cow2=cow.clone(true);cow2.position.set(11,0,-4);cow2.scale.multiplyScalar(.92);cow2.rotation.y=Math.PI/2+.35;scene.add(cow2);
- }
-})();
-</script>
+
 </body></html>
