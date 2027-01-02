@@ -370,3 +370,63 @@ This pass adds independent libraries beyond the previously researched Mint/Grab3
 ### L.6 Current storage and work boundary
 
 This update is a research catalogue update only. It does not modify index.html or world-v2.js. The external binary files have not yet been mirrored into the GitHub repository. The next actual storage milestone is a batch of selected GLBs downloaded from their real download controls, validated by GLB header and GLTFLoader parse, then committed to a dedicated asset store. Do not represent source URLs as stored files.
+
+
+## M. Expanded research pass — 2 January 2027
+
+This pass adds separately checked model candidates and clearly separates high-realism assets from stylised/low-poly options. These are source records, not downloaded binaries. The licence statements below are the publishers' published claims and must be checked again against each exact download before release.
+
+### M.1 Realistic animated farm animals — priority candidates
+
+| Asset | Published technical facts | Licence / availability | Fit and caveat |
+|---|---|---|---|
+| Tevy Dairy Cow v2 | 24,480 tris; 2.0 MB LOD0 GLB; 3 LODs; idle, graze, trot, walk; 0.75 × 1.5 × 2.52 m | CC0 1.0; pinned GLB: https://tevy.dev/models/dairy-cow/v2/lod0.glb | Strong first animated dairy-cow candidate; test udder/teat details, animation deformation and mobile load. Source: https://tevy.dev/models/dairy-cow |
+| Tevy Sheep | 20,000 tris; 1.8 MB LOD0; 3 LODs; idle, graze, trot, walk; 0.5 × 0.85 × 1.21 m | CC0 1.0; https://tevy.dev/models/sheep | Good grazing flock candidate; verify texture detail and scale in viewer. |
+| Tevy Pig | 16,000 tris; 1.7 MB LOD0; 3 LODs; idle, root, walk; 0.54 × 0.77 × 1.79 m | CC0 1.0; pinned GLB: https://tevy.dev/models/pig/v1/lod0.glb | Candidate for pig farm; no eat/sleep clip listed, so do not assume one. Source: https://tevy.dev/models/pig |
+| Vinish premium farm animals and pets | 10 models; 36,840–55,622 tris; 6.0–10.4 MB each; skeletons and clips for walk, run, eat, sleep, play/call; includes horse, cow, sheep, goat, pig, dog, cat, rabbit, rooster, duck | CC BY 4.0; no login; credit required: https://vinish.dev/free-3d-models/premium-farm-animals-and-pets | More animation-rich alternative; compare appearance against Tevy/Mint and record creator credit in game. |
+| Grab3D Holstein Cow | 385,450 tris; 4K textures; high-detail and lighter tier; static pose, no rig | CC0 1.0; download without login: https://grab3d.com/models/animals/cow/ | Very detailed static close-up/showcase cow, but not suitable for moving herd until separately rigged. |
+| Mint realistic livestock catalogue | 97 realistic models among 116; approx. 18,358–19,992 tris; GLB; examples include goats, chickens, cattle and horses | Publisher states CC0 1.0: https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic | Large variety for static props/variety; individual entries must be checked for rig/animation (do not infer animation from collection). |
+
+### M.2 Realistic people and profession NPC candidates
+
+| Asset | Published technical facts | Licence / availability | Fit and caveat |
+|---|---|---|---|
+| Grab3D Man in T-Shirt and Jeans | 371,758 tris high detail; 4K PBR; 185,879-tri light tier; separate rigged version with walk/run; 1.78 m | CC0 1.0; https://grab3d.com/models/characters/man-in-t-shirt/?anim=walk | Strong realistic base NPC; rigged version and mobile tier should be downloaded and tested separately. |
+| Grab3D Man Base Mesh | 262,348 tris high detail / 131,173 light; 4K / 1K; separate walk/run rigged version; 1.80 m | CC0 1.0; https://grab3d.com/models/characters/man-base-character/ | Good reusable base if clothing/identity variety can be added without duplicating identical-looking NPCs. |
+| Grab3D Construction Worker | 686,640 tris high detail / 343,320 light; 4K PBR; separate walk/run rigged version; 1.82 m | CC0 1.0; https://grab3d.com/models/characters/construction-worker/ | Profession-specific builder NPC; large download, use LOD/mobile variant and profile performance. |
+| Grab3D Mechanic | 600,488 tris high detail / 300,244 light; 4K PBR; separate walk/run rigged version; 1.80 m | CC0 1.0; https://grab3d.com/models/characters/mechanic/ | Mechanic/workshop role candidate; rigged version must be confirmed. |
+| Grab3D Fisherman | 741,146 tris high detail / 370,573 light; 4K PBR; separate walk/run rigged version; 1.76 m | CC0 1.0; https://grab3d.com/models/characters/fisherman/ | Useful waterfront/fishing profession; heavy geometry, require LOD. |
+| Tevy Casual Walker | 27,997 tris LOD0; 1.7 MB; 3 LODs; 56-bone rig; idle, walk, wave, look-around | CC0 1.0; pinned GLB: https://tevy.dev/models/casual-walker/v1/lod0.glb | Excellent mobile-performance candidate and animation baseline; appearance less photorealistic than high-detail Grab3D. |
+| Innerscene Sam walk | 20 MB GLB; skinned character and rig; 2-second looping walk at 30 fps; CC0 | CC0; https://www.innerscene.com/tools/library/3d-parts/relaxed-walk-sam-3d-person-animated-732f1206 | Useful animation/rig test; high file size for a single walk clip and not mocap. |
+| Innerscene Sam run | 20 MB GLB; skinned character and rig; 1.333-second looping run at 30 fps; CC0 | CC0; https://www.innerscene.com/tools/library/3d-parts/run-sam-3d-person-animated-fa008c06 | Matching run cycle for movement testing; large file, test retargeting and mobile loading. |
+
+### M.3 Realistic transport and waterfront candidates
+
+| Collection / model group | Published technical facts | Licence / availability | Fit and caveat |
+|---|---|---|---|
+| Mint realistic vehicles | 502 realistic models among 628; 5,238–19,998 tris; GLB | Publisher states CC0 1.0: https://mint.gg/free-3d-models/collection/vehicles-cars-and-transport/realistic | Broad car and transport source; each model's wheels, steering pivots and moving parts must be inspected before vehicle simulation. |
+| Mint realistic two-wheeled vehicles | 41 realistic models among 50; 18,280–19,994 tris; includes Adventure Touring Motorcycle (18,762 tris, 2.2 MB) | Publisher states CC0 1.0: https://mint.gg/free-3d-models/collection/two-wheeled-vehicles/realistic | Candidate motorcycle/scooter source; static display model is not automatically rideable—check wheel nodes, steering and rider seating. |
+| Mint realistic boats and watercraft | 71 realistic models among 93; 18,492–19,988 tris; includes cargo ship and Center Console Fishing Boat (19,878 tris, 1.8 MB) | Publisher states CC0 1.0: https://mint.gg/free-3d-models/collection/ships-boats-and-watercraft/realistic | Good vessel selection for river/harbour; models are meshes, not complete buoyancy or navigation systems. |
+| Mint realistic modern architecture | 99 realistic models among 113; 18,270–19,994 tris; includes Modern Office Skyscraper (19,700 tris, 3.3 MB), Modern Office Building and Modern Gas Station | Publisher states CC0 1.0: https://mint.gg/free-3d-models/collection/modern-architecture/realistic | Suitable modular building source, but a large city needs many unique silhouettes, streetscape props and careful instancing/LOD. |
+
+### M.4 Explicit exclusions / non-matching quality
+
+- Chucky Assets PSX Farm Animals sample: animated chicken with walk/run/idle/peck/flap, but PS1-style geometry and 256 px atlas. Exclude from the requested realistic farm: https://chuckyassets.itch.io/psx-farm-animals-free-sample
+- EH98 Low Poly Farm Animals sample: animated pig/chicken, but only 836–870 tris, flat-shaded solid colours and no textures. Exclude: https://eh98.itch.io/low-poly-farm-animals-free-sample
+- Carve Meadowbrook animals: actual weighted rigs and authored clips, but explicitly low-poly; do not use in the realism-critical final farm unless the user later approves a stylised secondary area: https://www.getcarve.app/assets/collections/meadowbrook-farm-animals
+- Quaternius / blocky character packs / low-poly city kits: reject for the main world because style conflicts with the user's realism requirement.
+
+### M.5 Implementation and mobile acceptance gates
+
+1. Download the exact GLB (not just a preview) and retain the original publisher URL, licence text, creator name, and date checked.
+2. Validate GLB magic/header and parse with Three.js GLTFLoader; confirm embedded textures, material channels, mesh count, skeleton, animation names and bounding dimensions.
+3. Inspect all sides in a 3D viewer; collection-level claims do not prove that an individual item is animated or has wheel pivots.
+4. Benchmark on the target Android phone. Use LOD0 only for close hero assets; use LOD1/LOD2 for distance. Avoid loading dozens of 4K/20MB characters at once.
+5. For NPCs, use distinct profession models and clothing/appearance; do not simply recolour one primitive or repeat a single model visibly.
+6. For moving vehicles, separately validate wheel rotation, steering pivots, suspension if present, and a correctly seated rider. For boats, build separate water buoyancy/path-following logic.
+7. For the farm, place eggs and milk containers as separate visible/collectible gameplay objects; animal models alone do not provide egg laying or milk production.
+8. No asset is marked "integrated" until the exact binary is in the repository and has passed both import and in-game Android tests.
+
+### M.6 Storage status for this pass
+
+The research records and source links in section M are being saved into this repository file. No new GLB binary is claimed as downloaded or mirrored by this pass. This is deliberately not a game-code change; index.html and world-v2.js remain untouched.
