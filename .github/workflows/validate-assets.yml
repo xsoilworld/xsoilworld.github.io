@@ -22,8 +22,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install glTF validator library
-        run: npm install --no-save @gltf-transform/core
+      - name: Install glTF parser and meshopt decoder
+        run: npm install --no-save @gltf-transform/core @gltf-transform/extensions meshoptimizer
 
       - name: Parse GLB files and inspect scene contents
         shell: bash
@@ -31,13 +31,18 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'JS'
           import { NodeIO } from '@gltf-transform/core';
+          import { EXTMeshoptCompression } from '@gltf-transform/extensions';
+          import { MeshoptDecoder } from 'meshoptimizer';
           import fs from 'node:fs';
           import path from 'node:path';
 
+          await MeshoptDecoder.ready;
           const dir = 'public/assets/models';
           const files = fs.readdirSync(dir).filter(x => x.endsWith('.glb'));
           if (!files.length) throw new Error('No GLB files found');
-          const io = new NodeIO();
+          const io = new NodeIO()
+            .registerExtensions([EXTMeshoptCompression])
+            .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
           let failed = false;
 
           for (const file of files) {
@@ -50,10 +55,11 @@ jobs:
               const primitives = meshes.reduce((n, mesh) => n + mesh.listPrimitives().length, 0);
               const textures = root.listTextures().length;
               const animations = root.listAnimations().map(a => a.getName() || '(unnamed)');
+              const skins = root.listSkins().length;
               if (!scenes.length || !meshes.length || !primitives) throw new Error('Scene or mesh data missing');
               console.log(JSON.stringify({
                 file, status: 'PARSED', scenes: scenes.length, nodes: nodes.length,
-                meshes: meshes.length, primitives, textures, animations
+                meshes: meshes.length, primitives, textures, skins, animations
               }));
             } catch (e) {
               failed = true;
