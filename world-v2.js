@@ -158,9 +158,9 @@ function animate(){
  const offset=new THREE.Vector3(Math.sin(yaw)*dist,dist*.58,Math.cos(yaw)*dist);
  camera.position.lerp(target.clone().add(offset),.12);camera.lookAt(target);
  // Building fade: only the obstructing facade becomes translucent, not the whole world.
- buildings.forEach(b=>b.traverse(o=>{if(o.isMesh&&o.material&&o.userData.fade){o.material.opacity=1;o.material.transparent=false;o.userData.fade=false;}}));
+ buildings.forEach(b=>b.traverse(o=>{if(o.isMesh&&o.material&&o.userData.fade){o.material.opacity=o.userData.originalOpacity??1;o.material.transparent=o.userData.originalTransparent??false;o.userData.fade=false;}}));
  const ray=new THREE.Raycaster(player.position.clone().add(new THREE.Vector3(0,1.2,0)),new THREE.Vector3().subVectors(camera.position,player.position).normalize(),0,camera.position.distanceTo(player.position));
- const hits=ray.intersectObjects(buildings,true);if(hits.length){let root=hits[0].object;while(root.parent&&root.parent!==scene)root=root.parent;root.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.22;o.userData.fade=true;}});}
+ const hits=ray.intersectObjects(buildings,true);if(hits.length){let root=hits[0].object;while(root.parent&&root.parent!==scene)root=root.parent;root.traverse(o=>{if(o.isMesh&&o.material){if(!o.userData.fadeMaterialReady){o.userData.originalOpacity=o.material.opacity??1;o.userData.originalTransparent=o.material.transparent??false;o.material=o.material.clone();o.userData.fadeMaterialReady=true;}o.material.transparent=true;o.material.opacity=.22;o.userData.fade=true;}});}
  renderer.render(scene,camera);
 }
 animate();
