@@ -315,6 +315,14 @@ for(let k=0;k<10;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.r
 
 const cow1=animal(7,-2,"cow",0xf1eee3),cow2=animal(9,-3,"cow",0x8b5b3b),sheep1=animal(5,-5,"sheep",0xe8e3d4);
 const hen1=animal(6,-1,"chicken",0xe9c86e),hen2=animal(7,-.4,"chicken",0xffffff);
+const farmGoods=new THREE.Group();farmGoods.position.set(8,0,-1.4);scene.add(farmGoods);
+const basketMat=mat(0x9a6030),eggMat=new THREE.MeshStandardMaterial({color:0xf4ead5,roughness:.32});
+const basket=new THREE.Mesh(new THREE.CylinderGeometry(.48,.34,.34,20,1,true),basketMat);basket.position.set(0,.28,0);farmGoods.add(basket);
+for(let e=0;e<7;e++){const a=e*Math.PI*2/7,egg=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),eggMat);egg.scale.set(.78,1.25,.78);egg.position.set(Math.cos(a)*.22,.55,Math.sin(a)*.22);farmGoods.add(egg);}
+const canMat=new THREE.MeshStandardMaterial({color:0x9da9aa,metalness:.72,roughness:.28});
+function milkCan(x,z){const g=new THREE.Group();g.position.set(x,0,z);const body=new THREE.Mesh(new THREE.CylinderGeometry(.26,.32,.72,24),canMat);body.position.y=.38;g.add(body);const neck=new THREE.Mesh(new THREE.CylinderGeometry(.15,.19,.18,20),canMat);neck.position.y=.82;g.add(neck);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.06,20),mat(0x65777a));lid.position.y=.94;g.add(lid);const handle=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,8,24,Math.PI),canMat);handle.position.y=.82;handle.rotation.x=Math.PI/2;g.add(handle);farmGoods.add(g);return g;}
+milkCan(-.85,.1);milkCan(1,.1);
+
 const worker=person(-13,20.8,0xe2a83d,0xf1d5a0);
 const agent=person(12,20.8,0x243b65,0x242b35);
 const client=person(15,20.8,0x8b4c91,0x40352b);
@@ -417,9 +425,10 @@ const asphalt=mat(0x30383d),sidewalk=mat(0xaaa9a0),lineMat=mat(0xe8dfbd),windowM
 const road=new THREE.Mesh(new THREE.PlaneGeometry(56,7.2),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,.045,17);town.add(road);
 for(const z of [13.65,20.35]){const walk=new THREE.Mesh(new THREE.BoxGeometry(48,.18,1.05),sidewalk);walk.position.set(0,.1,z);town.add(walk);}
 for(let x=-25;x<25;x+=4){const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.018,.12),lineMat);dash.position.set(x,.06,17);town.add(dash);}
+const townBuildings=[];
 function townBuilding(x,z,w,height,depth,wall,roof){
  const h=Math.min(height,8.5);
- const b=new THREE.Group();b.position.set(x,0,z);town.add(b);
+ const b=new THREE.Group();b.position.set(x,0,z);town.add(b);townBuildings.push(b);
  const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,depth),mat(wall));base.position.y=h/2+.18;b.add(base);
  const top=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.22,depth+.3),mat(roof));top.position.y=h+.29;b.add(top);
  const front=z>17?1:-1;
@@ -608,7 +617,9 @@ rippleLines.forEach((line,i)=>{line.position.x=-48+((i*7.3+t*.42)%96);line.posit
 // Cadde trafiği ve kaldırımlarda yürüyen yayalar.
 streetCars.forEach((car,i)=>{const direction=i===0?1:-1;const nextX=car.group.position.x+direction*dt*2.5;const blockedByPedestrian=pedestrians.some(p=>Math.abs(p.group.position.x-nextX)<1.8&&Math.abs(p.group.position.z-17)<1.7);const blockedByPlayer=!drivingTractor&&Math.abs(player.position.x-nextX)<1.8&&Math.abs(player.position.z-17)<1.7;if(!blockedByPedestrian&&!blockedByPlayer)car.group.position.x=nextX;if(car.group.position.x>27)car.group.position.x=-27;if(car.group.position.x< -27)car.group.position.x=27;car.wheelPivots.forEach(w=>w.rotation.z+=dt*5);});
 pedestrians.forEach((p,i)=>{const st=p.group.userData.streetWalk;const dir=i%2===0?1:-1;p.group.position.x=st.originX+Math.sin(t*.32+st.phase)*3.1;p.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2;const gait=t*3.8+st.phase;p.legPivots.forEach((leg,j)=>leg.rotation.x=Math.sin(gait+j*Math.PI)*.28);p.armPivots.forEach((arm,j)=>arm.rotation.x=Math.sin(gait+j*Math.PI+Math.PI)*.2);});
-if(!drivingTractor){player.position.x=Math.max(-46,Math.min(46,player.position.x));player.position.z=Math.max(-48,Math.min(55,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);const camOffset=new THREE.Vector3(0.65,7.8,-10.5).normalize().multiplyScalar(cameraDistance);target=playerWorld.clone().add(camOffset);camera.position.lerp(target,.13);camera.lookAt(playerWorld.x,1.05,playerWorld.z+.35);renderer.render(scene,camera)}animate();
+if(!drivingTractor){player.position.x=Math.max(-46,Math.min(46,player.position.x));player.position.z=Math.max(-48,Math.min(55,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);
+ const cameraRay=new THREE.Vector3().subVectors(camera.position,playerWorld.clone().add(new THREE.Vector3(0,1.1,0)));const cameraRayLength=cameraRay.length();cameraRay.normalize();const blockerRay=new THREE.Raycaster(playerWorld.clone().add(new THREE.Vector3(0,1.1,0)),cameraRay,0,cameraRayLength);townBuildings.forEach(b=>{if(b.userData.cameraHidden){b.visible=true;b.userData.cameraHidden=false;}});blockerRay.intersectObjects(townBuildings,true).forEach(hit=>{let root=hit.object;while(root.parent&&root.parent!==town)root=root.parent;if(root.parent===town){root.visible=false;root.userData.cameraHidden=true;}});
+let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);const camOffset=new THREE.Vector3(0.65,7.8,-10.5).normalize().multiplyScalar(cameraDistance);target=playerWorld.clone().add(camOffset);camera.position.lerp(target,.13);camera.lookAt(playerWorld.x,1.05,playerWorld.z+.35);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
 </script>
