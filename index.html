@@ -331,11 +331,12 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
 updateModelNotice();
 loadFarmModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",new THREE.Vector3(10,0,7),2.1,tractor.group,"Traktör",2.55);
 loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod0.glb",new THREE.Vector3(7,0,-2),1,cow1,"Süt ineği",1.38);
+// Tüm insan karakterlerinde aynı temel model ve aynı boy standardı kullanılır.
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(13,0,5),1,farmer.group,"Çiftçi karakteri",1.8);
-loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik işçisi",1.78);
+loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(-17,0,1),1,worker.group,"Çiftlik işçisi",1.8);
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(0,0,0),1,player,"Kontrol edilen oyuncu",1.8);
-loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Köylü karakteri",1.82);
-loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar karakteri",1.7);
+loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(16,0,-5),1,agent.group,"Köylü karakteri",1.8);
+loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar karakteri",1.8);
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
  // Additional detailed livestock, using lighter LOD1 meshes for mobile performance.
