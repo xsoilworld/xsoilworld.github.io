@@ -216,6 +216,8 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
    const walkClip=gltf.animations.find(c=>/walk|run|jog|move/i.test(c.name));
    const idleAction=mixer.clipAction(idleClip);idleAction.play();
    if(label==="Kontrol edilen oyuncu")playerMotion={idleAction,walkAction:walkClip?mixer.clipAction(walkClip):null,root};
+   // Çiftçi modeli yürüyüş klibi içeriyorsa tarlada doğal biçimde yürüsün.
+   if(label==="Çiftçi karakteri"&&walkClip){idleAction.stop();mixer.clipAction(walkClip).play();}
    importedMixers.push(mixer);
   }
   console.info(label+" yüklendi");
