@@ -1,0 +1,58 @@
+name: Acquire livestock and orchard diversity
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-livestock-orchard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download CC0 livestock and orchard GLBs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd public/assets/new-world
+          base="https://mint.gg/free-3d-models/download"
+          curl -fL --retry 3 -o chicken.glb "$base/bantam-chicken.glb"
+          curl -fL --retry 3 -o goat.glb "$base/angora-goat.glb"
+          curl -fL --retry 3 -o horse.glb "$base/bay-horse.glb"
+          curl -fL --retry 3 -o alpaca.glb "$base/alpaca.glb"
+          curl -fL --retry 3 -o oak-tree.glb "$base/oak-tree.glb"
+          cd ../../..
+          python - <<'PY'
+          import pathlib,struct,json
+          root=pathlib.Path("public/assets/new-world")
+          sources={
+            "chicken.glb":("livestock","https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic","CC0 1.0"),
+            "goat.glb":("livestock","https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic","CC0 1.0"),
+            "horse.glb":("livestock","https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic","CC0 1.0"),
+            "alpaca.glb":("livestock","https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic","CC0 1.0"),
+            "oak-tree.glb":("orchard and nature","https://mint.gg/free-3d-tree-models","CC0 1.0")
+          }
+          records=[]
+          for name,(category,source,license_name) in sources.items():
+            p=root/name; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit("Invalid GLB: "+name)
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit("Invalid GLB v2 length: "+name)
+            records.append({"file":name,"category":category,"source":source,"license":license_name,"bytes":len(data),"validation":"GLB v2 header and byte length passed","runtime_validation":"pending structural and browser rendering"})
+          (root/"livestock-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Commit livestock and orchard assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/new-world
+          git commit -m "Add more realistic livestock and orchard GLB models"
+          git fetch origin main
+          git rebase origin/main
+          git push
