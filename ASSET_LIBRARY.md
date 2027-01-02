@@ -685,3 +685,42 @@ Research-only catalogue expansion. The model sources below are candidate librari
 ### R.6 Current project boundary
 
 Only this research register is being expanded. Do not edit index.html or world-v2.js before the visual asset shortlist and binary collection are complete.
+
+
+## S. Profession characters, workshop tools and port equipment — research pass (2027-01-02)
+
+This pass adds job-specific character and tool sources. All candidates remain subject to exact-file acquisition, licence recheck, visual inspection and Android testing.
+
+### S.1 Realistic profession character catalogue
+
+| Source | Published facts | Licence / source | Quality note |
+|---|---|---|---|
+| Mint realistic everyday people and professions | 94 realistic of 132; 18,320–19,988 triangles; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/everyday-people-and-professions/realistic | Large static/posed profession selection. Verify rig and animation on each model page; catalogue does not prove a skeleton. |
+| Vinish Workers and Jobs | 12 rigged models; 13,320–16,724 triangles; 790 KB–1.3 MB; idle/walk/run; chef, farmer, mechanic, waiter, pilot, security guard, firefighter, nurse, painter, courier, scientist, gardener | CC BY 4.0; attribution required; https://vinish.dev/free-3d-models/workers-and-jobs | Strong functional profession coverage with separate character parts and clips; inspect visual style and exact rig. |
+| Grab3D profession characters | Previously catalogued construction worker, mechanic, fisherman and base human models; high detail and light tiers; rigged walk/run options | CC0 1.0 per model page; https://grab3d.com/models/characters/ | Higher-detail candidates; large meshes/textures require mobile LOD/optimization. |
+| Tevy Casual Walker | 27,997 triangles; 1.7 MB; 3 LODs; 56-bone rig; idle/walk/wave/look-around | CC0 1.0; https://tevy.dev/models/casual-walker | Good mobile baseline for pedestrian locomotion; not a profession-specific outfit. |
+
+Voxel and low-poly profession packs were found but explicitly excluded from the final realism-first hero-character set. Examples: Vinish voxel people (12 models) and Carve Townsfolk (14 blocky models). They may not be substituted for realistic characters.
+
+### S.2 Realistic tools and workshop equipment
+
+| Collection | Published facts | Licence / source | Use |
+|---|---|---|---|
+| Realistic hand tools | 71 realistic of 76; 1,986–19,994 triangles; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/hand-tools/realistic | Hammer, wrench, saw, pliers, pickaxe, anvil, toolbox and workbench props. |
+| Realistic workshop hand and power tools | 62 realistic of 73; 1,986–19,980 triangles; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/workshop-hand-and-power-tools/realistic | Angle grinder, bench grinder, sander, vise and workshop equipment. |
+| Realistic construction tools and gear | 73 realistic of 84; GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/construction-tools-gear/realistic | Hard hats, ladders, drills and building-site tools. |
+| Vinish hand tools | 14 models; 3,561–22,634 triangles; 163–935 KB; separate moving nodes on some tools | CC BY 4.0; https://vinish.dev/free-3d-models/hand-tools | Alternative compact tool set; attribution required. |
+
+### S.3 Port crane and container terminal
+
+- Innerscene Port Crane Terminal Building: 14.4 MB GLB; CC0; 140 × 112 m plan, 75.1 m high; quay apron, ship-to-shore crane, rails, trolley/spreader, containers and terminal operations building are described on the source page. https://www.innerscene.com/tools/library/3d-parts/port-crane-terminal-building-689a9f00
+- Mint Container Port Terminal: 19,422 triangles; 2.1 MB GLB; 3 textures; CC0; 1.9 × 0.902 × 1.12 m in publisher dimensions. The page describes a small port diorama, so check scene scale and style before treating it as a full-size terminal. https://mint.gg/free-3d-models/container-port-terminal
+- Carve Ship-to-Shore Crane: 744 triangles, 48 KB, CC0, but explicitly low-poly; exclude from realistic close-up crane use. https://www.getcarve.app/assets/cargo-port-quay-crane
+
+### S.4 Gameplay coverage still needed
+
+For a complete profession economy, the asset list must cover not only people but their workplaces, tools, raw materials, outputs, storage and delivery vehicles. Remaining detailed gaps include: realistic doctor/police/shopkeeper/fisherman/miner/farmer character variants with verified animation; tool-use clips (hammering, welding, sawing, planting, harvesting, milking, fishing, repairing, cooking, carrying); hand-held prop attachment points; profession-specific workstation machinery; and complete retail/wholesale product sets.
+
+### S.5 Storage and acceptance boundary
+
+Research sources and metadata are stored in this catalogue only. No binary model is claimed to have been downloaded or mirrored. The live game files remain untouched until the complete visual collection is acquired and validated as one batch.
