@@ -230,3 +230,82 @@ Animal conclusion: the user prioritizes realism over quantity. Use high-detail M
 6. Water: Center Console Fishing Boat and Small Fishing Boat.
 
 No live game files are changed by this research catalogue update. No GLB binary is claimed as stored until actual download and integrity verification succeed.
+
+
+## K. Further category-specific research — 2027-01-02
+
+New individual collection pages were inspected after the earlier catalogue update. These provide better targeted shortlists than broad generic asset searches.
+
+### K.1 Trucks and delivery fleet — stronger shortlist
+
+| Model / collection | Published facts | Licence / download | Decision |
+|---|---|---|---|
+| Semi Truck Tractor | 18,614 triangles; 2.2 MB GLB; detailed tractor unit | CC0 1.0, no account; individual page: https://mint.gg/free-3d-models/semi-truck-tractor | Strong candidate for heavy freight |
+| Semi Truck with trailer | 19,690 triangles; 2.2 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/semi-truck | Strong candidate for city-to-port freight |
+| Electric Semi Truck | 19,440 triangles; 1.6 MB GLB; a separate drivable GLB is offered with independent wheels and steering | CC0 1.0; https://mint.gg/free-3d-models/electric-semi-truck | Strong candidate for modern electric logistics |
+| Day Cab Semi Truck | 19,010 triangles; 2.2 MB GLB; separate free drivable GLB, wheel pivots and front steering | CC0 1.0; https://mint.gg/free-3d-models/day-cab-semi-truck | **Best first truck-driving test candidate** |
+| White Box Truck | 19,880 triangles; 1.8 MB GLB | CC0 1.0; listed at https://mint.gg/free-3d-models/collection/delivery-vans/realistic | Best city delivery vehicle |
+| Beverage Delivery Truck | 19,824 triangles; 2.2 MB GLB | CC0 1.0; same delivery-vans collection | Commercial delivery traffic |
+| Refrigerated Delivery Van | 18,774 triangles; 1.8 MB GLB | CC0 1.0; same delivery-vans collection | Food supply chain |
+| Heavy Wrecker Tow Truck | 18,846 triangles; 2.4 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/heavy-machinery-and-trucks/realistic | Roadside services |
+
+Sources: https://mint.gg/free-3d-models/collection/semi-trucks/realistic ; https://mint.gg/free-3d-models/collection/delivery-vans/realistic ; https://mint.gg/free-3d-models/collection/heavy-machinery-and-trucks/realistic
+
+Mint describes these as realistic GLBs with embedded PBR materials, with measured mesh/texture facts per model. Collection includes low-poly/stylized variants too; select only the entries explicitly under the "realistic" heading.
+
+### K.2 Motorcycle and rider
+
+| Model / collection | Published facts | Licence / download | Decision |
+|---|---|---|---|
+| Adventure Touring Motorcycle | 18,762 triangles; 2.2 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/motorcycles/realistic | Preferred touring bike |
+| Naked Street Motorcycle | 18,806 triangles; 2 MB GLB | CC0 1.0; same collection | Preferred city bike |
+| Blue Sport Bike Motorcycle | 19,064 triangles; 2.4 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/blue-sport-bike-motorcycle | Sport bike |
+| Motorcycle and scooter catalogue | 26 realistic of 33; 18,280–19,994 triangles | CC0 1.0; https://mint.gg/free-3d-models/collection/motorcycles/realistic | Broad choice |
+
+Motorcycle GLBs need a separate rider asset. Before approval, inspect the motorcycle hierarchy for front fork, rear swingarm, front/rear wheel nodes, handlebar and seat. Test wheel rotation and steering; static model pages do not imply animation. For a rider, align the human rig's hands to handlebar grips and feet to pegs, then test the seated pose through steering turns.
+
+### K.3 Boats and river traffic
+
+| Model / collection | Published facts | Licence / download | Decision |
+|---|---|---|---|
+| Center Console Fishing Boat | 19,878 triangles; 1.8 MB GLB; 3 textures | CC0 1.0; https://mint.gg/free-3d-models/center-console-fishing-boat | Primary small motorboat |
+| Yacht | 19,376 triangles; 2.3 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/boats-yachts-vessels/realistic | Marina / leisure traffic |
+| Cargo Container Ship | 19,526 triangles; 2.2 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/style/realistic/boats | Large river/port traffic only if navigable channel width permits |
+| Aluminum Jon Boat | 19,912 triangles; 1.9 MB GLB | CC0 1.0; https://mint.gg/free-3d-models/collection/boats-yachts-and-watercraft/realistic | Small working boat |
+| Boat and vessel catalogue | 106 realistic boat/ship models in one catalogue; 10,728–19,998 triangles | CC0 1.0; https://mint.gg/free-3d-models/style/realistic/boats | Broad choice; filter by river-appropriate vessel size |
+
+River simulation requirements: boat model orientation and length must be measured; water surface must use a transparent/reflection-capable material and animated normals or shader waves; hull must float at a consistent waterline; boat movement should follow a spline and gently bob/turn. A flat blue rectangle is not acceptable as the final river.
+
+### K.4 Rigged and animated humans — best tested candidates
+
+| Model | Published facts | Licence | Decision |
+|---|---|---|---|
+| Tevy Casual Walker | 27,997 triangles; 1.7 MB; 56-bone rig; idle, walk, wave, look-around; 3 LODs | CC0 1.0; direct pinned GLB: https://tevy.dev/models/casual-walker/v1/lod0.glb | **First NPC animation pipeline candidate** |
+| Tevy Hiker | 27,999 triangles; 1.5 MB; 56-bone rig; idle, walk, wave, look-around; 3 LODs | CC0 1.0; direct pinned GLB: https://tevy.dev/models/hiker/v1/lod0.glb | Female pedestrian candidate |
+| Innerscene Sam relaxed walk | 20 MB; skinned human, rig and seamless 2 s walk loop | CC0; https://www.innerscene.com/tools/library/3d-parts/relaxed-walk-sam-3d-person-animated-732f1206 | Realistic walk reference, heavy file |
+| Innerscene Sam run | 20 MB; skinned human, 1.333 s run loop at 30 fps | CC0; https://www.innerscene.com/tools/library/3d-parts/run-sam-3d-person-animated-fa008c06 | Run-cycle reference |
+| Innerscene Jordan locomotion | 23.3 MB; 7 named clips including idle, walk, jog, run, carry walk and sit/stand | CC0; https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-jordan-3d-person-animated-911f1584 | Full locomotion reference; optimize before mobile use |
+
+Sources: https://tevy.dev/models/casual-walker ; https://tevy.dev/models/hiker ; https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-jordan-3d-person-animated-911f1584
+
+### K.5 High-detail farm animal animation
+
+| Model | Published facts | Licence | Decision |
+|---|---|---|---|
+| Tevy Dairy Cow v2 | 24,480 triangles; 2 MB; 3 LODs; idle, graze, trot, walk; detailed dairy anatomy, udder, ragged coat patches, mud and ear tags | CC0 1.0; pinned GLB: https://tevy.dev/models/dairy-cow/v2/lod0.glb | **Best realistic animated cow candidate found so far** |
+| Fab Animated Cow | 205,530 triangles; 54-bone skeleton; 16 clips including graze, chew, walk, trot, run, lie down, moo; 2K texture option | Licence must be checked on listing/download before use; https://www.fab.com/listings/b5767d3d-20e7-442b-a422-586b1822f0fd | Very strong visual/animation candidate; do not assume free/CC0 until exact licence is confirmed |
+| Mint Brahma Chicken | 19,910 triangles; 2 MB; animated version is offered separately | CC0 1.0; https://mint.gg/free-3d-models/brahma-chicken | High-detail hen/chicken candidate; choose animated file and validate clip names |
+| Left It Running cow/pig/chicken starter | GLB/FBX; idle, walk, eat, call; 1,728–4,492 triangles | CC0; https://leftitrunning.itch.io/animated-farm-animals | Rejected for final close-up art due to low-poly; only an animation prototype |
+| Carve Meadowbrook animals | 23-joint weighted rigs; 9 clips; 2.6 MB pack | CC0; https://www.getcarve.app/assets/collections/meadowbrook-farm-animals | Rejected for final art due to low-poly style |
+
+Important: the dairy cow direct GLB is pinned v2 and the page explicitly gives its size, LODs and four animation names. This is more actionable than a generic model search result. The binary still needs to be downloaded and validated in a browser viewer before use.
+
+### K.6 68/76 CC0 starter pack — limited usefulness
+
+Vuena's free Mega Starter has 68 core assets plus 8 market props (76 total), GLB/FBX and CC0. It includes 8 rigged characters with 10 clips each, 24 simulator props and 5 vehicles. However, the included vehicles are explicitly toy/low-poly, and the human/animal styles are mixed. Use only for testing GLB import/animation or background props; do not use as final XSOIL hero art unless the individual preview meets the target realism. Sources: https://vuena.itch.io/vuena-free-mega-starter ; https://github.com/Vuena/free-game-assets-mega-starter-cc0
+
+### K.7 Acquisition and validation status
+
+The research now identifies exact individual source pages and some pinned GLB URLs, but binary assets are still not mirrored in the project repository. A URL is not a stored asset. Next acquisition step must fetch each selected file, verify HTTP response and GLB header, inspect file size and embedded PBR maps, parse with GLTFLoader, enumerate clips/skeletons, then upload the original binary plus licence/source manifest to project storage. If external download is unavailable from the execution environment, do not claim storage or ask the user to trust an untested external URL.
+
+No live game code was changed by this research update.
