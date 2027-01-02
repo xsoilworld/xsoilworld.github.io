@@ -1,0 +1,57 @@
+name: Acquire realistic XSOIL farm environment assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/acquire-farm-environment.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download CC0 realistic GLB environment models
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets/models
+          base="https://mint.gg/free-3d-models/download"
+          curl --fail --location --retry 3 --output public/assets/models/old-farmhouse.glb "$base/old-farmhouse.glb"
+          curl --fail --location --retry 3 --output public/assets/models/grain-silo.glb "$base/grain-silo.glb"
+          curl --fail --location --retry 3 --output public/assets/models/chicken-coop.glb "$base/chicken-coop.glb"
+          curl --fail --location --retry 3 --output public/assets/models/medieval-windmill.glb "$base/medieval-windmill.glb"
+          curl --fail --location --retry 3 --output public/assets/models/indian-farm-tractor.glb "$base/indian-farm-tractor.glb"
+          curl --fail --location --retry 3 --output public/assets/models/farm-plow.glb "$base/farm-plow.glb"
+          python - <<'PY'
+          import pathlib, struct, json
+          root=pathlib.Path("public/assets/models")
+          sources={
+            "old-farmhouse.glb":("farm building","https://mint.gg/free-3d-models/old-farmhouse","CC0 1.0"),
+            "grain-silo.glb":("farm building","https://mint.gg/free-3d-models/grain-silo","CC0 1.0"),
+            "chicken-coop.glb":("farm building","https://mint.gg/free-3d-models/chicken-coop","CC0 1.0"),
+            "medieval-windmill.glb":("farm building","https://mint.gg/free-3d-models/medieval-windmill","CC0 1.0"),
+            "indian-farm-tractor.glb":("farm vehicle","https://mint.gg/free-3d-models/indian-farm-tractor","CC0 1.0"),
+            "farm-plow.glb":("farm equipment","https://mint.gg/free-3d-models/farm-plow","CC0 1.0")
+          }
+          records=[]
+          for filename,(category,source,license_name) in sources.items():
+            p=root/filename; data=p.read_bytes()
+            if len(data)<20 or data[:4]!=b"glTF": raise SystemExit(f"Not GLB: {filename}")
+            version,length=struct.unpack_from("<II",data,4)
+            if version!=2 or length!=len(data): raise SystemExit(f"Bad GLB v2 header/length: {filename}")
+            records.append({"file":filename,"category":category,"source":source,"license":license_name,"bytes":len(data),"glb_version":version,"validation":"GLB v2 header and length passed","runtime_validation":"pending structural parser and browser/Android review"})
+          (root/"farm-environment-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Commit downloaded assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/models
+          git commit -m "Add realistic CC0 farm environment GLB assets"
+          git push
