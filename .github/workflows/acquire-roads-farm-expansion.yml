@@ -1,6 +1,9 @@
 name: Acquire roads, bridges and farm expansion assets
 
 on:
+  push:
+    paths:
+      - ".github/workflows/acquire-roads-farm-expansion.yml"
   workflow_dispatch:
 
 permissions:
