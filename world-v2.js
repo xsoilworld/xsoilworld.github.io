@@ -82,19 +82,72 @@ loadModel("https://tevy.dev/models/farm-tractor/v1/lod0.glb",[20,0,-5],3.5,"Trac
 loadModel("https://tevy.dev/models/chicken-coop/v2/lod0.glb",[-12,0,4],4,"Coop");
 loadModel("https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922",[-6,0,30],4.5,"Modern sedan");
 
-// City district: broad streets, varied blocks, open sight lines.
+// MEGA CITY: 13 x 7 blocks, continuous road grid and fully modeled 3D facades.
 const city=new THREE.Group();scene.add(city);
-box(city,0,.01,54,120,.18,13,roadMat);
-box(city,0,.02,47,120,.2,2.2,concrete);box(city,0,.02,61,120,.2,2.2,concrete);
-for(let x=-56;x<58;x+=7)box(city,x,.12,54,.1,.025,2,mat(0xe9dfb5));
-const palette=[0xc2c5c3,0xc7b69e,0x8ca7a8,0xd0c6b4,0x9babb0,0xb6a28f];
-const roofPalette=[0x424e59,0x7a5142,0x5a6d65];
-const buildings=[];
-for(let row=0;row<3;row++)for(let col=0;col<9;col++){
- const x=-49+col*12.2,z=73+row*18.5,w=8+(col%3)*1.1,h=7+(col%4)*2.2,d=9;
- const b=building(x,z,w,h,d,palette[(row*3+col)%palette.length],roofPalette[(row+col)%3],true);buildings.push(b);
+const cityRoad=mat(0x343a40,.96),sidewalk=mat(0xb8b6a9,.9),lane=mat(0xe5d9ae,.85);
+const cityWidth=190,cityDepth=160,cityStartZ=72,blockStepX=14.5,blockStepZ=21.5;
+box(city,0,.01,54,cityWidth,.22,15,cityRoad);
+box(city,0,.12,45.8,cityWidth,.25,2.2,sidewalk);box(city,0,.12,62.2,cityWidth,.25,2.2,sidewalk);
+for(let x=-92;x<=92;x+=8)box(city,x,.14,54,.12,.025,2.4,lane);
+for(let row=0;row<=7;row++){
+ const z=cityStartZ+row*blockStepZ-5;
+ box(city,0,.01,z,cityWidth,.22,5.2,cityRoad);
+ box(city,0,.12,z-3,.0+cityWidth,.22,1.1,sidewalk);
+ box(city,0,.12,z+3,cityWidth,.22,1.1,sidewalk);
+ for(let x=-90;x<=90;x+=8)box(city,x,.14,z,.12,.025,1.3,lane);
 }
-for(let x=-48;x<=48;x+=12){box(city,x,.12,66,.24,.24,1.8,mat(0xe4d8b9));}
+for(let col=0;col<=13;col++){
+ const x=-91+col*blockStepX;
+ box(city,x,.01,153,4.2,.22,190,cityRoad);
+ box(city,x-2.55,.12,153,.9,.22,190,sidewalk);
+ box(city,x+2.55,.12,153,.9,.22,190,sidewalk);
+ for(let z=68;z<245;z+=8)box(city,x,.14,z,1.3,.025,.12,lane);
+}
+const palette=[0xc2c5c3,0xc7b69e,0x8ca7a8,0xd0c6b4,0x9babb0,0xb6a28f,0xb4c0b5,0xd3c6b1];
+const roofPalette=[0x424e59,0x7a5142,0x5a6d65,0x6b6e76];
+const buildings=[];
+function cityBlock(x,z,w,h,d,color,roofColor,kind){
+ const g=new THREE.Group();g.position.set(x,0,z);city.add(g);
+ const wall=mat(color,.88),roof=mat(roofColor,.78),trim=mat(0xe3ded0,.7),dark=mat(0x263944,.6);
+ box(g,0,h/2,0,w,h,d,wall);
+ const floors=Math.max(2,Math.floor(h/2.65));
+ for(let floor=0;floor<floors;floor++){
+  const y=1.35+floor*2.55;
+  for(const side of [-1,1]){
+   const zf=side*(d/2+.035);
+   for(let xx=-w/2+1;xx<w/2-.5;xx+=1.65){
+    box(g,xx,y,zf,.92,1.35,.07,glass);
+    box(g,xx,y-.75,zf,.98,.09,.12,trim);
+    if(kind%3===0){box(g,xx,y-.05,zf+side*.23,1.12,.12,.5,trim);box(g,xx,y-.48,zf+side*.23,.08,.75,.08,trim);}
+   }
+   const xf=side*(w/2+.035);
+   for(let zz=-d/2+1;zz<d/2-.5;zz+=1.7)box(g,xf,y,zz,.07,1.25,.92,glass);
+  }
+ }
+ // Ground-floor shopfronts, doors, canopies and signage panels.
+ for(let xx=-w/2+1.5;xx<w/2-1;xx+=3.2){
+  box(g,xx,1.35,d/2+.09,2.5,2.25,.1,glass);
+  box(g,xx,2.55,d/2+.2,2.8,.16,.42,mat([0x315a70,0x9c563c,0x47745e,0x554c78][kind%4]));
+  box(g,xx,2.62,d/2+.43,1.7,.055,.04,trim);
+ }
+ box(g,0,h+.12,0,w+.35,.24,d+.35,roof);
+ if(kind%4===0){const tower=box(g,0,h+1.1,0,w*.42,1.8,d*.48,dark);tower.position.y=h+1.05;}
+ if(kind%4===1){for(let xx=-w/2+1;xx<w/2;xx+=2.2)box(g,xx,h+.18,0,.12,.18,d+.2,trim);}
+ if(kind%4===2){const cap=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1.8,12),roof);cap.position.set(0,h+1,0);g.add(cap);}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ return g;
+}
+for(let row=0;row<7;row++)for(let col=0;col<13;col++){
+ const x=-84+col*14.1,z=cityStartZ+row*blockStepZ+5.5;
+ const w=8.4+(col%3)*.65,d=10.4+(row%2)*.8,h=9+(col%5)*2.2+(row%3)*.8;
+ const b=cityBlock(x,z,w,h,d,palette[(row*7+col)%palette.length],roofPalette[(row+col)%roofPalette.length],row+col);
+ buildings.push(b);
+}
+for(let z=67;z<215;z+=21.5)for(let x=-88;x<=88;x+=18){
+ const pole=new THREE.Group();pole.position.set(x,0,z);city.add(pole);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,5.2,8),mat(0x39464a));post.position.y=2.6;pole.add(post);
+ const arm=box(pole,.48,5.1,0,1.1,.12,.12,mat(0x39464a));const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,12,8),new THREE.MeshStandardMaterial({color:0xffedb4,emissive:0xffd27a,emissiveIntensity:1.2}));lamp.position.set(.95,4.95,0);pole.add(lamp);
+}
 function tree(x,z,s=1){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.2*s,10),mat(0x64452e));trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);
@@ -105,12 +158,12 @@ for(let x=-42;x<=42;x+=8){tree(x,43,1.1);tree(x,65,.9);}
 // River is a defined water channel, never beneath the starting farm.
 const river=new THREE.Group();scene.add(river);
 const waterMat=new THREE.MeshPhysicalMaterial({color:0x167c9d,roughness:.12,metalness:.2,clearcoat:1,clearcoatRoughness:.08});
-const water=box(river,0,-.02,112,150,.12,15,waterMat);
+const water=box(river,0,-.02,230,190,.12,18,waterMat);
 for(const side of [-1,1]){
- box(river,0,.02,112+side*8.1,150,.3,1.5,mat(0xaaa28c));
- for(let x=-70;x<=70;x+=10)tree(x,112+side*9.4,.65);
+ box(river,0,.02,230+side*9.1,150,.3,1.5,mat(0xaaa28c));
+ for(let x=-70;x<=70;x+=10)tree(x,230+side*10.8,.65);
 }
-const bridge=new THREE.Group();bridge.position.set(0,0,112);scene.add(bridge);
+const bridge=new THREE.Group();bridge.position.set(0,0,230);scene.add(bridge);
 box(bridge,0,1,0,12,.55,18,mat(0x858b8c));box(bridge,0,1.3,0,9,.12,17,roadMat);
 for(const side of [-1,1])box(bridge,side*5.5,1.8,0,.35,1.1,17,mat(0x6f7777));
 for(let i=-1;i<=1;i++)box(bridge,i*3,.15,0,.5,2.2,.5,mat(0x7b817e));
@@ -122,7 +175,7 @@ function boat(x,z,color){
  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.04,1.5,8),mat(0x4b3929));mast.position.set(.85,1.35,0);g.add(mast);
  const sail=new THREE.Mesh(new THREE.PlaneGeometry(.8,1),new THREE.MeshStandardMaterial({color:0xf0e5c8,side:THREE.DoubleSide}));sail.position.set(.65,1.4,0);g.add(sail);boats.push({g,x,z});
 }
-boat(-32,111,0x254b61);boat(28,114,0x713d32);boat(3,107,0x3a5d68);
+boat(-42,229,0x254b61);boat(38,232,0x713d32);boat(2,225,0x3a5d68);
 
 // Playable avatar, with articulated limbs and clear visibility.
 const player=new THREE.Group();scene.add(player);player.position.set(0,0,0);
@@ -149,10 +202,10 @@ function animate(){
  const mag=Math.hypot(dx,dz);
  if(mag>.01){player.position.x+=dx/mag*6*dt;player.position.z+=dz/mag*6*dt;player.rotation.y=Math.atan2(dx,dz);walk+=dt*10;legs.forEach((p,i)=>p.rotation.x=Math.sin(walk+i*Math.PI)*.55);arms.forEach((p,i)=>p.rotation.x=Math.sin(walk+i*Math.PI+Math.PI)*.32);}
  else{legs.forEach(p=>p.rotation.x*=.7);arms.forEach(p=>p.rotation.x*=.7);}
- player.position.x=THREE.MathUtils.clamp(player.position.x,-68,68);player.position.z=THREE.MathUtils.clamp(player.position.z,-42,103);
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-68,68);player.position.z=THREE.MathUtils.clamp(player.position.z,-42,220);
  // Keep player out of water; bridge is the only crossing at the center.
- if(player.position.z>104&&Math.abs(player.position.x)>5)player.position.z=103.7;
- if(player.position.z>103&&Math.abs(player.position.x)>5)player.position.z=103;
+ if(player.position.z>222&&Math.abs(player.position.x)>5)player.position.z=221.7;
+ if(player.position.z>221&&Math.abs(player.position.x)>5)player.position.z=221;
  boats.forEach((b,i)=>{b.g.position.x=b.x+Math.sin(clock.elapsedTime*.18+i)*5;b.g.position.y=.06+Math.sin(clock.elapsedTime*1.6+i)*.045;b.g.rotation.z=Math.sin(clock.elapsedTime*.6+i)*.018;});
  const target=new THREE.Vector3(player.position.x,1.1,player.position.z);
  const offset=new THREE.Vector3(Math.sin(yaw)*dist,dist*.58,Math.cos(yaw)*dist);
