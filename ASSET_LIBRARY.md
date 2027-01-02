@@ -430,3 +430,73 @@ This pass adds separately checked model candidates and clearly separates high-re
 ### M.6 Storage status for this pass
 
 The research records and source links in section M are being saved into this repository file. No new GLB binary is claimed as downloaded or mirrored by this pass. This is deliberately not a game-code change; index.html and world-v2.js remain untouched.
+
+
+## N. Broad asset-library expansion — research pass (2027-01-02)
+
+This pass broadens coverage beyond the earlier shortlist. It remains a research register only: no game source files are changed and no model is considered integrated until the exact binary is acquired and validated.
+
+### N.1 Large CC0 realistic libraries identified
+
+| Game category | Published library size / realistic subset | Format and licence | Candidate source |
+|---|---:|---|---|
+| Architecture and buildings | 576 total; 484 realistic | GLB, embedded PBR; CC0 1.0 | https://mint.gg/free-3d-models/collection/architecture-and-buildings/realistic |
+| Architectural buildings and facades | 525 total; 443 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/architectural-buildings-and-facades/realistic |
+| Modern architecture and homes | 113 total; 101 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/modern-architecture-and-homes/realistic |
+| Skyscrapers and city buildings | 150 total; 122 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/skyscrapers-and-city-buildings/realistic |
+| Commercial and public buildings | 205 total; 181 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/commercial-and-public-buildings/realistic |
+| Vehicles, cars and transport | 628 total; 502 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/vehicles-cars-and-transport/realistic |
+| Vehicles (all subtypes) | 942 total; 752 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/vehicles |
+| Vans, campers and buses | 79 total; 61 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/vans-campers-buses/realistic |
+| Farm animals and livestock | 116 total; 97 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/farm-animals-and-livestock/realistic |
+| Industrial and factory props | 71 total; 67 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/industrial-and-factory-props/realistic |
+| Industrial assets | 151 total; 138 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/industrial/realistic |
+| Agricultural and farm equipment | 90 total; 73 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/agricultural-and-farm-gear/realistic |
+| Construction equipment | 33 total; 31 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/construction-equipment/realistic |
+| Construction machinery and sites | 83 total; 73 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/construction-machinery-and-sites/realistic |
+| Home and furniture | 226 total; 215 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/home-and-furniture/realistic |
+| Furniture and decor | 597 total; 553 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/furniture-and-decor/realistic |
+| Home interior | 301 total; 290 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/home-interior/realistic |
+| Interior and room props | 232 total; 224 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/interior-and-room-props/realistic |
+| City and street props | 76 total; 21 realistic street furniture/sign/bench candidates | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/city-and-street-props |
+| Streetlights, signs and benches | 29 total; 21 realistic | GLB; CC0 1.0 | https://mint.gg/free-3d-models/collection/street-furniture-city-props/realistic |
+
+The publisher describes these Mint libraries as CC0 1.0, free for commercial use and downloadable as GLB without an account. This is catalogue-level evidence only; the licence and technical facts must still be checked on every selected individual model page.
+
+### N.2 Specific useful candidates found in this pass
+
+- Buildings: Realistic City Building, Apartment Building, Police Station Building, Airport Terminal Building, Turkish Apartment Building, Factory Building, Hospital Building, Hotel Building, Modern Office Skyscraper, Modern Villa, Modern Gas Station and Modern Farmhouse.
+- Vehicles: Realistic Car, Red Sports Car, Black Sedan, City Transit Bus, Coach Tour Bus, Delivery Van; the vehicle catalogue reports 398 cars/trucks/buses with turning and steering wheels, but each exact model's nodes and driving suitability must be tested.
+- Industry: Forklift, Shipping Container, Conveyor Belt, Industrial Metal Warehouse, Industrial Robot Arm, Industrial Control Room, Gate Valve, Cargo Container Ship and Floating Crane Barge.
+- Farm: Indian Farm Tractor, Red Farm Tractor, Blue Farm Tractor, Farm Plow, Vintage Farm Tractor, Gambrel Barn Shed, Grain Silo and Windmill.
+- Interiors: Sofa, office desk/chair, kitchen cabinet, bed, bathroom fixtures, shelving and room props.
+- Streets: traffic lights, LED street lights, parking barrier, wooden park bench, bus shelter, dumpster, road segments, EV charging station and street signage.
+
+### N.3 Human and animal animation sources
+
+- Grab3D Hiker: CC0; rigged; walk/run options; high-detail and light tiers. The published full GLB is large (28 MB), so it is not an automatic mobile choice. https://grab3d.com/models/characters/hiker/
+- Grab3D Construction Worker: CC0; 1.82 m; rigged walk/run; high-detail 686,640 triangles / 4K and light 343,320-triangle tier. https://grab3d.com/models/characters/construction-worker/
+- Grab3D Man Base Mesh: CC0; rigged walk/run option; 262,348 high-detail / 131,173 light triangles. https://grab3d.com/models/characters/man-base-character/
+- Vinish Premium Farm Animals and Pets: 10 rigged animals/pets with authored movement and behaviour clips; CC BY 4.0, attribution required. https://vinish.dev/free-3d-models/premium-farm-animals-and-pets
+- Mint livestock catalogue: broad high-detail CC0 animal variety, but most collection entries are not proven animated. Static meshes cannot be treated as moving animals.
+- SupaVoxel animation library: publisher advertises 160 CC0 humanoid animation clips and GLB export/retargeting. Test rig compatibility and actual exported files before use. https://supavoxel.com/animation-library
+
+### N.4 Rejected or limited sources
+
+- Cozy Farm BlockImagine: 30 blocky/pixel-art models, 25 animated; technically useful but style conflicts with the realism-first target. Do not use as final hero assets. https://blockimagine.itch.io/cozy-farm-blockimagine
+- Vuena Mega Starter: contains some realistic PBR simulator props but also toy/low-poly vehicles and stylized characters; evaluate individual files only, not as a coherent final art pack. https://github.com/Vuena/free-game-assets-mega-starter-cc0
+- PSX and flat-shaded low-poly animal samples remain excluded from final close-up visuals.
+
+### N.5 Important missing research categories
+
+Continue researching and cataloguing individual assets for: playable humanoid base characters and profession-specific people (farmer, rancher, miner, builder, mechanic, doctor, police, shopkeeper, driver, fisherman); all farm species and their separate animated variants; complete road/rail/air/sea transport; machinery and tools for every profession; trees, crops, flowers, rocks, soil, terrain, rivers, shorelines and water; market goods, food, packaging, storage, livestock products; building interiors and furnishing; ports, airports, stations, schools, hospitals, public services, shops and factories; construction parts, mining equipment, renewable energy and utility infrastructure; weather/seasonal environment assets; and character interaction animations.
+
+### N.6 Acquisition and acceptance policy reaffirmed
+
+1. Catalogue research is not asset acquisition. Do not claim a model is stored, downloaded or integrated from a source page alone.
+2. For every selected item record exact model page, direct download route, licence, author/attribution, file format, file size, triangle count, textures/material channels, dimensions, rig, animation clips and moving part nodes.
+3. Acquire original GLB binaries in a batch only after the category coverage and shortlist are complete.
+4. Validate file signature, parse with GLTFLoader, inspect PBR textures, dimensions, skeleton/clips and vehicle pivots, then render in an isolated viewer.
+5. Test representative scenes and memory/frame time on Android before the full one-time integration.
+6. Keep a missing/failing model list; never replace a missing 3D model with a flat image, emoji, primitive placeholder or unverified remote URL.
+7. This research pass does not modify index.html or world-v2.js. No game-code integration is authorised until the complete visual asset collection is ready.
