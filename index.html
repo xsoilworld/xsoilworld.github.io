@@ -327,7 +327,7 @@ const importedMixers=[];
 // CC0 photoreal PBR asset pack: reusable detailed pine trees, road car and city block.
 // Fallback geometry stays visible if an external asset cannot be reached.
 
-const modelLoadState={ok:0,failed:[],total:22};
+const modelLoadState={ok:0,failed:[],total:21};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
