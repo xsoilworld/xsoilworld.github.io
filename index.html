@@ -99,7 +99,7 @@ $("setPlace").onclick=()=>{if(selected){data.place=selected;render();log("Dünya
 render();
 // Three.js 3D scene
 const host=$("world"),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8dc);scene.fog=new THREE.Fog(0x9bc8dc,28,75);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,120);camera.position.set(5,5.5,8);camera.lookAt(0,1,0);
+const camera=new THREE.PerspectiveCamera(48,host.clientWidth/host.clientHeight,.1,180);camera.position.set(5,5.5,8);camera.lookAt(0,1,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xeaf7ff,0x536c45,1.65));
 const ambient=new THREE.AmbientLight(0xffffff,.28);scene.add(ambient);
@@ -178,10 +178,10 @@ const playerRig=person(0,0,0x287a60,0xe0b85e);const player=playerRig.group;
 let move={};let playerMotion=null;let drivingTractor=false;let tractorSteer=0;
 // Telefonda ekrana dokunup sürükleyerek karakteri doğrudan hareket ettir.
 let dragPointer=null,dragX=0,dragY=0;
-let cameraDistance=6.8,pinchStart=0,pinchZoomStart=6.8;
-renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();cameraDistance=Math.max(3.8,Math.min(18,cameraDistance+e.deltaY*.012));},{passive:false});
+let cameraDistance=12.5,pinchStart=0,pinchZoomStart=12.5;
+renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();cameraDistance=Math.max(5,Math.min(28,cameraDistance+e.deltaY*.012));},{passive:false});
 renderer.domElement.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchStart=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZoomStart=cameraDistance;}},{passive:false});
-renderer.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchStart>0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(3.8,Math.min(18,pinchZoomStart*pinchStart/Math.max(1,d)));}},{passive:false});
+renderer.domElement.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchStart>0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(5,Math.min(28,pinchZoomStart*pinchStart/Math.max(1,d)));}},{passive:false});
 renderer.domElement.addEventListener("touchend",e=>{if(e.touches.length<2)pinchStart=0;},{passive:true});
 document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const action=b.dataset.zoom;if(action==="in")cameraDistance=Math.max(3.8,cameraDistance-1);else if(action==="out")cameraDistance=Math.min(18,cameraDistance+1);else cameraDistance=6.8;}));
 renderer.domElement.style.touchAction="none";
@@ -417,7 +417,8 @@ const asphalt=mat(0x30383d),sidewalk=mat(0xaaa9a0),lineMat=mat(0xe8dfbd),windowM
 const road=new THREE.Mesh(new THREE.PlaneGeometry(56,7.2),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,.045,17);town.add(road);
 for(const z of [13.65,20.35]){const walk=new THREE.Mesh(new THREE.BoxGeometry(48,.18,1.05),sidewalk);walk.position.set(0,.1,z);town.add(walk);}
 for(let x=-25;x<25;x+=4){const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.018,.12),lineMat);dash.position.set(x,.06,17);town.add(dash);}
-function townBuilding(x,z,w,h,depth,wall,roof){
+function townBuilding(x,z,w,height,depth,wall,roof){
+ const h=Math.min(height,8.5);
  const b=new THREE.Group();b.position.set(x,0,z);town.add(b);
  const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,depth),mat(wall));base.position.y=h/2+.18;b.add(base);
  const top=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.22,depth+.3),mat(roof));top.position.y=h+.29;b.add(top);
@@ -432,31 +433,31 @@ function townBuilding(x,z,w,h,depth,wall,roof){
  b.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return b;
 }
 // Expanded modern city center replaces the earlier small houses.
-townBuilding(-30,25,8,11,7,0xb9c6c8,0x344b59);
-townBuilding(-20,25,7.5,8.5,7,0xd7c9b4,0x5b5149);
-townBuilding(-10,25,9,14,7,0x9fb8bd,0x405766);
-townBuilding(1,25,8.5,10,7,0xd4d0c4,0x46545d);
-townBuilding(12,25,9,12,7,0xc7b69f,0x704a3d);
-townBuilding(24,25,8,9.5,7,0xb4c8bd,0x4b5e60);
-townBuilding(34,25,7.5,12,7,0xd4c8b5,0x565d63);
-townBuilding(-30,36,8,8.5,7,0xc3d0cb,0x4e6066);
-townBuilding(-19,36,9,13,7,0xd9c8ae,0x73513f);
-townBuilding(-7,36,8.5,10,7,0xb4c4ca,0x40545d);
-townBuilding(5,36,9,14,7,0xc5c9c2,0x48545a);
-townBuilding(17,36,8.5,9,7,0xd6c4a8,0x7a5140);
-townBuilding(29,36,9,12,7,0xb5c7c8,0x4b6069);
-townBuilding(-25,47,10,12,7,0xd5c8b8,0x4c5b62);
-townBuilding(-11,47,9,9.5,7,0xb6c9c1,0x5b5147);
-townBuilding(3,47,10,13,7,0xc8c5bb,0x45535d);
-townBuilding(18,47,9,10,7,0xd8c7ad,0x79513d);
-townBuilding(32,47,9,12,7,0xb7c7c8,0x4e6068);
+townBuilding(-30,23,8,11,7,0xb9c6c8,0x344b59);
+townBuilding(-20,23,7.5,8.5,7,0xd7c9b4,0x5b5149);
+townBuilding(-10,23,9,14,7,0x9fb8bd,0x405766);
+townBuilding(1,23,8.5,10,7,0xd4d0c4,0x46545d);
+townBuilding(12,23,9,12,7,0xc7b69f,0x704a3d);
+townBuilding(24,23,8,9.5,7,0xb4c8bd,0x4b5e60);
+townBuilding(34,23,7.5,12,7,0xd4c8b5,0x565d63);
+townBuilding(-30,30,8,8.5,7,0xc3d0cb,0x4e6066);
+townBuilding(-19,30,9,13,7,0xd9c8ae,0x73513f);
+townBuilding(-7,30,8.5,10,7,0xb4c4ca,0x40545d);
+townBuilding(5,30,9,14,7,0xc5c9c2,0x48545a);
+townBuilding(17,30,8.5,9,7,0xd6c4a8,0x7a5140);
+townBuilding(29,30,9,12,7,0xb5c7c8,0x4b6069);
+townBuilding(-25,37,10,12,7,0xd5c8b8,0x4c5b62);
+townBuilding(-11,37,9,9.5,7,0xb6c9c1,0x5b5147);
+townBuilding(3,37,10,13,7,0xc8c5bb,0x45535d);
+townBuilding(18,37,9,10,7,0xd8c7ad,0x79513d);
+townBuilding(32,37,9,12,7,0xb7c7c8,0x4e6068);
 
 for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
 for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
 
 // Şehrin kuzey kıyısında kıvrılarak akan geniş nehir, kıyı şeridi ve taş köprü.
 const riverGroup=new THREE.Group();town.add(riverGroup);
-const riverCurve=z=>58+Math.sin(z*.075)*2.1+Math.sin(z*.19)*.55;
+const riverCurve=z=>48+Math.sin(z*.075)*2.1+Math.sin(z*.19)*.55;
 const riverSegments=100,riverVertices=[],riverIndices=[],riverUvs=[];
 for(let i=0;i<=riverSegments;i++){
  const x=-48+i*(96/riverSegments),center=riverCurve(x);
@@ -491,7 +492,7 @@ function riverBoat(x,z,kind=0){
 }
 const riverBoats=[riverBoat(-28,riverCurve(-28)-1.3,0),riverBoat(1,riverCurve(1)+1.7,1),riverBoat(29,riverCurve(29)-1.2,0)];
 riverBoats.forEach((b,i)=>b.userData.river={originX:b.position.x,phase:i*2.1,speed:i===1?1.05:.72});
-const bridge=new THREE.Group();bridge.position.set(0,0,58);riverGroup.add(bridge);
+const bridge=new THREE.Group();bridge.position.set(0,0,48);riverGroup.add(bridge);
 const bridgeDeck=new THREE.Mesh(new THREE.BoxGeometry(9,.55,15),mat(0x777d7e));bridgeDeck.position.y=1.05;bridge.add(bridgeDeck);
 const bridgeRoad=new THREE.Mesh(new THREE.BoxGeometry(7,.08,14),asphalt);bridgeRoad.position.y=1.35;bridge.add(bridgeRoad);
 for(const side of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.22,.72,14),stoneMat);rail.position.set(side*4.25,1.75,0);bridge.add(rail);for(let z=-6;z<=6;z+=3){const post=new THREE.Mesh(new THREE.BoxGeometry(.32,1.05,.32),stoneMat);post.position.set(side*4.25,1.8,z);bridge.add(post);}}
@@ -584,7 +585,7 @@ gltfLoader.load("https://www.getcarve.app/assets/rallygate-biker.glb",gltf=>{
 const pedestrians=[person(-8,12.9,0x385d86,0x49392b),person(1,12.9,0x8b4d37,0x302c29),person(10,20.9,0x6b8050,0x55432f),person(16,20.9,0x6c557f,0x33313a)];
 pedestrians.forEach((p,i)=>{p.group.rotation.y=i<2?Math.PI:0;p.group.userData.streetWalk={originX:p.group.position.x,phase:i*1.7};});
 // Yakın üçüncü şahıs kamera: çiftlik alanı ve karakterler mobil ekranda daha büyük görünür.
-camera.position.set(3.1,3.3,5.0);camera.lookAt(0,1,0);renderer.render(scene,camera);
+camera.position.set(0,7.8,12.5);camera.lookAt(0,1,0);renderer.render(scene,camera);
 let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);importedMixers.forEach(m=>m.update(dt));const inputX=(move.d?1:0)-(move.a?1:0),inputZ=(move.s?1:0)-(move.w?1:0);const moving=Math.hypot(inputX,inputZ)>.01;if(drivingTractor){const throttle=(move.w?1:0)-(move.s?1:0);tractorSteer+=(inputX-tractorSteer)*Math.min(1,dt*5);if(Math.abs(throttle)>.01){tractor.group.rotation.y-=tractorSteer*dt*1.35;const speed=throttle*5.2;tractor.group.position.x+=Math.sin(tractor.group.rotation.y)*speed*dt;tractor.group.position.z+=Math.cos(tractor.group.rotation.y)*speed*dt;tractor.wheels.forEach(w=>w.rotation.z+=speed*dt*1.4);}}else if(moving){const len=Math.hypot(inputX,inputZ),dx=inputX/len,dz=inputZ/len;const nx=player.position.x+dx*4.2*dt,nz=player.position.z+dz*4.2*dt;const blocked=[{x:10,z:-9,rx:3.1,rz:2.7},{x:-12,z:-14,rx:3.1,rz:2.7},{x:-8,z:1,rx:3,rz:2.5},{x:-17,z:-5,rx:3,rz:2.5}].some(b=>Math.abs(nx-b.x)<b.rx&&Math.abs(nz-b.z)<b.rz);if(!blocked){player.position.x=nx;player.position.z=nz;}player.rotation.y=Math.atan2(dx,dz);}if(moving&&!drivingTractor){const gait=clock.elapsedTime*8.5;playerRig.legPivots.forEach((p,i)=>p.rotation.x=Math.sin(gait+i*Math.PI)*.48);playerRig.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(gait+i*Math.PI+Math.PI)*.32);player.position.y=Math.abs(Math.sin(gait*2))*.045;}else{playerRig.legPivots.forEach(p=>p.rotation.x=0);playerRig.armPivots.forEach(p=>p.rotation.x=0);player.position.y=0;}if(playerMotion){const {idleAction,walkAction}=playerMotion;if(walkAction&&moving&&!drivingTractor){if(idleAction&&idleAction.isRunning())idleAction.fadeOut(.12);if(!walkAction.isRunning())walkAction.reset().fadeIn(.12).play();}else if(walkAction&&walkAction.isRunning()){walkAction.fadeOut(.12);if(idleAction)idleAction.reset().fadeIn(.12).play();else walkAction.stop();}}
 // Sahnedeki canlıların küçük hareketleri
 const t=clock.elapsedTime;
@@ -607,7 +608,7 @@ rippleLines.forEach((line,i)=>{line.position.x=-48+((i*7.3+t*.42)%96);line.posit
 // Cadde trafiği ve kaldırımlarda yürüyen yayalar.
 streetCars.forEach((car,i)=>{const direction=i===0?1:-1;const nextX=car.group.position.x+direction*dt*2.5;const blockedByPedestrian=pedestrians.some(p=>Math.abs(p.group.position.x-nextX)<1.8&&Math.abs(p.group.position.z-17)<1.7);const blockedByPlayer=!drivingTractor&&Math.abs(player.position.x-nextX)<1.8&&Math.abs(player.position.z-17)<1.7;if(!blockedByPedestrian&&!blockedByPlayer)car.group.position.x=nextX;if(car.group.position.x>27)car.group.position.x=-27;if(car.group.position.x< -27)car.group.position.x=27;car.wheelPivots.forEach(w=>w.rotation.z+=dt*5);});
 pedestrians.forEach((p,i)=>{const st=p.group.userData.streetWalk;const dir=i%2===0?1:-1;p.group.position.x=st.originX+Math.sin(t*.32+st.phase)*3.1;p.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2;const gait=t*3.8+st.phase;p.legPivots.forEach((leg,j)=>leg.rotation.x=Math.sin(gait+j*Math.PI)*.28);p.armPivots.forEach((arm,j)=>arm.rotation.x=Math.sin(gait+j*Math.PI+Math.PI)*.2);});
-if(!drivingTractor){player.position.x=Math.max(-22,Math.min(22,player.position.x));player.position.z=Math.max(-22,Math.min(22,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);const camOffset=new THREE.Vector3(2.25,2.85,3.75).normalize().multiplyScalar(cameraDistance);target=playerWorld.clone().add(camOffset);camera.position.lerp(target,.16);camera.lookAt(playerWorld.x+.25,1.15,playerWorld.z+.5);renderer.render(scene,camera)}animate();
+if(!drivingTractor){player.position.x=Math.max(-46,Math.min(46,player.position.x));player.position.z=Math.max(-48,Math.min(55,player.position.z));}const playerWorld=new THREE.Vector3();player.getWorldPosition(playerWorld);let target=new THREE.Vector3(playerWorld.x+2.25,2.85,playerWorld.z+3.75);const camOffset=new THREE.Vector3(0.65,7.8,10.5).normalize().multiplyScalar(cameraDistance);target=playerWorld.clone().add(camOffset);camera.position.lerp(target,.13);camera.lookAt(playerWorld.x,1.05,playerWorld.z+.35);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 
 </script>
