@@ -931,3 +931,10 @@ Two more acquisition batches completed successfully:
 The new-world collection now contains 54 distinct GLB files. The repository-wide structural validator parsed 67 GLBs in total (54 new-world plus 13 legacy pilot files) with glTF-Transform, Khronos extensions and meshopt decoder: 67 parsed, 0 failed. Validation run: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53278008296
 
 The 54 new-world files are stored in public/assets/new-world/ with category-specific JSON manifests. The live game scene still uses its initial 15-model subset; the additional assets are collected and structurally parsed, but have not yet been integrated into the playable world. The next single integration pass should build district-based loading (city, farm, industry/port, logistics/rail/airport, market and professions) so Android does not need to load every high-detail GLB into memory at once. Browser visual inspection, animation verification and real-device FPS/memory checks remain required before calling the game complete.
+
+
+### Browser gallery load test — 2027-01-02
+
+The automated Playwright/Chromium test successfully opened the live 3D asset gallery and loaded all 54 new-world GLB entries one by one at a 412 × 915 mobile viewport. The workflow completed successfully: https://github.com/xsoilworld/xsoilworld.github.io/actions/runs/53279076380
+
+This confirms that all 54 gallery entries can be fetched and loaded by the browser's Three.js GLTFLoader in the test environment. It is not a full visual-quality sign-off: model appearance, texture fidelity, correct scale/orientation, animation quality, and performance on the user's actual Android phone still require inspection. No files were removed as faulty because this test passed for all 54.
