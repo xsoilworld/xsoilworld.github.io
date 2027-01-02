@@ -405,7 +405,7 @@ $("tractorUse").onclick=()=>{if(!drivingTractor){const distance=Math.hypot(playe
 // Yeni kasaba bölgesi: asfalt cadde, kaldırımlar, aydınlatma ve ayrıntılı cepheli yapılar.
 const town=new THREE.Group();scene.add(town);
 const asphalt=mat(0x30383d),sidewalk=mat(0xaaa9a0),lineMat=mat(0xe8dfbd),windowMat=new THREE.MeshStandardMaterial({color:0x8fc4d2,roughness:.18,metalness:.12,emissive:0x172b34});
-const road=new THREE.Mesh(new THREE.PlaneGeometry(34,5.8),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,.045,17);town.add(road);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(44,7.2),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,.045,17);town.add(road);
 for(const z of [13.65,20.35]){const walk=new THREE.Mesh(new THREE.BoxGeometry(34,.18,1.05),sidewalk);walk.position.set(0,.1,z);town.add(walk);}
 for(let x=-15;x<17;x+=4){const dash=new THREE.Mesh(new THREE.BoxGeometry(2,.018,.12),lineMat);dash.position.set(x,.06,17);town.add(dash);}
 function townBuilding(x,z,w,h,depth,wall,roof){
@@ -422,10 +422,21 @@ function townBuilding(x,z,w,h,depth,wall,roof){
  const signboard=new THREE.Mesh(new THREE.BoxGeometry(w*.55,.34,.08),mat(0x1b4851));signboard.position.set(-w*.18,2.9,front*(depth/2+.09));b.add(signboard);
  b.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return b;
 }
+townBuilding(-18,23,5.4,5.2,5.5,0xc9b99e,0x704a36);
 townBuilding(-11,23,6.2,6.4,5.5,0xc9b99e,0x704a36);
 townBuilding(-3,23,5.2,8.1,5.5,0xd5d0c4,0x46545d);
 townBuilding(5,23,6.4,5.5,5.5,0xb6c5c0,0x8c4d3d);
 townBuilding(13,23,6.5,7.2,5.5,0xd7c6a8,0x5a5148);
+townBuilding(20,23,5.5,6.1,5.5,0xc4c8c4,0x53636b);
+townBuilding(-18,31,6,4.8,5.5,0xb8c8c2,0x8a4d3b);
+townBuilding(-10,31,5.4,7.4,5.5,0xd9c9ae,0x535d65);
+townBuilding(-2,31,6.2,5.6,5.5,0xc2b8a6,0x774b38);
+townBuilding(6,31,5.6,8.2,5.5,0xc7d0d0,0x536a73);
+townBuilding(14,31,6.2,5.1,5.5,0xd6c3a6,0x865340);
+townBuilding(21,31,5.3,6.8,5.5,0xb8c6c0,0x59656a);
+for(const x of [-15,-7,1,9,17]){const cross=new THREE.Mesh(new THREE.PlaneGeometry(5.5,18),asphalt);cross.rotation.x=-Math.PI/2;cross.position.set(x,.05,26);town.add(cross);}
+for(let x=-20;x<=20;x+=5){const lampPole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,4.2,8),mat(0x343b40));lampPole.position.set(x,2.1,13.2);town.add(lampPole);const arm=new THREE.Mesh(new THREE.BoxGeometry(.8,.07,.07),mat(0x343b40));arm.position.set(x+.32,4.1,13.2);town.add(arm);const glow=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe4a1,emissive:0x66502b}));glow.position.set(x+.65,4,13.2);town.add(glow);}
+
 // Şantiye: temel, iskele, kat döşemeleri ve kule vinç.
 const site=new THREE.Group();site.position.set(-19,0,14);town.add(site);
 const concrete=mat(0x9a9b96),steelFrame=mat(0x48565b),safety=mat(0xe5a33b);
