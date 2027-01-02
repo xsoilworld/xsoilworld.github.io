@@ -69,6 +69,7 @@ for(let row=0;row<7;row++)for(let col=0;col<11;col++){
  for(let k=0;k<3;k++){const stem=new THREE.Mesh(new THREE.ConeGeometry(.13,.8,5),mat(k===0?0x7f9e42:0x9db64c));stem.position.set(x+(k-1)*.2,.4,z);stem.rotation.z=(k-1)*-.18;farm.add(stem);}
 }
 const loader=new GLTFLoader();
+loader.setCrossOrigin("anonymous");
 const loaded=[];
 const modernBuildingURL="https://mint.gg/free-3d-models/download/modern-commercial-building.glb";
 const modernBuildingSlots=[[-78,94,0],[-50,137,Math.PI/2],[49,95,0],[77,160,Math.PI/2],[5,181,0]];
@@ -157,12 +158,39 @@ function cityBlock(x,z,w,h,d,color,roofColor,kind){
  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  return g;
 }
+const buildingSlots=[];
 for(let row=0;row<7;row++)for(let col=0;col<13;col++){
  const x=-84+col*14.1,z=cityStartZ+row*blockStepZ+5.5;
  const w=8.4+(col%3)*.65,d=10.4+(row%2)*.8,h=9+(col%5)*2.2+(row%3)*.8;
- const b=cityBlock(x,z,w,h,d,palette[(row*7+col)%palette.length],roofPalette[(row+col)%roofPalette.length],row+col);
- buildings.push(b);
+ const fallback=cityBlock(x,z,w,h,d,palette[(row*7+col)%palette.length],roofPalette[(row+col)%roofPalette.length],row+col);
+ buildings.push(fallback);buildingSlots.push({x,z,fallback,row,col});
 }
+// Real, textured, CC0 GLB architecture. Keep procedural fallback only if a download fails.
+const architectureAssets=[
+ {url:"https://grab3d.com/dl/city-block-filler/city-block-filler.glb",name:"Textured City Block",height:18,slots:buildingSlots.filter((p,i)=>i%3!==0&&i%7!==0)},
+ {url:"https://grab3d.com/dl/office-tower/office-tower.glb",name:"Glass Office Tower",height:46,slots:buildingSlots.filter((p,i)=>i%13===0)},
+ {url:"https://grab3d.com/dl/city-hall/city-hall.glb",name:"City Hall Landmark",height:25,slots:buildingSlots.filter((p,i)=>i%7===0&&i%13!==0)}
+];
+let architectureLoaded=0,architectureFailed=0;
+architectureAssets.forEach(asset=>{
+ loader.load(asset.url,gltf=>{
+  const source=gltf.scene;
+  asset.slots.forEach(slot=>{
+   const model=source.clone(true);
+   model.scale.setScalar(asset.height/Math.max(new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).y,.001));
+   model.rotation.y=(slot.col%2)*Math.PI/2;
+   const bounds=new THREE.Box3().setFromObject(model);
+   model.position.set(slot.x,-bounds.min.y,slot.z);
+   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   city.add(model);slot.fallback.visible=false;buildings.push(model);
+  });
+  architectureLoaded++;
+  statusTag.textContent="XSOIL WORLD • "+architectureLoaded+"/3 GERÇEK MİMARİ PAKETİ YÜKLENDİ";
+ },undefined,error=>{
+  architectureFailed++;console.error("Architecture GLB failed:",asset.name,error);
+  statusTag.textContent="XSOIL WORLD • "+architectureLoaded+"/3 MİMARİ MODEL YÜKLENDİ";
+ });
+});
 for(let z=67;z<215;z+=21.5)for(let x=-88;x<=88;x+=18){
  const pole=new THREE.Group();pole.position.set(x,0,z);city.add(pole);
  const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,5.2,8),mat(0x39464a));post.position.y=2.6;pole.add(post);
