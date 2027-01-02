@@ -29,7 +29,7 @@ jobs:
           npm init -y
           npm install playwright
           npx playwright install --with-deps chromium
-      - name: Load all 68 new-world models in the 3D gallery
+      - name: Load all 80 new-world models in the 3D gallery
         run: |
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
@@ -51,7 +51,7 @@ jobs:
           if(!await page.evaluate(()=>!!window.XSOIL_GALLERY)) throw new Error('Gallery module did not initialize. Browser errors: '+errors.join(' | ')+'; failed requests: '+failed.join(' | ')+'; page: '+(await page.locator('body').innerText()).slice(0,1200));
           await page.waitForFunction(()=>window.XSOIL_GALLERY && document.querySelector('#model option'),null,{timeout:15000});
           const count=await page.locator('#model option').count();
-          if(count!==68) throw new Error('Expected 68 models in gallery, found '+count);
+          if(count!==80) throw new Error('Expected 80 models in gallery, found '+count);
           for(let i=0;i<count;i++){
             const file=await page.locator('#model option').nth(i).getAttribute('value');
             await page.locator('#model').selectOption(file);
@@ -65,7 +65,7 @@ jobs:
           await page.screenshot({path:'xsoil-asset-gallery.png',fullPage:true});
           console.log(JSON.stringify({count,results,errors,failed},null,2));
           await browser.close();
-          if(results.length!==68) throw new Error('Not all models were loaded');
+          if(results.length!==80) throw new Error('Not all models were loaded');
           if(errors.length) throw new Error('Browser errors: '+errors.join(' | '));
           if(failed.some(x=>x.includes('.glb'))) throw new Error('GLB requests failed: '+failed.join(' | '));
           JS
@@ -73,6 +73,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: xsoil-68-glb-gallery-test
+          name: xsoil-80-glb-gallery-test
           path: xsoil-asset-gallery.png
           if-no-files-found: ignore
