@@ -294,7 +294,7 @@ const client=person(21,-10,0x8b4c91,0x40352b);
 const ktx2Loader=new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/").detectSupport(renderer);
 const gltfLoader=new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 const importedMixers=[];
-const modelLoadState={ok:0,failed:[],total:13};
+const modelLoadState={ok:0,failed:[],total:19};
 function updateModelNotice(){
  const tag=host.querySelector(".worldtag");
  if(tag)tag.textContent=modelLoadState.ok+" / "+modelLoadState.total+" gerçek 3D model yüklendi"+(modelLoadState.failed.length?" • Başarısız: "+modelLoadState.failed.join(", "):"");
@@ -319,6 +319,11 @@ function loadFarmModel(url,pos,scale,fallback,label,targetHeight=0){
     playerMotion={idleAction,walkAction,root};
     if(idleAction)idleAction.play();else if(walkAction)walkAction.stop();
    }else if(idleAction){idleAction.play();importedMixers.push(mixer);}
+  if(["Süt ineği","Koyun","Domuz","Ek süt ineği","Ek koyun","Ek domuz"].includes(label)){
+   const actions={};gltf.animations.forEach(clip=>{actions[clip.name.toLowerCase()]=mixer.clipAction(clip);});
+   fallback.userData.animalMixer=mixer;fallback.userData.animalActions=actions;fallback.userData.activeAnimalAction="idle";
+   const idle=actions.idle||Object.values(actions)[0];if(idle){idle.reset().play();if(!importedMixers.includes(mixer))importedMixers.push(mixer);}
+  }
   }
   console.info(label+" yüklendi");
  },undefined,error=>{modelLoadState.failed.push(label);updateModelNotice();console.error(label+" yüklenemedi",url,error);});
@@ -332,6 +337,16 @@ loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vect
 loadFarmModel("https://tevy.dev/models/casual-walker/v1/lod0.glb",new THREE.Vector3(19,0,-5),1,client.group,"Tüccar karakteri",2.25);
 loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(5,0,-5),1,sheep1,"Koyun",1.0);
 loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(3,0,-6),.9,cow2,"Domuz",1.0);
+ // Additional detailed livestock, using lighter LOD1 meshes for mobile performance.
+ const cow3=animal(11, -1,"cow",0xf1eee3),cow4=animal(8,2,"cow",0xf1eee3);
+ const sheep2=animal(4,-7,"sheep",0xe8e3d4),sheep3=animal(7,-7,"sheep",0xe8e3d4);
+ const pig2=animal(2,-7,"pig",0xd98e83),pig3=animal(4,-8,"pig",0xd98e83);
+ loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod1.glb",new THREE.Vector3(11,0,-1),1,cow3,"Ek süt ineği",1.38);
+ loadFarmModel("https://tevy.dev/models/dairy-cow/v2/lod1.glb",new THREE.Vector3(8,0,2),1,cow4,"Ek süt ineği",1.38);
+ loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(4,0,-7),1,sheep2,"Ek koyun",1.0);
+ loadFarmModel("https://tevy.dev/models/sheep/v1/lod1.glb",new THREE.Vector3(7,0,-7),1,sheep3,"Ek koyun",1.0);
+ loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(2,0,-7),.9,pig2,"Ek domuz",1.0);
+ loadFarmModel("https://tevy.dev/models/pig/v1/lod1.glb",new THREE.Vector3(4,0,-8),.9,pig3,"Ek domuz",1.0);
  // Replace the main blocky farmhouse with a textured CC0 stone farmhouse GLB.
  for(const child of scene.children){if(child.isMesh){const p=child.position;if(p.x>6&&p.x<14&&p.z>-12&&p.z<-6&&p.y<5)child.visible=false;}}
  const realisticFarmhouse=new THREE.Group();realisticFarmhouse.position.set(10,0,-9);scene.add(realisticFarmhouse);
@@ -369,8 +384,10 @@ if(cropRegrowAt&&performance.now()>=cropRegrowAt){cropPlants.forEach(c=>c.visibl
 
 if(!drivingTractor){farmer.group.position.x=13+Math.sin(t*.65)*.18;farmer.group.position.z=5;farmer.armPivots.forEach((p,i)=>{p.rotation.x=Math.sin(t*1.2+i*Math.PI)*.08;p.rotation.z=(i===0?1:-1)*.04;});farmer.legs.forEach(p=>p.rotation.x=0);}
 if(!drivingTractor){tractor.wheels.forEach(w=>w.rotation.z=0);}tractor.wheelPivots.forEach(p=>p.rotation.y=0);plough.rotation.z=Math.sin(t*1.4)*.025;discGroup.rotation.z=t*1.8;dust.forEach((p,i)=>{const phase=(t*1.7+i*.63)%2.4;p.visible=phase<1.6;p.position.set(tractor.group.position.x-2.1-phase*.45,.18+phase*.28,tractor.group.position.z+(i%5-2)*.23);p.scale.setScalar(.6+phase*.5)});
-const herds=[{a:cow1,speed:.82,phase:0},{a:cow2,speed:.72,phase:1.4},{a:sheep1,speed:.9,phase:2.7}];
-herds.forEach(({a,speed,phase},i)=>{const u=a.userData;if(!u.roam){u.roam={tx:a.position.x,tz:a.position.z,wait:t+1+i*.8,mode:"walk"};}const state=u.roam;if(t>=state.wait){const dx=state.tx-a.position.x,dz=state.tz-a.position.z,dist=Math.hypot(dx,dz);if(dist<.22){state.mode=Math.random()<.5?"drink":Math.random()<.55?"graze":"rest";state.wait=t+(state.mode==="drink"?3.8:state.mode==="graze"?4.8:2.6);if(state.mode==="drink"){state.tx=3.2+(Math.random()-.5)*.5;state.tz=-5.9+(Math.random()-.5)*.35;}else if(state.mode==="graze"){state.tx=9.5+(Math.random()-.5)*1.1;state.tz=-5.8+(Math.random()-.5)*.5;}else{state.tx=3.5+Math.random()*6.2;state.tz=-4.8+Math.random()*4.8;}}else{const step=Math.min(dist,speed*dt);a.position.x+=dx/dist*step;a.position.z+=dz/dist*step;a.rotation.y=Math.atan2(dx,dz);state.mode="walk";}}else if(state.mode==="walk"){a.rotation.y=Math.atan2(state.tx-a.position.x,state.tz-a.position.z);}const walking=state.mode==="walk"&&Math.hypot(state.tx-a.position.x,state.tz-a.position.z)>.22;if(u.legs)u.legs.forEach((leg,j)=>leg.rotation.x=walking?Math.sin(t*8+j*Math.PI*.5+i)*.34:0);if(u.headPivot){u.headPivot.rotation.z=state.mode==="graze"?.34:state.mode==="drink"?.52:Math.sin(t*.7+i)*.025;}if(u.tail)u.tail.rotation.x=Math.sin(t*1.8+i)*.16;});
+const herds=[{a:cow1,speed:.62,phase:0},{a:cow2,speed:.58,phase:1.4},{a:sheep1,speed:.68,phase:2.7},{a:cow3,speed:.6,phase:3.2},{a:cow4,speed:.56,phase:4.1},{a:sheep2,speed:.66,phase:5.1},{a:sheep3,speed:.64,phase:6.2},{a:pig2,speed:.5,phase:7.1},{a:pig3,speed:.48,phase:8.2}];
+herds.forEach(({a,speed,phase},i)=>{const u=a.userData;if(!u.roam){u.roam={tx:a.position.x,tz:a.position.z,wait:t+1+i*.8,mode:"walk"};}const state=u.roam;if(t>=state.wait){const dx=state.tx-a.position.x,dz=state.tz-a.position.z,dist=Math.hypot(dx,dz);if(dist<.22){state.mode=Math.random()<.5?"drink":Math.random()<.55?"graze":"rest";state.wait=t+(state.mode==="drink"?3.8:state.mode==="graze"?4.8:2.6);if(state.mode==="drink"){state.tx=3.2+(Math.random()-.5)*.5;state.tz=-5.9+(Math.random()-.5)*.35;}else if(state.mode==="graze"){state.tx=9.5+(Math.random()-.5)*1.1;state.tz=-5.8+(Math.random()-.5)*.5;}else{state.tx=3.5+Math.random()*6.2;state.tz=-4.8+Math.random()*4.8;}}else{const step=Math.min(dist,speed*dt);a.position.x+=dx/dist*step;a.position.z+=dz/dist*step;a.rotation.y=Math.atan2(dx,dz);state.mode="walk";}}else if(state.mode==="walk"){a.rotation.y=Math.atan2(state.tx-a.position.x,state.tz-a.position.z);}const walking=state.mode==="walk"&&Math.hypot(state.tx-a.position.x,state.tz-a.position.z)>.22;
+ const actions=u.animalActions;if(actions){const wanted=walking?(actions.walk?"walk":actions.trot?"trot":"idle"):state.mode==="graze"&&actions.graze?"graze":"idle";if(wanted!==u.activeAnimalAction){const next=actions[wanted]||actions.idle,prev=actions[u.activeAnimalAction];if(next){next.reset().fadeIn(.25).play();if(prev)prev.fadeOut(.25);u.activeAnimalAction=wanted;}}}
+ if(u.legs)u.legs.forEach((leg,j)=>leg.rotation.x=walking?Math.sin(t*8+j*Math.PI*.5+i)*.34:0);if(u.headPivot){u.headPivot.rotation.z=state.mode==="graze"?.34:state.mode==="drink"?.52:Math.sin(t*.7+i)*.025;}if(u.tail)u.tail.rotation.x=Math.sin(t*1.8+i)*.16;});
 worker.group.position.x=-17+Math.sin(t*.5)*.3;worker.armPivots.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.42);worker.legs.forEach((p,i)=>p.rotation.x=Math.sin(t*2.5+i*Math.PI)*.12);
 agent.group.position.x=19+Math.sin(t*.25)*.2;client.group.position.x=21+Math.sin(t*.25)*.2;
 car.group.position.x=24+Math.sin(t*.22)*2.8;car.group.position.z=-12+Math.cos(t*.22)*1.4;car.wheels.forEach(w=>w.rotation.z=t*1.7);
