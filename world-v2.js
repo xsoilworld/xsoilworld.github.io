@@ -143,7 +143,21 @@ let tractor = null, drivingTractor = false;
 let playerPos = new THREE.Vector3(0, 0, 2);
 let yaw = 0, distance = 18, drag = null, lastPointer = { x: 0, y: 0 };
 const keys = Object.create(null);
-const movementButtons = [...document.querySelectorAll("[data-move]")];
+const touchPad = document.createElement("div");
+touchPad.setAttribute("aria-label", "Karakter yön kontrolleri");
+touchPad.style.cssText = "position:absolute;left:12px;bottom:12px;z-index:5;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:5px;touch-action:none;";
+const padButtons = [
+  ["w","▲","2 / 1"],["a","◀","1 / 2"],["s","▼","2 / 2"],["d","▶","3 / 2"]
+];
+padButtons.forEach(([move,label,place]) => {
+  const b=document.createElement("button");
+  b.type="button"; b.dataset.move=move; b.textContent=label;
+  b.setAttribute("aria-label", "Hareket "+move);
+  b.style.cssText="grid-column:"+place.split(" / ")[0]+";grid-row:"+place.split(" / ")[1]+";border:1px solid #d7e6e5;border-radius:10px;background:#102b36dd;color:#fff;font-size:20px;font-weight:700;box-shadow:0 2px 8px #0007;padding:0;touch-action:none;";
+  touchPad.appendChild(b);
+});
+host.appendChild(touchPad);
+const movementButtons = [...host.querySelectorAll("[data-move]")];
 movementButtons.forEach(button => {
   button.style.touchAction = "none";
   button.addEventListener("pointerdown", e => { e.preventDefault(); keys[button.dataset.move] = true; button.setPointerCapture(e.pointerId); });
