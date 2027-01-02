@@ -105,7 +105,8 @@ const required = [
   ["casual-walker-lod0.glb", "Çiftlik çalışanı", [-1, 1], 1.78],
   ["pine-tree.glb", "Çam ağacı", [-36, -22], 8],
   ["oak-tree.glb", "Meşe ağacı", [34, -21], 8],
-  ["olive-tree.glb", "Zeytin ağacı", [31, 24], 6.5]
+  ["olive-tree.glb", "Zeytin ağacı", [31, 24], 6.5],
+  ["wheat-patch-lod0.glb", "Buğday tarlası", [-10, 23], 1.05]
 ];
 
 function fitModel(root, height) {
@@ -211,6 +212,18 @@ function loadAsset(file, label, pos, height) {
           mixers.push(mixer);
         }
       }
+      if (file === "wheat-patch-lod0.glb") {
+        scene.remove(root);
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 5; col++) {
+            const patch = root.clone(true);
+            patch.position.set(-10 + col * 4.25, 0, 22 + row * 4.4);
+            patch.scale.copy(root.scale);
+            scene.add(patch);
+            cropRows.push(patch);
+          }
+        }
+      }
       if (file === "pine-tree.glb" || file === "oak-tree.glb" || file === "olive-tree.glb") {
         const offsets = file === "pine-tree.glb"
           ? [[-47,-32],[-40,-7],[-44,20],[-34,39],[45,-34]]
@@ -240,17 +253,6 @@ function loadAsset(file, label, pos, height) {
 
 const cropPlants = window.XSOILCropPlants || [];
 const cropRows = [];
-for (let row = 0; row < 5; row++) {
-  const rowGroup = new THREE.Group();
-  rowGroup.position.set(-8 + row * 1.8, 0, 23);
-  for (let i = 0; i < 14; i++) {
-    const crop = new THREE.Group();
-    crop.position.z = i * 1.15;
-    rowGroup.add(crop);
-    cropRows.push(crop);
-  }
-  scene.add(rowGroup);
-}
 function syncCropRows() {
   cropRows.forEach((group, i) => {
     const state = cropPlants[i];
