@@ -1,0 +1,46 @@
+name: Validate fresh XSOIL city and farm world
+
+on:
+  push:
+    paths:
+      - "new-world.js"
+      - "index.html"
+      - "public/assets/new-world/*.glb"
+      - ".github/workflows/validate-new-world.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check new scene JavaScript syntax
+        run: node --check new-world.js
+      - name: Verify every fresh city and farm model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,struct
+          root=pathlib.Path("public/assets/new-world")
+          records=json.loads((root/"manifest.json").read_text())
+          assert len(records)==15, f"Expected 15 models, found {len(records)}"
+          for item in records:
+            p=root/item["file"]
+            data=p.read_bytes()
+            assert data[:4]==b"glTF", f"Not GLB: {p.name}"
+            version,length=struct.unpack_from("<II",data,4)
+            assert version==2 and length==len(data), f"Bad GLB header: {p.name}"
+            print("OK",p.name,len(data))
+          js=pathlib.Path("new-world.js").read_text()
+          for item in records:
+            assert item["file"] in js, f"Not referenced: {item['file']}"
+          assert 'new-world.js?v=3c3eac0' in pathlib.Path("index.html").read_text()
+          print("All 15 new-world GLBs are valid and referenced.")
+          PY
