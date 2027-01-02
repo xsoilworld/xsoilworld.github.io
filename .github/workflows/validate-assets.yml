@@ -1,0 +1,64 @@
+name: Validate XSOIL GLB assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/validate-assets.yml"
+      - "public/assets/models/*.glb"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install glTF validator library
+        run: npm install --no-save @gltf-transform/core
+
+      - name: Parse GLB files and inspect scene contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import { NodeIO } from '@gltf-transform/core';
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const dir = 'public/assets/models';
+          const files = fs.readdirSync(dir).filter(x => x.endsWith('.glb'));
+          if (!files.length) throw new Error('No GLB files found');
+          const io = new NodeIO();
+          let failed = false;
+
+          for (const file of files) {
+            try {
+              const doc = await io.read(path.join(dir, file));
+              const root = doc.getRoot();
+              const scenes = root.listScenes();
+              const nodes = root.listNodes();
+              const meshes = root.listMeshes();
+              const primitives = meshes.reduce((n, mesh) => n + mesh.listPrimitives().length, 0);
+              const textures = root.listTextures().length;
+              const animations = root.listAnimations().map(a => a.getName() || '(unnamed)');
+              if (!scenes.length || !meshes.length || !primitives) throw new Error('Scene or mesh data missing');
+              console.log(JSON.stringify({
+                file, status: 'PARSED', scenes: scenes.length, nodes: nodes.length,
+                meshes: meshes.length, primitives, textures, animations
+              }));
+            } catch (e) {
+              failed = true;
+              console.error(JSON.stringify({file, status: 'FAILED', error: String(e)}));
+            }
+          }
+          if (failed) process.exit(1);
+          JS
